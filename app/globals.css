@@ -14,6 +14,9 @@ body { background: var(--color-niebla); color: var(--color-tinta); font-family: 
   body * { visibility: hidden; }
   dialog[open], dialog[open] * { visibility: visible; }
   .no-print { display: none; }
+  /* La factura ocupa la hoja desde arriba; sin margen de página no salen fecha ni URL */
+  @page { margin: 0; }
+  dialog[open] { position: absolute; inset: 0 0 auto 0; margin: 0; width: 100%; max-width: 100%; max-height: none; border: 0; border-radius: 0; padding: 16mm; }
 }
 
 button:not(:disabled), select, summary,

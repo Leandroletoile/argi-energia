@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import { Card } from "@/components/ui/Card";
+import FacturaDocumento from "@/components/FacturaDocumento";
 import { Estado, Factura, facturas } from "@/lib/data";
 import { euros } from "@/lib/calculos";
 
@@ -33,6 +34,13 @@ export default function Facturas() {
   };
 
   const abrir = (f: Factura) => { setDetalle(f); dialogo.current?.showModal(); };
+  // El título de la página se usa como nombre sugerido del PDF
+  const imprimir = () => {
+    const titulo = document.title;
+    document.title = `Argi-Energia-${detalle?.id}`;
+    window.addEventListener("afterprint", () => { document.title = titulo; }, { once: true });
+    window.print();
+  };
   const campo = "rounded-lg border bg-white p-2";
 
   return (
@@ -64,22 +72,12 @@ export default function Facturas() {
           </table>
         )}
       </Card>
-      <dialog ref={dialogo} className="m-auto w-[min(28rem,90vw)] rounded-2xl p-6 backdrop:bg-black/60">
+      <dialog ref={dialogo} className="m-auto w-[min(40rem,92vw)] rounded-2xl p-6 backdrop:bg-black/60">
         {detalle && (
           <>
-            <h2 className="text-xl font-bold">Factura de demostración {detalle.id}</h2>
-            <p className="text-sm">Sin validez fiscal. Datos ficticios.</p>
-            {/* Reparto ilustrativo del importe total */}
-            <dl className="my-4 grid grid-cols-2 gap-2">
-              <dt>Período</dt><dd>{detalle.mes} {detalle.anio}</dd>
-              <dt>Consumo</dt><dd>{detalle.kwh} kWh</dd>
-              <dt>Energía</dt><dd>{euros(detalle.importe * 0.65)}</dd>
-              <dt>Potencia</dt><dd>{euros(detalle.importe * 0.2)}</dd>
-              <dt>Otros conceptos</dt><dd>{euros(detalle.importe * 0.15)}</dd>
-              <dt className="font-bold">Total</dt><dd className="font-bold">{euros(detalle.importe)}</dd>
-            </dl>
-            <div className="no-print flex gap-2">
-              <button onClick={() => window.print()} className="rounded-lg bg-bosque px-4 py-2 text-white">Guardar como PDF</button>
+            <FacturaDocumento factura={detalle} />
+            <div className="no-print mt-4 flex gap-2">
+              <button onClick={imprimir} className="rounded-lg bg-bosque px-4 py-2 text-white">Guardar como PDF</button>
               <button onClick={() => dialogo.current?.close()} className="rounded-lg border px-4 py-2">Cerrar</button>
             </div>
           </>

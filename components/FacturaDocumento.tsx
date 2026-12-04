@@ -1,0 +1,63 @@
+import { Factura, suministro, titular } from "@/lib/data";
+import { euros } from "@/lib/calculos";
+
+export default function FacturaDocumento({ factura: f }: { factura: Factura }) {
+  // Reparto ilustrativo del importe total
+  const energia = Math.round(f.importe * 65) / 100;
+  const potencia = Math.round(f.importe * 20) / 100;
+  const conceptos = [
+    { nombre: "Energía consumida", detalle: `${f.kwh} kWh`, importe: energia },
+    { nombre: "Potencia contratada", detalle: `${suministro.potencia.toLocaleString("es-ES")} kW`, importe: potencia },
+    { nombre: "Otros conceptos", detalle: "", importe: f.importe - energia - potencia },
+  ];
+
+  return (
+    <article className="text-sm text-tinta">
+      <header className="marca flex flex-wrap items-center justify-between gap-3 rounded-xl bg-bosque p-5 text-white">
+        <img src="/brand/logo.svg" alt="Argi Energia" width={150} height={39} />
+        <div className="text-right">
+          <h2 className="text-base font-bold">Factura de demostración</h2>
+          <p>{f.id}</p>
+        </div>
+      </header>
+      <div className="marca h-1 bg-lima" />
+
+      <div className="my-5 grid gap-4 sm:grid-cols-2 print:grid-cols-2">
+        <section>
+          <h3 className="font-bold">Titular</h3>
+          <p>{titular.nombre}</p>
+          <p>{titular.direccion}</p>
+          <p>CUPS: {titular.cups}</p>
+        </section>
+        <section className="sm:text-right print:text-right">
+          <h3 className="font-bold">Período</h3>
+          <p>{f.mes} {f.anio}</p>
+          <p>Estado: <strong>{f.estado}</strong></p>
+        </section>
+      </div>
+
+      <table className="w-full text-left">
+        <thead>
+          <tr className="marca bg-niebla">
+            <th className="p-2">Concepto</th><th className="p-2">Detalle</th><th className="p-2 text-right">Importe</th>
+          </tr>
+        </thead>
+        <tbody>
+          {conceptos.map((c) => (
+            <tr key={c.nombre} className="border-b">
+              <td className="p-2">{c.nombre}</td><td className="p-2">{c.detalle}</td><td className="p-2 text-right">{euros(c.importe)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <p className="marca mt-4 flex items-center justify-between rounded-xl bg-lima p-4 font-bold text-bosque">
+        <span>Total</span><span className="text-2xl">{euros(f.importe)}</span>
+      </p>
+
+      <footer className="mt-6 border-t pt-3 text-xs text-slate-600">
+        Documento sin validez fiscal. Marca y datos ficticios; el reparto por conceptos es ilustrativo.
+      </footer>
+    </article>
+  );
+}
