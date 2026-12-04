@@ -20,3 +20,22 @@ export function diasInusuales(dias: { dia: string; kwh: number }[]) {
   const limite = media(dias.map((d) => d.kwh)) * 1.25;
   return dias.filter((d) => d.kwh > limite);
 }
+
+// Valores de ejemplo para la demostración, no son los tipos ni precios vigentes
+export const IMPUESTO_ELECTRICO = 0.0511;
+export const IVA = 0.21;
+export const ALQUILER_CONTADOR = 0.8;
+
+const redondear = (n: number) => Math.round(n * 100) / 100;
+
+/** Factura de un mes de 30 días. Cada línea se redondea a céntimos y el total es su suma. */
+export function calcularFactura(t: Tarifa, kwh: number, potencia: number) {
+  const coste = costeMensual(t, kwh, potencia);
+  const energia = redondear(coste.energia);
+  const terminoPotencia = redondear(coste.potencia);
+  const impuesto = redondear((energia + terminoPotencia) * IMPUESTO_ELECTRICO);
+  const contador = ALQUILER_CONTADOR;
+  const iva = redondear((energia + terminoPotencia + impuesto + contador) * IVA);
+  const total = redondear(energia + terminoPotencia + impuesto + contador + iva);
+  return { energia, potencia: terminoPotencia, impuesto, contador, iva, total };
+}

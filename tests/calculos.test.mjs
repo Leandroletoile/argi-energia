@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { costeMensual, diasInusuales, euros, media, variacion } from "../lib/calculos.ts";
+import { calcularFactura, costeMensual, diasInusuales, euros, media, variacion } from "../lib/calculos.ts";
 
 const tarifa = { nombre: "Prueba", tipo: "Fija", precioKwh: 0.2, precioKwDia: 0.1, descripcion: "" };
 
@@ -34,4 +34,13 @@ test("diasInusuales marca solo lo que supera la media en más de un 25 %", () =>
 
 test("euros usa formato español", () => {
   assert.match(euros(61.65), /^61,65\s€$/);
+});
+
+test("calcularFactura: el total es la suma de las líneas", () => {
+  const f = calcularFactura({ ...tarifa, precioKwh: 0.165 }, 290, 4.6);
+  assert.equal(f.energia, 47.85);
+  assert.equal(f.potencia, 13.8);
+  const suma = f.energia + f.potencia + f.impuesto + f.contador + f.iva;
+  assert.equal(f.total, Math.round(suma * 100) / 100);
+  assert.equal(f.total, 79.38);
 });

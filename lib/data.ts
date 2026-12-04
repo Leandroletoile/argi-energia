@@ -1,4 +1,5 @@
 // Datos de demostración: ninguno es real.
+import { calcularFactura } from "./calculos";
 export const meses = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
 
 const kwh2025 = [305, 281, 252, 230, 214, 222, 260, 279, 236, 244, 281, 312];
@@ -28,14 +29,17 @@ export const tarifas: Tarifa[] = [
 
 export type Estado = "Pagada" | "Pendiente" | "Vencida";
 export type Factura = { id: string; mes: string; anio: number; kwh: number; importe: number; estado: Estado };
-export const facturas: Factura[] = [
-  { id: "F-2026-11", mes: "Noviembre", anio: 2026, kwh: 290, importe: 71.4, estado: "Pendiente" },
-  { id: "F-2026-10", mes: "Octubre", anio: 2026, kwh: 238, importe: 61.85, estado: "Pagada" },
-  { id: "F-2026-09", mes: "Septiembre", anio: 2026, kwh: 224, importe: 58.9, estado: "Vencida" },
-  { id: "F-2026-08", mes: "Agosto", anio: 2026, kwh: 265, importe: 67.2, estado: "Pagada" },
-  { id: "F-2026-07", mes: "Julio", anio: 2026, kwh: 248, importe: 63.7, estado: "Pagada" },
-  { id: "F-2025-12", mes: "Diciembre", anio: 2025, kwh: 312, importe: 76.3, estado: "Pagada" },
+const emitidas: Omit<Factura, "importe">[] = [
+  { id: "F-2026-11", mes: "Noviembre", anio: 2026, kwh: 290, estado: "Pendiente" },
+  { id: "F-2026-10", mes: "Octubre", anio: 2026, kwh: 238, estado: "Pagada" },
+  { id: "F-2026-09", mes: "Septiembre", anio: 2026, kwh: 224, estado: "Vencida" },
+  { id: "F-2026-08", mes: "Agosto", anio: 2026, kwh: 265, estado: "Pagada" },
+  { id: "F-2026-07", mes: "Julio", anio: 2026, kwh: 248, estado: "Pagada" },
+  { id: "F-2025-12", mes: "Diciembre", anio: 2025, kwh: 312, estado: "Pagada" },
 ];
+
+// El importe sale de la misma fórmula que el comparador (tarifa Fija estable)
+export const facturas: Factura[] = emitidas.map((f) => ({ ...f, importe: calcularFactura(tarifas[0], f.kwh, suministro.potencia).total }));
 
 export const titular = {
   nombre: "Ane Etxeberria (ficticia)",

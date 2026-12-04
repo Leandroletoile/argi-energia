@@ -4,7 +4,7 @@ import ConsumoChart from "@/components/ConsumoChart";
 import StatCard from "@/components/StatCard";
 import { Card } from "@/components/ui/Card";
 import { consumo, diario, facturas, suministro, tarifas, titular } from "@/lib/data";
-import { costeMensual, diasInusuales, euros, numero, variacion } from "@/lib/calculos";
+import { calcularFactura, diasInusuales, euros, numero, variacion } from "@/lib/calculos";
 
 const accesos = [
   { href: "/consumo", texto: "Analizar consumo" },
@@ -16,8 +16,8 @@ const accesos = [
 export default function Home() {
   const actual = consumo[consumo.length - 1].kwh;
   const cambio = variacion(actual, consumo[consumo.length - 2].kwh);
-  const estimado = costeMensual(tarifas[0], actual, suministro.potencia).total;
-  const mejor = Math.min(...tarifas.map((t) => costeMensual(t, actual, suministro.potencia).total));
+  const estimado = calcularFactura(tarifas[0], actual, suministro.potencia).total;
+  const mejor = Math.min(...tarifas.map((t) => calcularFactura(t, actual, suministro.potencia).total));
   const alertas = diasInusuales(diario);
 
   return (
@@ -32,7 +32,7 @@ export default function Home() {
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <StatCard label="Consumo en noviembre" valor={`${actual} kWh`} detalle={`${cambio > 0 ? "▲" : "▼"} ${Math.abs(cambio)} % frente a octubre`} Icon={Zap} />
-        <StatCard label="Próxima factura estimada" valor={euros(estimado)} detalle="Sin impuestos" Icon={Euro} />
+        <StatCard label="Próxima factura estimada" valor={euros(estimado)} detalle="Con impuestos de ejemplo" Icon={Euro} />
         <StatCard label="Potencia contratada" valor={`${numero(suministro.potencia)} kW`} Icon={PlugZap} />
         <StatCard label="Próxima facturación" valor={suministro.proximaFactura} Icon={CalendarDays} />
         <StatCard label="Última factura" valor={facturas[0].estado} detalle={euros(facturas[0].importe)} Icon={ReceiptText} />
