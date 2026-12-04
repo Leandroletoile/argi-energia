@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bosque: #0b1417;
+  --color-lima: #1fcbb8;
+  --color-niebla: #f4f7f7;
+  --color-tinta: #162023;
+}
+
+body { background: var(--color-niebla); color: var(--color-tinta); font-family: system-ui, sans-serif; }
+:focus-visible { outline: 3px solid var(--color-bosque); outline-offset: 2px; }
+
+@media print {
+  body * { visibility: hidden; }
+  dialog[open], dialog[open] * { visibility: visible; }
+  .no-print { display: none; }
+}
+
+button:not(:disabled), select, summary,
+input[type="range"], input[type="checkbox"] {
+  cursor: pointer;
+}
+
+.marca {
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}

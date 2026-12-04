@@ -1,0 +1,90 @@
+"use client";
+import { useRef, useState } from "react";
+import { Card } from "@/components/ui/Card";
+import { Estado, Factura, facturas } from "@/lib/data";
+import { euros } from "@/lib/calculos";
+
+const color: Record<Estado, string> = { Pagada: "bg-emerald-100 text-emerald-900", Pendiente: "bg-amber-100 text-amber-900", Vencida: "bg-red-100 text-red-900" };
+
+export default function Facturas() {
+  const [estado, setEstado] = useState("Todos");
+  const [anio, setAnio] = useState("Todos");
+  const [texto, setTexto] = useState("");
+  const [detalle, setDetalle] = useState<Factura | null>(null);
+  const dialogo = useRef<HTMLDialogElement>(null);
+
+  const visibles = facturas.filter((f) =>
+    (estado === "Todos" || f.estado === estado) &&
+    (anio === "Todos" || String(f.anio) === anio) &&
+    `${f.id} ${f.mes}`.toLowerCase().includes(texto.trim().toLowerCase()));
+
+  const exportar = () => {
+    const filas = [
+      ["Numero", "Mes", "Año", "Importe", "Estado"],
+      ...visibles.map((f) => [f.id, f.mes, f.anio, f.importe.toFixed(2).replace(".", ","), f.estado]),
+    ];
+    const blob = new Blob(["\uFEFF" + filas.map((f) => f.join(";")).join("\n")], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "facturas-demo.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const abrir = (f: Factura) => { setDetalle(f); dialogo.current?.showModal(); };
+  const campo = "rounded-lg border bg-white p-2";
+
+  return (
+    <>
+      <h1 className="text-3xl font-bold">Facturas</h1>
+      <div className="flex flex-wrap gap-2">
+        <input type="search" aria-label="Buscar factura" placeholder="Buscar por mes o número" value={texto} onChange={(e) => setTexto(e.target.value)} className={campo} />
+        <select aria-label="Estado" value={estado} onChange={(e) => setEstado(e.target.value)} className={campo}>
+          {["Todos", "Pagada", "Pendiente", "Vencida"].map((o) => <option key={o}>{o}</option>)}
+        </select>
+        <select aria-label="Año" value={anio} onChange={(e) => setAnio(e.target.value)} className={campo}>
+          {["Todos", "2026", "2025"].map((o) => <option key={o}>{o}</option>)}
+        </select>
+        <button onClick={exportar} disabled={!visibles.length} className="rounded-lg bg-bosque px-4 py-2 text-white disabled:opacity-50">Exportar CSV</button>
+      </div>
+      <Card className="overflow-x-auto">
+        {visibles.length === 0 ? <p>No hay facturas con esos filtros.</p> : (
+          <table className="w-full text-left text-sm">
+            <thead><tr><th className="p-2">Número</th><th>Período</th><th>Importe</th><th>Estado</th><th><span className="sr-only">Acciones</span></th></tr></thead>
+            <tbody>
+              {visibles.map((f) => (
+                <tr key={f.id} className="border-t hover:bg-slate-50">
+                  <td className="p-2">{f.id}</td><td>{f.mes} {f.anio}</td><td>{euros(f.importe)}</td>
+                  <td><span className={`rounded-full px-2 py-1 ${color[f.estado]}`}>{f.estado}</span></td>
+                  <td><button onClick={() => abrir(f)} className="underline">Ver detalle</button></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </Card>
+      <dialog ref={dialogo} className="m-auto w-[min(28rem,90vw)] rounded-2xl p-6 backdrop:bg-black/60">
+        {detalle && (
+          <>
+            <h2 className="text-xl font-bold">Factura de demostración {detalle.id}</h2>
+            <p className="text-sm">Sin validez fiscal. Datos ficticios.</p>
+            {/* Reparto ilustrativo del importe total */}
+            <dl className="my-4 grid grid-cols-2 gap-2">
+              <dt>Período</dt><dd>{detalle.mes} {detalle.anio}</dd>
+              <dt>Consumo</dt><dd>{detalle.kwh} kWh</dd>
+              <dt>Energía</dt><dd>{euros(detalle.importe * 0.65)}</dd>
+              <dt>Potencia</dt><dd>{euros(detalle.importe * 0.2)}</dd>
+              <dt>Otros conceptos</dt><dd>{euros(detalle.importe * 0.15)}</dd>
+              <dt className="font-bold">Total</dt><dd className="font-bold">{euros(detalle.importe)}</dd>
+            </dl>
+            <div className="no-print flex gap-2">
+              <button onClick={() => window.print()} className="rounded-lg bg-bosque px-4 py-2 text-white">Guardar como PDF</button>
+              <button onClick={() => dialogo.current?.close()} className="rounded-lg border px-4 py-2">Cerrar</button>
+            </div>
+          </>
+        )}
+      </dialog>
+    </>
+  );
+}

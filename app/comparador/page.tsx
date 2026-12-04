@@ -1,0 +1,54 @@
+"use client";
+import { useState } from "react";
+import ConsumoChart from "@/components/ConsumoChart";
+import { Card } from "@/components/ui/Card";
+import { suministro, tarifas } from "@/lib/data";
+import { costeMensual, euros } from "@/lib/calculos";
+
+const potencias = [2.3, 3.45, 4.6, 5.75, 6.9];
+
+export default function Comparador() {
+  const [kwh, setKwh] = useState(290);
+  const [potencia, setPotencia] = useState(suministro.potencia);
+  const resultados = tarifas
+    .map((t) => ({ ...t, coste: costeMensual(t, kwh, potencia) }))
+    .sort((a, b) => a.coste.total - b.coste.total);
+  const actual = costeMensual(tarifas[0], kwh, potencia).total;
+  const grafico = resultados.map((r) => ({ nombre: r.nombre, energia: +r.coste.energia.toFixed(2), potencia: +r.coste.potencia.toFixed(2) }));
+
+  return (
+    <>
+      <h1 className="text-3xl font-bold">Comparador de tarifas</h1>
+      <Card className="grid gap-4 md:grid-cols-2">
+        <label className="font-semibold">Consumo mensual: {kwh} kWh
+          <input type="range" min={50} max={800} step={10} value={kwh} onChange={(e) => setKwh(Number(e.target.value))} className="mt-3 w-full accent-bosque" />
+        </label>
+        <label className="font-semibold">Potencia contratada
+          <select value={potencia} onChange={(e) => setPotencia(Number(e.target.value))} className="mt-2 block w-full rounded-lg border p-2">
+            {potencias.map((p) => <option key={p} value={p}>{p} kW</option>)}
+          </select>
+        </label>
+      </Card>
+      <div className="grid gap-4 md:grid-cols-3">
+        {resultados.map((r, i) => {
+          const ahorro = (actual - r.coste.total) * 12;
+          return (
+            <Card key={r.nombre} className={i === 0 ? "ring-2 ring-lima" : ""}>
+              {i === 0 && <span className="rounded-full bg-lima px-2 py-1 text-xs font-semibold">Más económica</span>}
+              <h2 className="mt-2 font-semibold">{r.nombre} · {r.tipo}</h2>
+              <p className="text-2xl font-bold">{euros(r.coste.total)}<span className="text-sm font-normal"> /mes</span></p>
+              <p className="text-sm">Energía {euros(r.coste.energia)} + potencia {euros(r.coste.potencia)}</p>
+              <p className="my-2 text-sm">{r.descripcion}</p>
+              <p className="text-sm font-semibold">{ahorro >= 0 ? "Ahorro" : "Sobrecoste"} anual: {euros(Math.abs(ahorro))}</p>
+            </Card>
+          );
+        })}
+      </div>
+      <Card>
+        <h2 className="mb-3 font-semibold">Desglose mensual</h2>
+        <ConsumoChart data={grafico} x="nombre" unidad="euros" series={[{ key: "energia", nombre: "Energía (€)", color: "#1fcbb8" }, { key: "potencia", nombre: "Potencia (€)", color: "#0b1417" }]} />
+      </Card>
+      <p className="text-sm">Precios de demostración, no son tarifas reales de mercado. Sin impuestos. El ahorro se compara con la tarifa Fija estable.</p>
+    </>
+  );
+}
