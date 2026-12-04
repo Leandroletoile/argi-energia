@@ -1,14 +1,16 @@
-import { Factura, suministro, titular } from "@/lib/data";
-import { euros } from "@/lib/calculos";
+import { Factura, suministro, tarifas, titular } from "@/lib/data";
+import { IMPUESTO_ELECTRICO, IVA, calcularFactura, euros } from "@/lib/calculos";
 
 export default function FacturaDocumento({ factura: f }: { factura: Factura }) {
-  // Reparto ilustrativo del importe total
-  const energia = Math.round(f.importe * 65) / 100;
-  const potencia = Math.round(f.importe * 20) / 100;
+  const tarifa = tarifas[0];
+  const d = calcularFactura(tarifa, f.kwh, suministro.potencia);
+  const pct = (n: number) => (n * 100).toLocaleString("es-ES");
   const conceptos = [
-    { nombre: "Energía consumida", detalle: `${f.kwh} kWh`, importe: energia },
-    { nombre: "Potencia contratada", detalle: `${suministro.potencia.toLocaleString("es-ES")} kW`, importe: potencia },
-    { nombre: "Otros conceptos", detalle: "", importe: f.importe - energia - potencia },
+    { nombre: "Energía consumida", detalle: `${f.kwh} kWh × ${tarifa.precioKwh.toLocaleString("es-ES")} €`, importe: d.energia },
+    { nombre: "Potencia contratada", detalle: `${suministro.potencia.toLocaleString("es-ES")} kW × 30 días × ${tarifa.precioKwDia.toLocaleString("es-ES")} €`, importe: d.potencia },
+    { nombre: "Impuesto eléctrico", detalle: `${pct(IMPUESTO_ELECTRICO)} % de ejemplo`, importe: d.impuesto },
+    { nombre: "Alquiler del contador", detalle: "Importe de ejemplo", importe: d.contador },
+    { nombre: "IVA", detalle: `${pct(IVA)} % de ejemplo`, importe: d.iva },
   ];
 
   return (
@@ -56,7 +58,7 @@ export default function FacturaDocumento({ factura: f }: { factura: Factura }) {
       </p>
 
       <footer className="mt-6 border-t pt-3 text-xs text-slate-600">
-        Documento sin validez fiscal. Marca y datos ficticios; el reparto por conceptos es ilustrativo.
+        Documento sin validez fiscal. Marca y datos ficticios; precios e impuestos de ejemplo, calculados para un mes de 30 días.
       </footer>
     </article>
   );
