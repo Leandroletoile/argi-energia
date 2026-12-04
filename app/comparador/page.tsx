@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import ConsumoChart from "@/components/ConsumoChart";
 import { Card } from "@/components/ui/Card";
 import { suministro, tarifas } from "@/lib/data";
@@ -40,6 +41,8 @@ export default function Comparador() {
               <p className="text-sm">Energía {euros(r.coste.energia)} + potencia {euros(r.coste.potencia)}</p>
               <p className="my-2 text-sm">{r.descripcion}</p>
               <p className="text-sm font-semibold">{ahorro >= 0 ? "Ahorro" : "Sobrecoste"} anual: {euros(Math.abs(ahorro))}</p>
+              <Link href={{ pathname: "/contratar", query: { tarifa: r.nombre, kwh, potencia } }}
+                className="mt-3 block rounded-lg bg-bosque px-4 py-2 text-center text-sm text-white">Contratar {r.nombre}</Link>
             </Card>
           );
         })}

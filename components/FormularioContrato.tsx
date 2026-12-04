@@ -1,0 +1,128 @@
+"use client";
+import { FormEvent, useState } from "react";
+import Link from "next/link";
+import { Card } from "@/components/ui/Card";
+import { suministro, tarifas, titular } from "@/lib/data";
+import { costeMensual, euros, numero } from "@/lib/calculos";
+import { Datos, Errores, referencia, validarDatos } from "@/lib/contratacion";
+
+const pasos = ["Datos", "Suministro", "Resumen", "Confirmación"];
+const potencias = [2.3, 3.45, 4.6, 5.75, 6.9];
+const campos: { clave: keyof Datos; etiqueta: string; tipo: string }[] = [
+  { clave: "nombre", etiqueta: "Nombre completo", tipo: "text" },
+  { clave: "email", etiqueta: "Email", tipo: "email" },
+  { clave: "telefono", etiqueta: "Teléfono", tipo: "tel" },
+  { clave: "direccion", etiqueta: "Dirección del suministro", tipo: "text" },
+];
+const boton = "rounded-lg bg-bosque px-4 py-2 text-white disabled:opacity-50";
+const secundario = "rounded-lg border px-4 py-2";
+
+export default function FormularioContrato({ tarifaInicial, kwhInicial, potenciaInicial }: { tarifaInicial?: string; kwhInicial: number; potenciaInicial: number }) {
+  const [paso, setPaso] = useState(0);
+  const [nombreTarifa, setNombreTarifa] = useState((tarifas.find((t) => t.nombre === tarifaInicial) ?? tarifas[0]).nombre);
+  const [kwh, setKwh] = useState(kwhInicial >= 50 && kwhInicial <= 800 ? kwhInicial : 290);
+  const [potencia, setPotencia] = useState(potencias.includes(potenciaInicial) ? potenciaInicial : suministro.potencia);
+  const [datos, setDatos] = useState<Datos>({ nombre: "Ane Etxeberria", email: titular.email, telefono: titular.telefono, direccion: titular.direccion });
+  const [errores, setErrores] = useState<Errores>({});
+  const [acepto, setAcepto] = useState(false);
+  const [codigo, setCodigo] = useState("");
+
+  const tarifa = tarifas.find((t) => t.nombre === nombreTarifa) ?? tarifas[0];
+  const coste = costeMensual(tarifa, kwh, potencia);
+
+  function enviarDatos(e: FormEvent) {
+    e.preventDefault();
+    const nuevos = validarDatos(datos);
+    setErrores(nuevos);
+    if (!Object.keys(nuevos).length) setPaso(1);
+  }
+
+  function confirmar() {
+    setCodigo(referencia(new Date()));
+    setPaso(3);
+  }
+
+  return (
+    <>
+      <h1 className="text-3xl font-bold">Contratar tarifa</h1>
+      <p className="text-sm">Simulación: no se envía nada ni se piden datos bancarios. Usa datos inventados.</p>
+      <ol className="grid grid-cols-4 gap-2 text-xs sm:text-sm">
+        {pasos.map((p, i) => (
+          <li key={p} aria-current={i === paso ? "step" : undefined}
+            className={`border-t-4 pt-2 ${i <= paso ? "border-lima font-semibold" : "border-slate-300 text-slate-500"}`}>{i + 1}. {p}</li>
+        ))}
+      </ol>
+
+      {paso === 0 && (
+        <Card key="datos">
+          <form onSubmit={enviarDatos} noValidate className="space-y-4">
+            {campos.map((c) => (
+              <div key={c.clave}>
+                <label htmlFor={c.clave} className="block font-semibold">{c.etiqueta}</label>
+                <input id={c.clave} type={c.tipo} value={datos[c.clave]} aria-invalid={!!errores[c.clave]}
+                  onChange={(e) => setDatos({ ...datos, [c.clave]: e.target.value })}
+                  className="w-full max-w-md rounded-lg border p-2" />
+                {errores[c.clave] && <p role="alert" className="text-sm text-red-700">{errores[c.clave]}</p>}
+              </div>
+            ))}
+            <button className={boton}>Continuar</button>
+          </form>
+        </Card>
+      )}
+
+      {paso === 1 && (
+        <Card key="suministro" className="space-y-4">
+          <label className="block font-semibold">Tarifa
+            <select value={nombreTarifa} onChange={(e) => setNombreTarifa(e.target.value)} className="mt-1 block w-full max-w-md rounded-lg border p-2">
+              {tarifas.map((t) => <option key={t.nombre}>{t.nombre}</option>)}
+            </select>
+          </label>
+          <label className="block font-semibold">Potencia
+            <select value={potencia} onChange={(e) => setPotencia(Number(e.target.value))} className="mt-1 block w-full max-w-md rounded-lg border p-2">
+              {potencias.map((p) => <option key={p} value={p}>{numero(p)} kW</option>)}
+            </select>
+          </label>
+          <label className="block max-w-md font-semibold">Consumo mensual estimado: {kwh} kWh
+            <input type="range" min={50} max={800} step={10} value={kwh} onChange={(e) => setKwh(Number(e.target.value))} className="mt-2 w-full accent-bosque" />
+          </label>
+          <div className="flex gap-2">
+            <button onClick={() => setPaso(0)} className={secundario}>Atrás</button>
+            <button onClick={() => setPaso(2)} className={boton}>Continuar</button>
+          </div>
+        </Card>
+      )}
+
+      {paso === 2 && (
+        <Card key="resumen" className="space-y-4">
+          <dl className="grid gap-2 sm:grid-cols-2">
+            <div><dt className="text-sm">Titular</dt><dd>{datos.nombre}</dd></div>
+            <div><dt className="text-sm">Contacto</dt><dd>{datos.email} · {datos.telefono}</dd></div>
+            <div><dt className="text-sm">Dirección</dt><dd>{datos.direccion}</dd></div>
+            <div><dt className="text-sm">Tarifa</dt><dd>{tarifa.nombre} ({tarifa.tipo})</dd></div>
+            <div><dt className="text-sm">Potencia y consumo</dt><dd>{numero(potencia)} kW · {kwh} kWh/mes</dd></div>
+            <div><dt className="text-sm">Coste estimado</dt><dd className="text-2xl font-bold">{euros(coste.total)}<span className="text-sm font-normal"> /mes, sin impuestos</span></dd></div>
+          </dl>
+          <label className="flex gap-2">
+            <input type="checkbox" checked={acepto} onChange={(e) => setAcepto(e.target.checked)} />
+            Entiendo que es una simulación y no genera ningún contrato.
+          </label>
+          <div className="flex gap-2">
+            <button onClick={() => setPaso(1)} className={secundario}>Atrás</button>
+            <button onClick={confirmar} disabled={!acepto} className={boton}>Confirmar solicitud</button>
+          </div>
+        </Card>
+      )}
+
+      {paso === 3 && (
+        <Card key="confirmacion" className="space-y-3">
+          <h2 role="status" className="text-xl font-bold">Solicitud de demostración registrada</h2>
+          <p>Referencia <strong>{codigo}</strong> · {tarifa.nombre} · {euros(coste.total)} /mes estimados.</p>
+          <div className="flex gap-2">
+            <Link href="/" className={boton}>Volver al inicio</Link>
+            <Link href="/comparador" className={secundario}>Ver otras tarifas</Link>
+          </div>
+        </Card>
+      )}
+    </>
+  );
+}
