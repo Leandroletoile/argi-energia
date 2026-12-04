@@ -2,7 +2,9 @@
 import { useRef, useState } from "react";
 import { Card } from "@/components/ui/Card";
 import FacturaDocumento from "@/components/FacturaDocumento";
-import { Estado, Factura, facturas } from "@/lib/data";
+import PagoSimulado from "@/components/PagoSimulado";
+import { Estado, Factura } from "@/lib/data";
+import { useFacturas } from "@/lib/useFacturas";
 import { euros } from "@/lib/calculos";
 
 const color: Record<Estado, string> = { Pagada: "bg-emerald-100 text-emerald-900", Pendiente: "bg-amber-100 text-amber-900", Vencida: "bg-red-100 text-red-900" };
@@ -11,7 +13,10 @@ export default function Facturas() {
   const [estado, setEstado] = useState("Todos");
   const [anio, setAnio] = useState("Todos");
   const [texto, setTexto] = useState("");
-  const [detalle, setDetalle] = useState<Factura | null>(null);
+  const [seleccion, setSeleccion] = useState<string | null>(null);
+  const [aviso, setAviso] = useState("");
+  const { lista: facturas, hayPagos, pagar, restablecer } = useFacturas();
+  const detalle = facturas.find((f) => f.id === seleccion);
   const dialogo = useRef<HTMLDialogElement>(null);
 
   const visibles = facturas.filter((f) =>
@@ -33,7 +38,7 @@ export default function Facturas() {
     URL.revokeObjectURL(url);
   };
 
-  const abrir = (f: Factura) => { setDetalle(f); dialogo.current?.showModal(); };
+  const abrir = (f: Factura) => { setSeleccion(f.id); setAviso(""); dialogo.current?.showModal(); };
   // El título de la página se usa como nombre sugerido del PDF
   const imprimir = () => {
     const titulo = document.title;
@@ -56,6 +61,9 @@ export default function Facturas() {
         </select>
         <button onClick={exportar} disabled={!visibles.length} className="rounded-lg bg-bosque px-4 py-2 text-white disabled:opacity-50">Exportar CSV</button>
       </div>
+      {hayPagos && (
+        <p className="text-sm">Hay pagos simulados guardados en este navegador. <button onClick={restablecer} className="underline">Restablecer demo</button></p>
+      )}
       <Card className="overflow-x-auto">
         {visibles.length === 0 ? <p>No hay facturas con esos filtros.</p> : (
           <table className="w-full text-left text-sm">
@@ -65,7 +73,8 @@ export default function Facturas() {
                 <tr key={f.id} className="border-t hover:bg-slate-50">
                   <td className="p-2">{f.id}</td><td>{f.mes} {f.anio}</td><td>{euros(f.importe)}</td>
                   <td><span className={`rounded-full px-2 py-1 ${color[f.estado]}`}>{f.estado}</span></td>
-                  <td><button onClick={() => abrir(f)} className="underline">Ver detalle</button></td>
+                  <td><button onClick={() => abrir(f)} className="underline">Ver detalle</button>
+                    {f.estado !== "Pagada" && <button onClick={() => abrir(f)} className="ml-3 rounded-lg bg-lima px-3 py-1 font-semibold text-bosque">Pagar</button>}</td>
                 </tr>
               ))}
             </tbody>
@@ -76,6 +85,12 @@ export default function Facturas() {
         {detalle && (
           <>
             <FacturaDocumento factura={detalle} />
+            <div className="no-print">
+              {detalle.estado !== "Pagada" && (
+                <PagoSimulado key={detalle.id} factura={detalle} onPagar={() => { pagar(detalle.id); setAviso("Pago simulado registrado."); }} />
+              )}
+              <p role="status" className="mt-2 text-sm font-semibold">{aviso}</p>
+            </div>
             <div className="no-print mt-4 flex gap-2">
               <button onClick={imprimir} className="rounded-lg bg-bosque px-4 py-2 text-white">Guardar como PDF</button>
               <button onClick={() => dialogo.current?.close()} className="rounded-lg border px-4 py-2">Cerrar</button>
