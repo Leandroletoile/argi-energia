@@ -23,8 +23,8 @@ export default function Home() {
   return (
     <>
       <section className="relative overflow-hidden rounded-2xl bg-bosque text-white">
-        <img src="/brand/hero.svg" alt="" className="absolute inset-0 h-full w-full object-cover" />
-        <div className="relative bg-black/70 p-8">
+        <img src="/brand/hero.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="relative bg-linear-to-r from-black/70 via-black/30 to-transparent p-8">
           <h1 className="text-3xl font-semibold">Hola, {titular.nombre.split(" ")[0]}</h1>
           <p>Este es el resumen de tu energía.</p>
         </div>
