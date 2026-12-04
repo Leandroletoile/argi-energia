@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { Zap, Euro, PlugZap, CalendarDays, PiggyBank, ReceiptText, TriangleAlert, Lightbulb } from "lucide-react";
+import { Zap, Euro, PlugZap, CalendarDays, PiggyBank, TriangleAlert, Lightbulb } from "lucide-react";
 import ConsumoChart from "@/components/ConsumoChart";
 import StatCard from "@/components/StatCard";
+import ResumenFactura from "@/components/ResumenFactura";
 import { Card } from "@/components/ui/Card";
-import { consumo, diario, facturas, suministro, tarifas, titular } from "@/lib/data";
+import { consumo, diario, suministro, tarifas, titular } from "@/lib/data";
 import { calcularFactura, diasInusuales, euros, numero, variacion } from "@/lib/calculos";
 
 const accesos = [
@@ -35,7 +36,7 @@ export default function Home() {
         <StatCard label="Próxima factura estimada" valor={euros(estimado)} detalle="Con impuestos de ejemplo" Icon={Euro} />
         <StatCard label="Potencia contratada" valor={`${numero(suministro.potencia)} kW`} Icon={PlugZap} />
         <StatCard label="Próxima facturación" valor={suministro.proximaFactura} Icon={CalendarDays} />
-        <StatCard label="Última factura" valor={facturas[0].estado} detalle={euros(facturas[0].importe)} Icon={ReceiptText} />
+        <ResumenFactura />
         <StatCard label="Ahorro posible al mes" valor={euros(estimado - mejor)} detalle="Cambiando de tarifa (simulado)" Icon={PiggyBank} />
       </div>
 
