@@ -1,13 +1,14 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Gauge, LineChart, Scale, ReceiptText, Leaf, UserRound, PenTool } from "lucide-react";
+import { Gauge, LineChart, Scale, ReceiptText, Leaf, UserRound, PenTool, Wrench } from "lucide-react";
 
 const links = [
   { href: "/", label: "Inicio", Icon: Gauge },
   { href: "/consumo", label: "Mi consumo", Icon: LineChart },
   { href: "/comparador", label: "Tarifas", Icon: Scale },
   { href: "/facturas", label: "Facturas", Icon: ReceiptText },
+  { href: "/averias", label: "Averías", Icon: Wrench },
   { href: "/eficiencia", label: "Eficiencia", Icon: Leaf },
   { href: "/cuenta", label: "Mi cuenta", Icon: UserRound },
   { href: "/diseno", label: "Diseño", Icon: PenTool },
