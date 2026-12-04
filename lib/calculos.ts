@@ -2,6 +2,8 @@ import type { Tarifa } from "./data";
 
 export const euros = (n: number) => new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" }).format(n);
 
+export const numero = (n: number) => new Intl.NumberFormat("es-ES").format(n);
+
 export const variacion = (actual: number, anterior: number) => Math.round(((actual - anterior) / anterior) * 100);
 
 export const media = (valores: number[]) => valores.reduce((s, v) => s + v, 0) / valores.length;

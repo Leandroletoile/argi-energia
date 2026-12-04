@@ -3,7 +3,7 @@ import { useState } from "react";
 import ConsumoChart from "@/components/ConsumoChart";
 import { Card } from "@/components/ui/Card";
 import { suministro, tarifas } from "@/lib/data";
-import { costeMensual, euros } from "@/lib/calculos";
+import { costeMensual, euros, numero } from "@/lib/calculos";
 
 const potencias = [2.3, 3.45, 4.6, 5.75, 6.9];
 
@@ -25,7 +25,7 @@ export default function Comparador() {
         </label>
         <label className="font-semibold">Potencia contratada
           <select value={potencia} onChange={(e) => setPotencia(Number(e.target.value))} className="mt-2 block w-full rounded-lg border p-2">
-            {potencias.map((p) => <option key={p} value={p}>{p} kW</option>)}
+            {potencias.map((p) => <option key={p} value={p}>{numero(p)} kW</option>)}
           </select>
         </label>
       </Card>

@@ -2,6 +2,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { Card } from "@/components/ui/Card";
 import { suministro, titular } from "@/lib/data";
+import { numero } from "@/lib/calculos";
 
 const CLAVE = "argi-perfil";
 const inicial = { email: titular.email, telefono: titular.telefono, avisos: true };
@@ -40,7 +41,7 @@ export default function Cuenta() {
           <div><dt className="text-sm">Titular</dt><dd>{titular.nombre}</dd></div>
           <div><dt className="text-sm">Dirección</dt><dd>{titular.direccion}</dd></div>
           <div><dt className="text-sm">CUPS</dt><dd>{titular.cups}</dd></div>
-          <div><dt className="text-sm">Potencia</dt><dd>{suministro.potencia} kW</dd></div>
+          <div><dt className="text-sm">Potencia</dt><dd>{numero(suministro.potencia)} kW</dd></div>
         </dl>
       </Card>
       <Card>
