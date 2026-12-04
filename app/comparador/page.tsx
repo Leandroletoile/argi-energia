@@ -34,13 +34,13 @@ export default function Comparador() {
         {resultados.map((r, i) => {
           const ahorro = (actual - r.coste.total) * 12;
           return (
-            <Card key={r.nombre} className={i === 0 ? "ring-2 ring-lima" : ""}>
-              {i === 0 && <span className="rounded-full bg-lima px-2 py-1 text-xs font-semibold">Más económica</span>}
-              <h2 className="mt-2 font-semibold">{r.nombre} · {r.tipo}</h2>
+            <Card key={r.nombre} className={`flex flex-col ${i === 0 ? "ring-2 ring-lima" : ""}`}>
+              <span className={`self-start rounded-full bg-lima px-2 py-1 text-xs font-semibold ${i === 0 ? "" : "invisible"}`}>Más económica</span>
+              <h2 className="mt-2 font-semibold">{r.nombre} · {r.nombre === r.tipo ? "Variable" : r.tipo}</h2>
               <p className="text-2xl font-bold">{euros(r.coste.total)}<span className="text-sm font-normal"> /mes</span></p>
               <p className="text-sm">Energía {euros(r.coste.energia)} + potencia {euros(r.coste.potencia)}</p>
               <p className="my-2 text-sm">{r.descripcion}</p>
-              <p className="text-sm font-semibold">{ahorro >= 0 ? "Ahorro" : "Sobrecoste"} anual: {euros(Math.abs(ahorro))}</p>
+              <p className="mt-auto pt-2 text-sm font-semibold">{ahorro >= 0 ? "Ahorro" : "Sobrecoste"} anual: {euros(Math.abs(ahorro))}</p>
               <Link href={{ pathname: "/contratar", query: { tarifa: r.nombre, kwh, potencia } }}
                 className="mt-3 block rounded-lg bg-bosque px-4 py-2 text-center text-sm text-white">Contratar {r.nombre}</Link>
             </Card>
