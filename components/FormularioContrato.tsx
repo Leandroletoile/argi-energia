@@ -3,7 +3,10 @@ import { FormEvent, useState } from "react";
 import Link from "next/link";
 import { Card } from "@/components/ui/Card";
 import { tarifas, titular } from "@/lib/data";
-import { costeMensual, euros, numero } from "@/lib/calculos";
+import { calcularFactura, euros, numero } from "@/lib/calculos";
+import { generarDias } from "@/lib/simulacion";
+import { repartoDelMes } from "@/lib/resumen";
+import { useSimulacion } from "@/lib/useSimulacion";
 import { Datos, Errores, normalizarDatos, referencia, validarDatos } from "@/lib/contratacion";
 import { MAX } from "@/lib/texto";
 import { useContrato } from "@/lib/useContrato";
@@ -31,7 +34,8 @@ export default function FormularioContrato({ tarifaInicial, kwhInicial, potencia
   const [codigo, setCodigo] = useState("");
 
   const tarifa = tarifas.find((t) => t.nombre === nombreTarifa) ?? tarifas[0];
-  const coste = costeMensual(tarifa, kwh, potencia);
+  const { dias: nDias } = useSimulacion();
+  const coste = calcularFactura(tarifa, kwh, potencia, repartoDelMes(generarDias(nDias)));
 
   function enviarDatos(e: FormEvent) {
     e.preventDefault();
@@ -83,6 +87,7 @@ export default function FormularioContrato({ tarifaInicial, kwhInicial, potencia
             <select value={nombreTarifa} onChange={(e) => setNombreTarifa(e.target.value)} className="mt-1 block w-full max-w-md rounded-lg border p-2">
               {tarifas.map((t) => <option key={t.nombre}>{t.nombre}</option>)}
             </select>
+            <span className="mt-1 block max-w-md text-sm font-normal">{tarifa.descripcion} <strong>Ideal si</strong> {tarifa.idealSi}</span>
           </label>
           <label className="block font-semibold">Potencia (kW a la vez)
             <select value={potencia} onChange={(e) => setPotencia(Number(e.target.value))} className="mt-1 block w-full max-w-md rounded-lg border p-2">
@@ -105,9 +110,9 @@ export default function FormularioContrato({ tarifaInicial, kwhInicial, potencia
             <div><dt className="text-sm">Titular</dt><dd>{datos.nombre}</dd></div>
             <div><dt className="text-sm">Contacto</dt><dd>{datos.email} · {datos.telefono}</dd></div>
             <div><dt className="text-sm">Dirección</dt><dd>{datos.direccion}</dd></div>
-            <div><dt className="text-sm">Tarifa</dt><dd>{tarifa.nombre} ({tarifa.tipo})</dd></div>
+            <div><dt className="text-sm">Tarifa</dt><dd>{tarifa.nombre} ({tarifa.tipo === "Fija" ? "precio fijo" : tarifa.tipo === "Variable" ? "precio variable" : "precio por franjas"})</dd></div>
             <div><dt className="text-sm">Potencia y consumo</dt><dd>{numero(potencia)} kW · {kwh} kWh/mes</dd></div>
-            <div><dt className="text-sm">Coste estimado</dt><dd className="text-2xl font-bold">{euros(coste.total)}<span className="text-sm font-normal"> /mes, sin impuestos</span></dd></div>
+            <div><dt className="text-sm">Coste estimado</dt><dd className="text-2xl font-bold">{euros(coste.total)}<span className="text-sm font-normal"> /mes, con impuestos de ejemplo</span></dd></div>
           </dl>
           <label className="flex gap-2">
             <input type="checkbox" checked={acepto} onChange={(e) => setAcepto(e.target.checked)} />

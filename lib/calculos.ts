@@ -1,4 +1,6 @@
 import type { Tarifa } from "./data";
+import { REPARTO_NOVIEMBRE, precioMedio } from "./tarifas.ts";
+import type { Reparto } from "./tarifas.ts";
 
 export const euros = (n: number) => new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" }).format(n);
 
@@ -8,9 +10,9 @@ export const variacion = (actual: number, anterior: number) => Math.round(((actu
 
 export const media = (valores: number[]) => valores.reduce((s, v) => s + v, 0) / valores.length;
 
-/** Estimación simplificada de un mes de 30 días, sin impuestos. */
-export function costeMensual(t: Tarifa, kwh: number, potencia: number) {
-  const energia = kwh * t.precioKwh;
+/** Estimación simplificada de un mes de 30 días, sin impuestos. El reparto solo afecta a las tarifas por franjas. */
+export function costeMensual(t: Tarifa, kwh: number, potencia: number, reparto: Reparto = REPARTO_NOVIEMBRE) {
+  const energia = kwh * precioMedio(t, reparto);
   const termino = potencia * t.precioKwDia * 30;
   return { energia, potencia: termino, total: energia + termino };
 }
@@ -29,8 +31,8 @@ export const ALQUILER_CONTADOR = 0.8;
 const redondear = (n: number) => Math.round(n * 100) / 100;
 
 /** Factura de un mes de 30 días. Cada línea se redondea a céntimos y el total es su suma. */
-export function calcularFactura(t: Tarifa, kwh: number, potencia: number) {
-  const coste = costeMensual(t, kwh, potencia);
+export function calcularFactura(t: Tarifa, kwh: number, potencia: number, reparto: Reparto = REPARTO_NOVIEMBRE) {
+  const coste = costeMensual(t, kwh, potencia, reparto);
   const energia = redondear(coste.energia);
   const terminoPotencia = redondear(coste.potencia);
   const impuesto = redondear((energia + terminoPotencia) * IMPUESTO_ELECTRICO);

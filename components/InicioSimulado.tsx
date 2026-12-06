@@ -8,7 +8,7 @@ import { Card } from "@/components/ui/Card";
 import { consumo, tarifas } from "@/lib/data";
 import { euros, numero } from "@/lib/calculos";
 import { consejosPotencia, potenciaMaxima } from "@/lib/potencia";
-import { diasDelMesEnCurso, estimacion, nombreMes, proyeccionMes, variacionVsNoviembre } from "@/lib/resumen";
+import { diasDelMesEnCurso, estimacion, nombreMes, proyeccionMes, repartoDelMes, variacionVsNoviembre } from "@/lib/resumen";
 import { consejos, generarDias } from "@/lib/simulacion";
 import { useContrato } from "@/lib/useContrato";
 import { useSimulacion } from "@/lib/useSimulacion";
@@ -24,7 +24,7 @@ export function TarjetasSimuladas() {
   const mes = nombreMes(dias[dias.length - 1].fecha);
   const v = variacionVsNoviembre(p.mediaDiaria);
   const { contrato } = useContrato();
-  const e = estimacion(p.kwhProyectado, tarifas, contrato.potencia, contrato.tarifa);
+  const e = estimacion(p.kwhProyectado, tarifas, contrato.potencia, contrato.tarifa, repartoDelMes(dias));
   return (
     <>
       <StatCard label={`Consumo en ${mes}`} valor={`${numero(p.kwhAcumulado)} kWh`}

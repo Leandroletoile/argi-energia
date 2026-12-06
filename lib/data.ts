@@ -21,11 +21,30 @@ export const franjas = [
 // La potencia es la del contrato inicial y la de las facturas ya emitidas; el contrato vigente vive en useContrato.
 export const suministro = { potencia: 4.6, proximaFactura: "5 de enero de 2027" };
 
-export type Tarifa = { nombre: string; tipo: "Fija" | "Indexada"; precioKwh: number; precioKwDia: number; descripcion: string };
+// precioKwh es el precio fijo, o la referencia en las que varían; franjas, si existe, manda sobre él
+export type Tarifa = {
+  nombre: string;
+  tipo: "Fija" | "Variable" | "Por franjas";
+  precioKwh: number;
+  franjas?: { punta: number; llano: number; valle: number };
+  rango?: { min: number; max: number };
+  precioKwDia: number;
+  descripcion: string;
+  idealSi: string;
+};
 export const tarifas: Tarifa[] = [
-  { nombre: "Fija estable", tipo: "Fija", precioKwh: 0.165, precioKwDia: 0.1, descripcion: "El mismo precio por kWh todo el año." },
-  { nombre: "Indexada", tipo: "Indexada", precioKwh: 0.142, precioKwDia: 0.095, descripcion: "El precio sigue al mercado; aquí se usa una media supuesta." },
-  { nombre: "Fija plus", tipo: "Fija", precioKwh: 0.152, precioKwDia: 0.125, descripcion: "Energía más barata a cambio de una potencia más cara." },
+  { nombre: "Fija estable", tipo: "Fija", precioKwh: 0.165, precioKwDia: 0.1,
+    descripcion: "El mismo precio por kWh todo el año, sin sorpresas.",
+    idealSi: "quieres pagar siempre lo mismo por kWh y olvidarte de los cambios." },
+  { nombre: "Indexada", tipo: "Variable", precioKwh: 0.142, rango: { min: 0.105, max: 0.185 }, precioKwDia: 0.095,
+    descripcion: "El precio sigue al mercado y cambia cada mes; aquí se usa una media supuesta.",
+    idealSi: "aceptas que el precio varíe a cambio de pagar menos de media." },
+  { nombre: "Por franjas", tipo: "Por franjas", precioKwh: 0.145, franjas: { punta: 0.23, llano: 0.15, valle: 0.08 }, precioKwDia: 0.105,
+    descripcion: "El kWh es caro en punta y muy barato en valle: pagas según cuándo consumes.",
+    idealSi: "concentras tu consumo de noche o en fin de semana (franja valle)." },
+  { nombre: "Fija plus", tipo: "Fija", precioKwh: 0.13, precioKwDia: 0.15,
+    descripcion: "Energía más barata a cambio de una potencia más cara.",
+    idealSi: "consumes bastante y tienes una potencia contratada baja." },
 ];
 
 export type Estado = "Pagada" | "Pendiente" | "Vencida";
