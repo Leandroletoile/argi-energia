@@ -3,16 +3,19 @@ import { useMemo, useState } from "react";
 import { Leaf, PiggyBank, TriangleAlert } from "lucide-react";
 import StatCard from "@/components/StatCard";
 import { Card } from "@/components/ui/Card";
-import { consumo, tarifas } from "@/lib/data";
+import { consumo } from "@/lib/data";
 import { diasInusuales, euros, numero } from "@/lib/calculos";
+import { consejosPotencia } from "@/lib/potencia";
 import { co2Evitado, objetivoAhorro } from "@/lib/eficiencia";
 import { diasDelMesEnCurso, nombreMes, proyeccionMes } from "@/lib/resumen";
 import { consejos as consejosSimulados, generarDias } from "@/lib/simulacion";
+import { useContrato } from "@/lib/useContrato";
 import { useSimulacion } from "@/lib/useSimulacion";
 
 export default function Eficiencia() {
   const [objetivo, setObjetivo] = useState(10);
   const { dias: n } = useSimulacion();
+  const { contrato, tarifa } = useContrato();
   const dias = useMemo(() => generarDias(n), [n]);
   const mes = nombreMes(dias[dias.length - 1].fecha);
   const proyectado = proyeccionMes(dias).kwhProyectado;
@@ -21,6 +24,7 @@ export default function Eficiencia() {
   const inusuales = diasInusuales(diasDelMesEnCurso(dias).map((d) => ({ dia: d.fecha, kwh: d.kwh }))).length;
   const consejos = [
     ...consejosSimulados(dias).map((c) => c.texto),
+    ...consejosPotencia(dias, contrato.potencia, tarifa.precioKwDia).map((c) => c.texto),
     proyectado > anterior ? "Vas a consumir más que el mes anterior: revisa calefacción y termo." : "Vas a consumir menos que el mes anterior, mantén tus hábitos.",
     "Desconecta los equipos en espera durante la noche.",
   ];
@@ -37,7 +41,7 @@ export default function Eficiencia() {
         <p className="mt-1 text-xs">La meta se calcula sobre el consumo de noviembre y la proyección usa tu contador simulado.</p>
       </Card>
       <div className="grid gap-4 sm:grid-cols-3">
-        <StatCard label="Ahorro si cumples" valor={`${numero(ahorro)} kWh`} detalle={euros(ahorro * tarifas[0].precioKwh)} Icon={PiggyBank} />
+        <StatCard label="Ahorro si cumples" valor={`${numero(ahorro)} kWh`} detalle={euros(ahorro * tarifa.precioKwh)} Icon={PiggyBank} />
         <StatCard label="CO₂ evitado (estimado)" valor={`${numero(co2Evitado(ahorro))} kg`} detalle="Factor supuesto" Icon={Leaf} />
         <StatCard label="Días inusuales" valor={String(inusuales)} detalle={`En ${mes}, según tu contador`} Icon={TriangleAlert} />
       </div>

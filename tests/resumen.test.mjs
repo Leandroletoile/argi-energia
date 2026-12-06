@@ -38,6 +38,13 @@ test("variacionVsNoviembre compara con la media de noviembre", () => {
   assert.equal(variacionVsNoviembre(MEDIA_NOVIEMBRE * 0.5), -50);
 });
 
+test("estimacion usa la tarifa actual indicada por nombre", () => {
+  const b = estimacion(290, tarifas, 4.6, "B");
+  assert.equal(b.estimado, estimacion(290, [tarifas[1]], 4.6).estimado);
+  assert.equal(estimacion(290, tarifas, 4.6, "no existe").estimado, estimacion(290, tarifas, 4.6).estimado);
+  assert.equal(b.ahorro, 0);
+});
+
 test("estimacion usa la primera tarifa y calcula el ahorro con la mejor", () => {
   const e = estimacion(290, tarifas, 4.6);
   assert.ok(e.mejor <= e.estimado);

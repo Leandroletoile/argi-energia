@@ -1,14 +1,16 @@
 "use client";
 import { useMemo } from "react";
 import Link from "next/link";
-import { Euro, PiggyBank, TriangleAlert, Zap } from "lucide-react";
+import { Euro, PiggyBank, PlugZap, TriangleAlert, Zap } from "lucide-react";
 import ConsumoChart from "@/components/ConsumoChart";
 import StatCard from "@/components/StatCard";
 import { Card } from "@/components/ui/Card";
-import { consumo, suministro, tarifas } from "@/lib/data";
+import { consumo, tarifas } from "@/lib/data";
 import { euros, numero } from "@/lib/calculos";
-import { estimacion, nombreMes, proyeccionMes, variacionVsNoviembre } from "@/lib/resumen";
+import { consejosPotencia, potenciaMaxima } from "@/lib/potencia";
+import { diasDelMesEnCurso, estimacion, nombreMes, proyeccionMes, variacionVsNoviembre } from "@/lib/resumen";
 import { consejos, generarDias } from "@/lib/simulacion";
+import { useContrato } from "@/lib/useContrato";
 import { useSimulacion } from "@/lib/useSimulacion";
 
 function useDias() {
@@ -21,15 +23,26 @@ export function TarjetasSimuladas() {
   const p = proyeccionMes(dias);
   const mes = nombreMes(dias[dias.length - 1].fecha);
   const v = variacionVsNoviembre(p.mediaDiaria);
-  const e = estimacion(p.kwhProyectado, tarifas, suministro.potencia);
+  const { contrato } = useContrato();
+  const e = estimacion(p.kwhProyectado, tarifas, contrato.potencia, contrato.tarifa);
   return (
     <>
       <StatCard label={`Consumo en ${mes}`} valor={`${numero(p.kwhAcumulado)} kWh`}
         detalle={`${p.diasTranscurridos} ${p.diasTranscurridos === 1 ? "día" : "días"} · ${v >= 0 ? "▲" : "▼"} ${Math.abs(v)} % frente a la media de noviembre`} Icon={Zap} />
       <StatCard label="Próxima factura estimada" valor={euros(e.estimado)}
-        detalle={`Proyección de ${numero(p.kwhProyectado)} kWh en el mes, con impuestos de ejemplo`} Icon={Euro} />
+        detalle={`${contrato.tarifa} · ${numero(contrato.potencia)} kW · ${numero(p.kwhProyectado)} kWh proyectados, con impuestos de ejemplo`} Icon={Euro} />
       <StatCard label="Ahorro posible al mes" valor={euros(e.ahorro)} detalle="Cambiando de tarifa (simulado)" Icon={PiggyBank} />
     </>
+  );
+}
+
+export function PotenciaInicio() {
+  const dias = useDias();
+  const { contrato } = useContrato();
+  const maximo = potenciaMaxima(diasDelMesEnCurso(dias));
+  return (
+    <StatCard label="Potencia contratada" valor={`${numero(contrato.potencia)} kW`}
+      detalle={maximo ? `Pico de ${nombreMes(maximo.fecha)}: ${numero(maximo.kw)} kW` : undefined} Icon={PlugZap} />
   );
 }
 
@@ -49,7 +62,8 @@ export function EvolucionInicio() {
 
 export function AlertasInicio() {
   const dias = useDias();
-  const alertas = consejos(dias).filter((c) => c.nivel === "alerta");
+  const { contrato, tarifa } = useContrato();
+  const alertas = [...consejos(dias), ...consejosPotencia(dias, contrato.potencia, tarifa.precioKwDia)].filter((c) => c.nivel === "alerta");
   return (
     <Card>
       <h2 className="flex items-center gap-2 font-semibold"><TriangleAlert size={18} aria-hidden /> Alertas</h2>

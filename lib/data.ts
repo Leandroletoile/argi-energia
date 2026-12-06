@@ -18,6 +18,7 @@ export const franjas = [
   { nombre: "Valle", porcentaje: 42, color: "#1fcbb8" },
 ];
 
+// La potencia es la del contrato inicial y la de las facturas ya emitidas; el contrato vigente vive en useContrato.
 export const suministro = { potencia: 4.6, proximaFactura: "5 de enero de 2027" };
 
 export type Tarifa = { nombre: string; tipo: "Fija" | "Indexada"; precioKwh: number; precioKwDia: number; descripcion: string };
@@ -28,8 +29,8 @@ export const tarifas: Tarifa[] = [
 ];
 
 export type Estado = "Pagada" | "Pendiente" | "Vencida";
-export type Factura = { id: string; mes: string; anio: number; kwh: number; importe: number; estado: Estado };
-const emitidas: Omit<Factura, "importe">[] = [
+export type Factura = { id: string; mes: string; anio: number; kwh: number; potencia: number; tarifa: string; importe: number; estado: Estado };
+const emitidas: Omit<Factura, "importe" | "potencia" | "tarifa">[] = [
   { id: "F-2026-11", mes: "Noviembre", anio: 2026, kwh: 290, estado: "Pendiente" },
   { id: "F-2026-10", mes: "Octubre", anio: 2026, kwh: 238, estado: "Pagada" },
   { id: "F-2026-09", mes: "Septiembre", anio: 2026, kwh: 224, estado: "Vencida" },
@@ -38,8 +39,8 @@ const emitidas: Omit<Factura, "importe">[] = [
   { id: "F-2025-12", mes: "Diciembre", anio: 2025, kwh: 312, estado: "Pagada" },
 ];
 
-// El importe sale de la misma fórmula que el comparador (tarifa Fija estable)
-export const facturas: Factura[] = emitidas.map((f) => ({ ...f, importe: calcularFactura(tarifas[0], f.kwh, suministro.potencia).total }));
+// Las facturas emitidas conservan la tarifa y la potencia con las que se calcularon; el importe sale de la misma fórmula que el comparador
+export const facturas: Factura[] = emitidas.map((f) => ({ ...f, potencia: suministro.potencia, tarifa: tarifas[0].nombre, importe: calcularFactura(tarifas[0], f.kwh, suministro.potencia).total }));
 
 export const titular = {
   nombre: "Ane Etxeberria (ficticia)",
