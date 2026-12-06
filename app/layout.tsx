@@ -3,7 +3,7 @@ import Estructura from "@/components/Estructura";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Argi Energia · Área de cliente",
+  title: { default: "Argi Energia · Área de cliente", template: "%s · Argi Energia" },
   description: "Proyecto personal de demostración con datos ficticios",
 };
 

@@ -28,3 +28,13 @@ input[type="range"], input[type="checkbox"] {
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
 }
+/* Entrada suave de las tarjetas; no depende de JavaScript, así que no deja el contenido invisible */
+@keyframes entrada { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.entrada { animation: entrada 0.35s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .entrada { animation: none; } }
+
+/* El anillo de foco del menú lateral oscuro tiene que verse sobre fondo oscuro */
+header :focus-visible { outline-color: var(--color-lima); }
+
+.saltar { position: absolute; left: 0.5rem; top: -4rem; z-index: 50; padding: 0.5rem 1rem; border-radius: 0.5rem; background: var(--color-lima); color: var(--color-bosque); font-weight: 600; }
+.saltar:focus { top: 0.5rem; }

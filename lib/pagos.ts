@@ -1,9 +1,6 @@
-import type { Factura } from "./data";
+import type { Factura } from "./facturacion.ts";
 
-export const aplicarPagos = (lista: Factura[], pagadas: string[]): Factura[] =>
-  lista.map((f) => (pagadas.includes(f.id) ? { ...f, estado: "Pagada" } : f));
-
-export const totalPorPagar = (lista: Factura[]) =>
+export const totalPorPagar = (lista: Pick<Factura, "importe" | "estado">[]) =>
   Math.round(lista.filter((f) => f.estado !== "Pagada").reduce((s, f) => s + f.importe, 0) * 100) / 100;
 
 /** Lee la lista guardada; si está dañada, se ignora. */

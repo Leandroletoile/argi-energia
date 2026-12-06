@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import type { Factura } from "@/lib/data";
+import type { Factura } from "@/lib/facturacion";
 import { euros } from "@/lib/calculos";
 
 const metodos = ["Domiciliación de demostración", "Pago online de demostración"];

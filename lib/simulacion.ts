@@ -113,3 +113,6 @@ export function leerSimulacion(texto: string): number {
 
 export const fechaCorta = (iso: string) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString("es-ES", { day: "numeric", month: "long", timeZone: "UTC" });
+
+/** Fecha (AAAA-MM-DD) del último día simulado: con 6 días simulados, el 6 de diciembre. */
+export const fechaSimulada = (dias: number) => new Date(INICIO + (dias - 1) * DIA_MS).toISOString().slice(0, 10);

@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { diasDelMesEnCurso, diasEnElMes, estimacion, MEDIA_NOVIEMBRE, proyeccionMes, variacionVsNoviembre } from "../lib/resumen.ts";
+import { diasDelMesEnCurso, diasEnElMes, estimacion, proyeccionMes, variacionMensual } from "../lib/resumen.ts";
+import { serieMensual } from "../lib/consumo.ts";
+import { historico } from "../lib/historico.ts";
 import { generarDias } from "../lib/simulacion.ts";
 
 const tarifas = [
@@ -32,10 +34,14 @@ test("proyeccionMes extrapola el consumo al mes completo", () => {
   assert.equal(proyeccionMes([]).kwhProyectado, 0);
 });
 
-test("variacionVsNoviembre compara con la media de noviembre", () => {
-  assert.equal(variacionVsNoviembre(MEDIA_NOVIEMBRE), 0);
-  assert.equal(variacionVsNoviembre(MEDIA_NOVIEMBRE * 1.2), 20);
-  assert.equal(variacionVsNoviembre(MEDIA_NOVIEMBRE * 0.5), -50);
+test("variacionMensual compara la media diaria con la del mes anterior, también al cambiar de año", () => {
+  const v = variacionMensual(serieMensual(historico, generarDias(6)));
+  assert.equal(v.mesAnterior, "noviembre");
+  assert.ok(Math.abs(v.mediaAnterior - 290 / 30) < 1e-9);
+  assert.equal(v.variacion, Math.round(((v.mediaActual - v.mediaAnterior) / v.mediaAnterior) * 100));
+  const e = variacionMensual(serieMensual(historico, generarDias(36)));
+  assert.equal(e.mesAnterior, "diciembre");
+  assert.ok(e.mediaAnterior > 5);
 });
 
 test("estimacion usa la tarifa actual indicada por nombre", () => {

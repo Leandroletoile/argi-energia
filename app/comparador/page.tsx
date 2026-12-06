@@ -49,7 +49,7 @@ export default function Comparador() {
 
   return (
     <>
-      <h1 className="text-3xl font-bold">Comparador de tarifas</h1>
+      <h1 className="text-3xl font-bold">Tarifas</h1>
       <p className="text-sm text-slate-600">Calcula cuánto pagarías con cada tarifa, con tu consumo y tu reparto horario reales. Los deslizadores son solo una simulación: no contratas kWh, solo eliges el plan y la potencia.</p>
       <Card className="grid gap-4 md:grid-cols-2">
         <label className="font-semibold">Consumo mensual a simular: {kwh} kWh
@@ -69,7 +69,7 @@ export default function Comparador() {
         </p>
       </Card>
       <p role="status" className={`rounded-xl border p-3 text-sm ${estiloAviso[consejo.nivel]}`}>{consejo.texto}</p>
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 md:grid-cols-2 2xl:grid-cols-4">
         {resultados.map((r, i) => {
           const ahorro = (actual - r.f.total) * 12;
           const esMia = r.nombre === tarifaActual.nombre;

@@ -7,6 +7,8 @@ const seguridad = [
 
 export default {
   poweredByHeader: false,
+  // El lint se ejecuta aparte con "npm run lint"; un aviso de estilo no debe impedir desplegar
+  eslint: { ignoreDuringBuilds: true },
   async headers() {
     return [{ source: "/:path*", headers: seguridad }];
   },

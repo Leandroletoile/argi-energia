@@ -1,21 +1,22 @@
 "use client";
 import { useMemo, useSyncExternalStore } from "react";
-import { CONTRATO_INICIAL, Contrato, leerContrato } from "./contrato.ts";
+import { CONTRATO_INICIAL, Resultado, Contrato, contratoEn, creadasHasta, crearSolicitud, finPermanencia, historialContrato, leerSolicitudes, solicitudPendiente } from "./contrato.ts";
 import { tarifas } from "./data";
+import { fechaSimulada } from "./simulacion.ts";
+import { useSimulacion } from "./useSimulacion";
 
-const CLAVE = "argi-contrato";
+const CLAVE = "argi-solicitudes";
 const EVENTO = "argi-contrato-cambio";
 const nombres = tarifas.map((t) => t.nombre);
-const inicial = JSON.stringify(CONTRATO_INICIAL);
-let memoria = inicial; // respaldo si no hay almacenamiento
+let memoria = "[]"; // respaldo si no hay almacenamiento
 
 function leer() {
   try { return localStorage.getItem(CLAVE) ?? memoria; } catch { return memoria; }
 }
 
-function escribir(c: Contrato) {
-  memoria = JSON.stringify(c);
-  try { localStorage.setItem(CLAVE, memoria); } catch { /* queda en memoria */ }
+function escribir(valor: string) {
+  memoria = valor;
+  try { localStorage.setItem(CLAVE, valor); } catch { /* queda en memoria */ }
   window.dispatchEvent(new Event(EVENTO));
 }
 
@@ -28,14 +29,30 @@ function suscribir(avisar: () => void) {
   };
 }
 
+/** El contrato vigente en la fecha simulada, con sus solicitudes de cambio. */
 export function useContrato() {
-  const crudo = useSyncExternalStore(suscribir, leer, () => inicial);
-  const contrato = useMemo(() => leerContrato(crudo, nombres), [crudo]);
+  const { dias } = useSimulacion();
+  const hoy = fechaSimulada(dias);
+  const crudo = useSyncExternalStore(suscribir, leer, () => "[]");
+  const todas = useMemo(() => leerSolicitudes(crudo, nombres), [crudo]);
+  const contrato: Contrato = useMemo(() => contratoEn(todas, hoy), [todas, hoy]);
   const tarifa = tarifas.find((t) => t.nombre === contrato.tarifa) ?? tarifas[0];
   return {
+    hoy,
     contrato,
     tarifa,
-    cambiar: (parcial: Partial<Contrato>) => escribir(leerContrato(JSON.stringify({ ...contrato, ...parcial }), nombres)),
-    restablecer: () => escribir(CONTRATO_INICIAL),
+    todas,
+    solicitudes: useMemo(() => creadasHasta(todas, hoy).reverse(), [todas, hoy]),
+    pendiente: solicitudPendiente(todas, hoy),
+    historial: useMemo(() => historialContrato(todas, hoy), [todas, hoy]),
+    permanenciaHasta: finPermanencia(todas, hoy, tarifas),
+    solicitar: (destino: Contrato): Resultado => {
+      const r = crearSolicitud({ solicitudes: todas, hoy, destino, condiciones: tarifas });
+      if (r.ok) escribir(JSON.stringify([...todas, r.solicitud]));
+      return r;
+    },
+    restablecer: () => escribir("[]"),
   };
 }
+
+export { CONTRATO_INICIAL };
