@@ -1,6 +1,8 @@
 "use client";
 import { useRef, useState } from "react";
 import { Card } from "@/components/ui/Card";
+import Esqueleto from "@/components/Esqueleto";
+import EstadoError from "@/components/EstadoError";
 import FacturaDocumento from "@/components/FacturaDocumento";
 import PagoSimulado from "@/components/PagoSimulado";
 import { Estado, Factura } from "@/lib/data";
@@ -15,7 +17,7 @@ export default function Facturas() {
   const [texto, setTexto] = useState("");
   const [seleccion, setSeleccion] = useState<string | null>(null);
   const [aviso, setAviso] = useState("");
-  const { lista: facturas, hayPagos, pagar, restablecer } = useFacturas();
+  const { lista: facturas, cargando, error, reintentar, hayPagos, pagar, restablecer } = useFacturas();
   const detalle = facturas.find((f) => f.id === seleccion);
   const dialogo = useRef<HTMLDialogElement>(null);
 
@@ -65,7 +67,7 @@ export default function Facturas() {
         <p className="text-sm">Hay pagos simulados guardados en este navegador. <button onClick={restablecer} className="underline">Restablecer demo</button></p>
       )}
       <Card className="overflow-x-auto">
-        {visibles.length === 0 ? <p>No hay facturas con esos filtros.</p> : (
+        {cargando ? <Esqueleto /> : error ? <EstadoError mensaje={error} onReintentar={reintentar} /> : visibles.length === 0 ? <p>No hay facturas con esos filtros.</p> : (
           <table className="w-full text-left text-sm">
             <thead><tr><th className="p-2">Número</th><th>Período</th><th>Importe</th><th>Estado</th><th><span className="sr-only">Acciones</span></th></tr></thead>
             <tbody>

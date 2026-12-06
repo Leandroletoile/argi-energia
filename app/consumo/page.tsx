@@ -2,31 +2,51 @@
 import { useState } from "react";
 import { Activity, ArrowUpToLine, Sigma } from "lucide-react";
 import ConsumoChart from "@/components/ConsumoChart";
+import Esqueleto from "@/components/Esqueleto";
+import EstadoError from "@/components/EstadoError";
 import StatCard from "@/components/StatCard";
 import { Card } from "@/components/ui/Card";
-import { anual, diario, franjas } from "@/lib/data";
 import { media, variacion } from "@/lib/calculos";
+import { useApi } from "@/lib/useApi";
 
 const periodos = ["Diario", "Mensual", "Anual"] as const;
 type Periodo = (typeof periodos)[number];
 
-// El total anual compara solo los meses que existen en ambos años
-const comunes = anual.filter((m) => m.actual !== undefined);
-const total2025 = comunes.reduce((s, m) => s + m.anterior, 0);
-const total2026 = comunes.reduce((s, m) => s + (m.actual ?? 0), 0);
-
-const vistas = {
-  Diario: { data: diario, x: "dia", valores: diario.map((d) => d.kwh), series: [{ key: "kwh", nombre: "Noviembre 2026", color: "#1fcbb8" }] },
-  Mensual: { data: anual, x: "mes", valores: comunes.map((m) => m.actual ?? 0), series: [{ key: "anterior", nombre: "2025", color: "#9fb3b6" }, { key: "actual", nombre: "2026", color: "#1fcbb8" }] },
-  Anual: { data: [{ anio: "2025", kwh: total2025 }, { anio: "2026", kwh: total2026 }], x: "anio", valores: [total2025, total2026], series: [{ key: "kwh", nombre: "Enero a noviembre", color: "#1fcbb8" }] },
+type Datos = {
+  anual: { mes: string; anterior: number; actual?: number }[];
+  diario: { dia: string; kwh: number }[];
+  franjas: { nombre: string; porcentaje: number; color: string }[];
 };
 
 export default function Consumo() {
-  const [periodo, setPeriodo] = useState<Periodo>("Mensual");
-  const v = vistas[periodo];
+  const { datos, cargando, error, reintentar } = useApi<Datos>("/api/consumo");
   return (
     <>
       <h1 className="text-3xl font-bold">Mi consumo</h1>
+      {cargando && <Esqueleto filas={5} />}
+      {error && <EstadoError mensaje={error} onReintentar={reintentar} />}
+      {datos && <Vista datos={datos} />}
+    </>
+  );
+}
+
+function Vista({ datos: { anual, diario, franjas } }: { datos: Datos }) {
+  const [periodo, setPeriodo] = useState<Periodo>("Mensual");
+
+  // El total anual compara solo los meses que existen en ambos años
+  const comunes = anual.filter((m) => m.actual !== undefined);
+  const total2025 = comunes.reduce((s, m) => s + m.anterior, 0);
+  const total2026 = comunes.reduce((s, m) => s + (m.actual ?? 0), 0);
+
+  const vistas = {
+    Diario: { data: diario, x: "dia", valores: diario.map((d) => d.kwh), series: [{ key: "kwh", nombre: "Noviembre 2026", color: "#1fcbb8" }] },
+    Mensual: { data: anual, x: "mes", valores: comunes.map((m) => m.actual ?? 0), series: [{ key: "anterior", nombre: "2025", color: "#9fb3b6" }, { key: "actual", nombre: "2026", color: "#1fcbb8" }] },
+    Anual: { data: [{ anio: "2025", kwh: total2025 }, { anio: "2026", kwh: total2026 }], x: "anio", valores: [total2025, total2026], series: [{ key: "kwh", nombre: "Enero a noviembre", color: "#1fcbb8" }] },
+  };
+  const v = vistas[periodo];
+
+  return (
+    <>
       <div className="flex gap-2">
         {periodos.map((p) => (
           <button key={p} onClick={() => setPeriodo(p)} aria-pressed={periodo === p}
