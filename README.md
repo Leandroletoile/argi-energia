@@ -1,9 +1,11 @@
 <div align="center">
 
+<img src="public/brand/hero.webp" alt="Argi Energia: fotografía de una persona con un móvil y un gráfico de consumo sobre fondo oscuro" width="100%">
+
 # Argi Energia
 
-**Área de clientes de una comercializadora eléctrica ficticia.**<br>
-Consumo, contador, tarifas, contrato y facturas en un único modelo conectado.
+**La energía, más clara.**<br>
+Área de clientes de una comercializadora eléctrica ficticia: consumo, contador, tarifas, contrato y facturas en un único modelo conectado.
 
 [![Next.js](https://img.shields.io/badge/Next.js-15.5-black)](package.json)
 [![React](https://img.shields.io/badge/React-19-149eca)](package.json)
@@ -12,28 +14,39 @@ Consumo, contador, tarifas, contrato y facturas en un único modelo conectado.
 [![Recharts](https://img.shields.io/badge/Recharts-3-22b5bf)](package.json)
 [![Tests](https://img.shields.io/badge/tests-104_pasando-2ea44f)](docs/TESTING.md)
 
-**Demo:** _pendiente de publicar_ · **Repositorio:** [Leandroletoile/argi-energia](https://github.com/Leandroletoile/argi-energia)
+**[Ver la aplicación](https://argi-energia.vercel.app)** · **[Caso de estudio de diseño](https://argi-energia.vercel.app/diseno)** · [Repositorio](https://github.com/Leandroletoile/argi-energia)
 
 </div>
 
-<!--
-CAPTURA PRINCIPAL PENDIENTE
-Incorporar aquí una captura real del panel de Inicio (factura estimada, indicadores y gráfico de evolución).
-Archivo sugerido: docs/screenshots/inicio.png
-Formato: ![Panel de Inicio de Argi Energia](docs/screenshots/inicio.png)
--->
-
-> **Captura principal pendiente.** Aquí irá una captura real del panel de Inicio. Ver [Capturas](#capturas).
-
 > **Proyecto de portfolio.** Argi Energia no es una empresa real y no está conectada a ningún servicio externo. La marca, la clienta, los precios, los impuestos, las lecturas del contador y los importes son ficticios o simulados. Ver [Limitaciones](#limitaciones).
+
+**Argi Energia** es un proyecto de producto digital completo: interfaz en React, lógica de negocio probada, visualización de datos, experiencia de usuario e identidad de marca. Toma un problema real, que la factura de la luz es difícil de entender, y lo resuelve con una aplicación en la que **los números coinciden entre sí** y en la que cada consejo explica de dónde sale.
+
+| | |
+|---|---|
+| **Problema** | Una factura eléctrica mezcla lo que el cliente puede influir (consumo, potencia, tarifa) con lo que no (impuestos, alquiler del contador). Los portales muestran un gráfico y un PDF, pero no responden a *¿por qué subió?*, *¿pago potencia que no uso?* o *¿me conviene otra tarifa?* |
+| **Solución** | Un área de cliente donde la factura sale de las lecturas del contador, la estimación usa el contrato vigente, el comparador usa el perfil horario real del cliente y las recomendaciones se calculan con las mismas series que alimentan los gráficos. |
+| **Tecnologías** | Next.js 15 (App Router), React 19, TypeScript estricto, Tailwind CSS 4, Recharts y el test runner de Node.js. Sin backend ni base de datos. |
+| **Qué lo hace interesante** | Un simulador hace avanzar el tiempo (los meses se cierran, las facturas se emiten, los vencimientos pasan); los cambios de contrato son procesos con estado; 104 pruebas cubren la lógica de dominio; y un caso de estudio documenta la marca y su proceso de diseño. |
+
+<table>
+  <tr>
+    <td width="70%"><img src="public/diseno/screenshots/inicio-escritorio-1440.webp" alt="Panel de Inicio en escritorio: factura estimada, indicadores, recomendaciones y gráfico de evolución" width="100%"></td>
+    <td width="30%"><img src="public/diseno/screenshots/inicio-movil-390.webp" alt="Panel de Inicio en móvil, a 390 píxeles de ancho" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Inicio a 1440 px</sub></td>
+    <td align="center"><sub>Inicio a 390 px</sub></td>
+  </tr>
+</table>
+
+<sub>Capturas reales de la aplicación desplegada, tomadas el 6 de diciembre de 2026.</sub>
 
 ## Contenido
 
-[Qué es](#qué-es) · [Funcionalidades](#funcionalidades) · [Tecnologías](#tecnologías) · [Arquitectura](#arquitectura) · [Lógica de negocio](#lógica-de-negocio) · [Pruebas](#pruebas) · [Instalación](#instalación-y-ejecución) · [Limitaciones](#limitaciones) · [Capturas](#capturas) · [Documentación](#documentación-complementaria) · [Créditos](#créditos)
+[Qué es](#qué-es) · [Funcionalidades](#funcionalidades) · [Tecnologías](#tecnologías) · [Arquitectura](#arquitectura) · [Lógica de negocio](#lógica-de-negocio) · [Diseño, branding y proceso creativo](#diseño-branding-y-proceso-creativo) · [Pruebas](#pruebas) · [Instalación](#instalación-y-ejecución) · [Limitaciones](#limitaciones) · [Documentación](#documentación-complementaria) · [Créditos](#créditos)
 
 ## Qué es
-
-Una factura eléctrica mezcla cosas que el cliente puede influir (cuánta energía usa y cuándo, la potencia contratada, la tarifa) con otras que no (impuestos, alquiler del contador). La mayoría de los portales muestran un gráfico y un PDF, pero no responden a las preguntas reales: *¿por qué subió esta factura?, ¿pago potencia que no uso?, ¿me convendría otra tarifa?*
 
 Argi Energia reproduce el área privada de una comercializadora eléctrica española para un hogar. Su idea central es que **los números de la pantalla coinciden entre sí**: la factura sale de las lecturas del contador, la estimación usa el contrato vigente, el comparador de tarifas usa el perfil horario real del cliente y las recomendaciones se calculan con las mismas series que alimentan los gráficos.
 
@@ -61,6 +74,7 @@ Todo lo que aparece aquí está implementado y es accesible en la aplicación. L
 | **Facturación** | Facturas (`/facturas`) | Filtrar facturas mensuales, ver su desglose y lecturas, pagarlas (simulado), imprimir o guardar como PDF y exportar a CSV. |
 | **Soporte** | Averías (`/averias`) | Registrar incidencias validadas y avanzar su estado de forma manual. |
 | **Acceso** | Entrar (`/entrar`) | Acceder como cliente de demostración; un middleware protege el resto de páginas. |
+| **Diseño** | Proceso de diseño (`/diseno`) | Leer el caso de estudio de la marca: concepto, logotipo, paleta, hero y aplicación a la interfaz. Es pública y no requiere entrar. |
 
 **Parcialmente simulado:** los pagos no mueven dinero, las solicitudes solo cambian la cuenta de demostración en el navegador y el contador es un generador determinista, no un dispositivo. Ver [Limitaciones](#limitaciones).
 
@@ -131,6 +145,47 @@ Detalle completo, con diagramas y decisiones: [`docs/ARQUITECTURA.md`](docs/ARQU
 
 Fórmulas, tarifas, reglas y supuestos: [`docs/LOGICA_DE_NEGOCIO.md`](docs/LOGICA_DE_NEGOCIO.md).
 
+## Diseño, branding y proceso creativo
+
+El proyecto incluye un **caso de estudio** de diseño dentro de la propia aplicación: **[`/diseno`](https://argi-energia.vercel.app/diseno)**. Documenta cómo se construyó la marca y cómo llega al producto, con capturas reales y archivos conservados, y distingue lo comprobable de las justificaciones redactadas después.
+
+**Concepto.** «Argi» significa *luz* en euskera. La luz es a la vez la energía y la posibilidad de hacer visible lo que suele resultar confuso. De ahí el concepto **«La energía, más clara»**: transformar consumos, facturas, tarifas y gastos en una experiencia clara, transparente y accesible.
+
+<table>
+  <tr>
+    <td width="50%"><img src="public/diseno/logo/propuestas.png" alt="Lámina comparativa de las tres propuestas de logotipo: A Órbita, B Travesaño de luz y C Pulso" width="100%"></td>
+    <td width="50%"><img src="public/diseno/hero/psd-03-final.webp" alt="Hero final: fotografía de una persona con un móvil y gráfico de consumo, compuesto en Photopea" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Las tres propuestas de identidad (A, B y C)</sub></td>
+    <td align="center"><sub>El hero, compuesto en Photopea</sub></td>
+  </tr>
+</table>
+
+| Capítulo | Qué documenta |
+|---|---|
+| [01 · Origen](https://argi-energia.vercel.app/diseno#origen) | El nombre, el concepto y cómo se conecta con el producto. |
+| [02 · Referencia](https://argi-energia.vercel.app/diseno#referencia) | La referencia sectorial observada antes de definir la identidad. |
+| [03 · Logotipo](https://argi-energia.vercel.app/diseno#logotipo) | Las tres propuestas exploradas y la selección del logotipo definitivo (B, «Travesaño de luz»). |
+| [04 · Identidad](https://argi-energia.vercel.app/diseno#identidad) | Variantes del logotipo, isotipo, paleta de cuatro colores y contrastes. |
+| [05 · Hero](https://argi-energia.vercel.app/diseno#hero) | La composición del hero en Photopea, etapa por etapa, con la estructura de capas. |
+| [06 · Interfaz](https://argi-energia.vercel.app/diseno#interfaz) | Cómo la identidad llega a la experiencia digital. |
+| [07 · Sistema](https://argi-energia.vercel.app/diseno#sistema) | Tokens, radios, puntos de ruptura y componentes reales de la aplicación. |
+| [08 · Resultado](https://argi-energia.vercel.app/diseno#resultado) | La aplicación a 1440, 1024, 768 y 390 px, herramientas y alcance. |
+
+**La identidad en una frase.** El logotipo B convierte la inicial en el símbolo: la letra A y un travesaño en forma de rayo, que evoca a la vez un destello de energía y la luz de *argi*. La paleta combina tonos oscuros (estabilidad y confianza), turquesa (energía y dinamismo) y tonos claros (legibilidad).
+
+| Token | Valor | Papel |
+|---|---|---|
+| `bosque` | `#0B1417` | Fondos oscuros, barra lateral y botones principales |
+| `lima` | `#1FCBB8` | Acento: navegación activa, avances y resaltados |
+| `niebla` | `#F4F7F7` | Fondo de página y texto sobre oscuro |
+| `tinta` | `#162023` | Texto principal |
+
+**Cómo se hizo el hero.** La composición se automatizó en Photopea: cada operación fue una herramienta nativa accionada por automatización del navegador o un script ejecutado en el editor; ninguna fue manual. El logotipo y su lámina de propuestas se generaron con un script de Python (`gen.py`). Los PSD de trabajo se conservan fuera del repositorio.
+
+**Alcance del caso de estudio.** Es una documentación de proceso hecha sobre el trabajo conservado. No hubo pruebas con usuarios, wireframes previos ni una auditoría formal de accesibilidad, y las justificaciones conceptuales de logotipo, color y fotografía están escritas para explicar el proyecto, no como registro de lo que se pensó en cada decisión. La documentación detallada está en [`docs/DESIGN_PROCESS.md`](docs/DESIGN_PROCESS.md) y [`docs/design-process/`](docs/design-process/).
+
 ## Pruebas
 
 Se prueba la **lógica de dominio** con el test runner integrado de Node.js: precios e impuestos, tarifas, simulador, series mensuales, facturación, solicitudes de contrato, recomendaciones y validaciones. No hay pruebas de componentes, de integración, E2E ni visuales.
@@ -154,6 +209,8 @@ npm run dev
 
 Abrir <http://localhost:3000> y pulsar **Entrar como cliente demo**.
 
+También se puede probar sin instalar nada en [argi-energia.vercel.app](https://argi-energia.vercel.app).
+
 | Comando | Descripción |
 |---|---|
 | `npm run dev` | Servidor de desarrollo |
@@ -173,21 +230,7 @@ La aplicación no necesita configuración adicional para desplegarse en Vercel.
 - **Cálculo simplificado.** Se ignoran los festivos en las franjas horarias y no se modelan los trámites con la distribuidora ni los cargos regulados reales. Las facturas no tienen validez fiscal.
 - **Ahorros estimados.** Comparan facturas proyectadas bajo supuestos declarados; no son ahorros garantizados.
 - **Pruebas.** Cubren la lógica, no la interfaz.
-
-## Capturas
-
-Aún no hay capturas reales de la aplicación. La estructura queda preparada: añadir las imágenes en `docs/screenshots/` y enlazarlas aquí.
-
-| Vista | Archivo previsto | Estado |
-|---|---|---|
-| Inicio (captura principal) | `docs/screenshots/inicio.png` | pendiente |
-| Mi consumo | `docs/screenshots/consumo.png` | pendiente |
-| Contador y solicitud de potencia | `docs/screenshots/contador-potencia.png` | pendiente |
-| Tarifas | `docs/screenshots/tarifas.png` | pendiente |
-| Resumen de contratación | `docs/screenshots/contratar.png` | pendiente |
-| Detalle de factura | `docs/screenshots/factura.png` | pendiente |
-| Eficiencia y recomendaciones | `docs/screenshots/eficiencia.png` | pendiente |
-| Navegación móvil | `docs/screenshots/movil.png` | pendiente |
+- **Diseño.** El caso de estudio no incluye pruebas con usuarios, wireframes ni una auditoría formal de accesibilidad. La interfaz tiene ayudas de accesibilidad en el código (enlace para saltar al contenido, foco visible, etiquetas ARIA, alternativas de texto para los gráficos), pero no se probó con lectores de pantalla. La comprobación responsive se hizo en Chrome a 1440, 1024, 768 y 390 px, sin dispositivos físicos.
 
 ## Documentación complementaria
 
@@ -197,6 +240,7 @@ Aún no hay capturas reales de la aplicación. La estructura queda preparada: a�
 | [`docs/LOGICA_DE_NEGOCIO.md`](docs/LOGICA_DE_NEGOCIO.md) | Modelo de datos, tarifas, facturación, solicitudes, recomendaciones y supuestos |
 | [`docs/TESTING.md`](docs/TESTING.md) | Estrategia de pruebas, cobertura por archivo y limitaciones |
 | [`docs/DESIGN_PROCESS.md`](docs/DESIGN_PROCESS.md) | Identidad visual, logotipo, fotografía y proceso de diseño |
+| [`docs/design-process/`](docs/design-process/) | Detalle del proceso: origen de la marca, exploración del logotipo, identidad visual, hero, herramientas y referencia sectorial |
 
 ## Créditos
 
