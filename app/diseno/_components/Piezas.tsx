@@ -29,14 +29,6 @@ export function Etiqueta({ tipo, oscuro = false, children }: { tipo: Tipo; oscur
 }
 
 // Limitación documental: se muestra de forma discreta, sin tono de aviso
-export function Limitacion({ oscuro = false, children }: { oscuro?: boolean; children: ReactNode }) {
-  return (
-    <p className={`mt-5 border-l-2 border-dashed pl-3 text-sm leading-relaxed ${oscuro ? "border-lima/60 text-niebla/80" : "border-tinta/50 text-tinta/80"}`}>
-      <Etiqueta tipo="pendiente" oscuro={oscuro} /> {children}
-    </p>
-  );
-}
-
 // Aclaración breve y neutra: no es una tarea pendiente, solo deja constancia de qué material existe
 export function Aclaracion({ oscuro = false, children }: { oscuro?: boolean; children: ReactNode }) {
   return (

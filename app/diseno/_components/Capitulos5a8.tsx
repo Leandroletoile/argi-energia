@@ -2,7 +2,8 @@ import Figura from "./Figura";
 import ArbolCapas from "./ArbolCapas";
 import VisorHero, { type Etapa } from "./VisorHero";
 import SelectorVista from "./SelectorVista";
-import { Capitulo, Etiqueta, Limitacion, Parrafo, Subtitulo } from "./Piezas";
+import { Capitulo, Etiqueta, Parrafo, Subtitulo } from "./Piezas";
+import Experiencia from "./Experiencia";
 
 const H = "/diseno/hero";
 
@@ -85,7 +86,7 @@ export function Hero() {
     ["b-06-comparativa", "Tanda B · comparativa", 1228, 1428],
   ] as const;
   return (
-    <Capitulo id="hero" n="05" titulo="Creación del hero en Photopea" oscuro>
+    <Capitulo id="hero" n="05" titulo="Creación y revisión del hero" oscuro>
       <div className="rounded-2xl border-2 border-lima p-5">
         <p className="mb-2"><Etiqueta tipo="evidencia" oscuro>registro técnico</Etiqueta></p>
         <p className="text-xl font-bold md:text-2xl">Composición automatizada. Ninguna operación fue manual.</p>
@@ -113,10 +114,22 @@ export function Hero() {
       </div>
 
       <div className="space-y-3">
-        <Subtitulo>El resultado en la aplicación</Subtitulo>
-        <Figura oscuro src="/brand/hero.webp" alt="Imagen final del hero tal como la usa la aplicación" ancho={2400} alto={720} pie={<><Etiqueta tipo="evidencia" oscuro>public/brand/hero.webp</Etiqueta> Se usa como fondo del banner de Inicio y, al 40 % de opacidad, en la pantalla de acceso.</>} />
+        <Subtitulo>Revisión final: el hero sin gráfico</Subtitulo>
+        <p><Etiqueta tipo="interpretacion" oscuro>decisión de cierre del caso</Etiqueta></p>
         <Parrafo oscuro>
-          Su diferencia media con la exportación del PSD final es inferior a 1 sobre 255: es el mismo resultado visual, recomprimido. Sobre la imagen, Inicio superpone un degradado de negro al 70 % a transparente, de izquierda a derecha, que es la capa que la vista previa del PSD simula.
+          Al revisar la composición con criterio de producto aparecieron tres problemas. El móvil se ve de canto, sin pantalla, así que el gráfico flotaba a su lado sin apoyo en la imagen. La escala de las barras empezaba en 150 kWh y era decorativa, de modo que podía leerse como un dato real. Y las barras, la curva y los puntos eran píxeles en capas separadas, sin integración con la fotografía.
+        </Parrafo>
+        <Parrafo oscuro>
+          La decisión fue retirar el gráfico. El hero final es la etapa 2: la fotografía con corrección de tono, el degradado oscuro a la izquierda y el tinte turquesa. La imagen aporta atmósfera y marca, y los datos los muestra la propia aplicación, con sus cifras simuladas rotuladas como tales. Así el hero no contiene ningún elemento que parezca una medición.
+        </Parrafo>
+        <p className="text-sm text-niebla/80"><Etiqueta tipo="evidencia" oscuro>public/brand/hero.webp</Etiqueta> Es el mismo archivo que la exportación del PSD de tratamiento (<code>psd-02-tratamiento.webp</code>). La composición con gráfico (etapa 3) se conserva en la secuencia como parte del proceso, pero ya no se usa en la aplicación.</p>
+      </div>
+
+      <div className="space-y-3">
+        <Subtitulo>El resultado en la aplicación</Subtitulo>
+        <Figura oscuro src="/brand/hero.webp" alt="Imagen final del hero tal como la usa la aplicación" ancho={2400} alto={720} pie={<><Etiqueta tipo="evidencia" oscuro>public/brand/hero.webp</Etiqueta> Se usa como fondo del banner de Inicio y, al 40 % de opacidad, en la pantalla de acceso. Es la etapa 2 de la secuencia.</>} />
+        <Parrafo oscuro>
+          Sobre la imagen, Inicio superpone un degradado de negro, del 80 % al 40 % en pantallas pequeñas y medianas y del 75 % a transparente desde 1280 px de ancho. Sin esa capa, el saludo se leía sobre zonas claras de la fotografía; con ella, el contraste estimado entre el texto blanco y el fondo supera 4,5:1 en los anchos probados (cálculo sobre la luminancia de los píxeles de la imagen, no una medición sobre la página renderizada).
         </Parrafo>
       </div>
 
@@ -127,17 +140,12 @@ export function Hero() {
           El hero de una comercializadora suele ilustrarse con instalaciones: torres, paneles, cables. Aquí se eligió lo contrario: la mano de una persona con un teléfono, es decir, el usuario y la herramienta con la que va a entender y gestionar su energía. Es coherente con un producto que no vende infraestructura sino una experiencia digital.
         </Parrafo>
         <Parrafo oscuro>
-          Los tonos oscuros de la fotografía encajan con la paleta, y el gráfico de consumo que flota junto al móvil pone en imagen el concepto: la información de la energía, visible y al alcance de la mano.
+          Los tonos oscuros de la fotografía encajan con la paleta y dejan una zona libre para el saludo; los datos, en cambio, los muestra la interfaz, que es donde la energía se hace visible y se puede consultar.
         </Parrafo>
       </div>
 
       <div className="space-y-2">
-        <Subtitulo>Límites</Subtitulo>
-        <ul className="max-w-prose list-disc space-y-1 pl-5 text-niebla/90">
-          <li>El móvil se ve de canto: no hay pantalla donde insertar el gráfico, que flota a su lado.</li>
-          <li>La escala de las barras empieza en 150 kWh y es decorativa: no sirve para leer datos.</li>
-          <li>Barras, curva y puntos son píxeles en capas separadas, no vectores.</li>
-        </ul>
+        <Subtitulo>Licencia de la fotografía</Subtitulo>
         <p className="text-sm text-niebla/80"><Etiqueta tipo="evidencia" oscuro>licencia Pexels</Etiqueta> Se puede usar y editar, la atribución no es obligatoria y no se puede sugerir que la persona retratada respalda el producto.</p>
       </div>
 
@@ -158,7 +166,7 @@ const S = "/diseno/screenshots";
 
 export function Interfaz() {
   return (
-    <Capitulo id="interfaz" n="06" titulo="Del diseño a la interfaz" oscuro={false}>
+    <Capitulo id="interfaz" n="06" titulo="Del diseño a la experiencia" oscuro={false}>
       <Parrafo>
         La identidad llega al producto en los puntos donde la persona entra, navega y consulta su factura. Las imágenes de este capítulo y de los dos siguientes son capturas reales de la aplicación desplegada, tomadas el 6 de diciembre de 2026.
       </Parrafo>
@@ -197,7 +205,7 @@ export function Interfaz() {
         </ul>
       </div>
 
-      <Limitacion>No se conservan wireframes, bocetos ni pruebas con usuarios previos a la aplicación. El caso de estudio muestra la identidad donde ya está implementada.</Limitacion>
+      <Experiencia />
     </Capitulo>
   );
 }
@@ -289,11 +297,14 @@ export function Resultado() {
     "Barra de avance con etiqueta, errores con role alert y botón para reintentar.",
     "Iconos decorativos ocultos a lectores de pantalla y siempre acompañados de texto.",
     "La animación de entrada se desactiva con prefers-reduced-motion.",
+    "El saludo de Inicio se lee sobre una capa oscura sobre la fotografía; se reforzó en el cierre del caso tras estimar que el contraste era insuficiente.",
+    "Los pasos aún no alcanzados de Contratar usaban un gris con 4,42:1 de contraste sobre el fondo de página; se oscureció a 7,03:1 en el cierre del caso.",
   ];
   const alcance = [
-    ["Implementado", ["Portal de cliente con datos ficticios: inicio, consumo, contador y potencia, eficiencia, tarifas, facturas, averías y cuenta.", "La identidad aplicada: logotipo, favicon, paleta y hero."]],
-    ["Documentado", ["El proceso del logotipo y sus variantes.", "La composición del hero, con parámetros.", "La referencia sectorial y el sistema visual.", "La comprobación responsive de la aplicación."]],
-    ["No realizado o sin evidencia", ["Pruebas con usuarios, pruebas con lectores de pantalla y auditoría formal de accesibilidad.", "Wireframes y bocetos previos.", "Origen del nombre más allá de su significado. Las justificaciones de logotipo, color y fotografía son conceptuales, redactadas para el caso, no un registro de lo que se pensó entonces.", "Reglas originales de zona de respeto y tamaño mínimo."]],
+    ["Qué es el proyecto", ["Un proyecto de portfolio con marca, clienta, precios y lecturas ficticios o simulados.", "No hay backend, base de datos ni autenticación reales: los datos de demostración viven en el navegador y los pagos y las solicitudes no llegan a ningún servicio.", "Las facturas no tienen validez fiscal y los ahorros son estimaciones bajo supuestos declarados."]],
+    ["Qué se puede comprobar", ["Los archivos de marca, las exportaciones de los PSD, el registro técnico de Photopea y las capturas.", "El código de la aplicación y los enlaces entre pantallas.", "La comprobación responsive del 6 de diciembre de 2026 y las 104 pruebas de la lógica de negocio."]],
+    ["Qué se redactó o definió al cerrar el caso", ["Las justificaciones conceptuales del nombre, el logotipo B, la paleta, la fotografía y el tratamiento del hero.", "La guía de uso de la identidad, con su zona de seguridad y sus tamaños mínimos.", "Los diagramas de navegación, jerarquía y recorridos, reconstruidos desde el código, y la decisión de retirar el gráfico del hero."]],
+    ["Qué no se hizo", ["Pruebas con usuarios, pruebas con lectores de pantalla y una auditoría formal de accesibilidad.", "Wireframes y bocetos previos: no existieron o no se conservan, igual que los archivos de Scissor Studio.", "Pruebas en dispositivos físicos o en navegadores distintos de Chrome.", "El origen del nombre más allá de su significado."]],
   ] as const;
   return (
     <Capitulo id="resultado" n="08" titulo="Resultado final" oscuro={false}>
@@ -340,7 +351,7 @@ export function Resultado() {
         <Subtitulo>Antes y después del hero</Subtitulo>
         <div className="grid gap-6 md:grid-cols-2">
           <Figura src={`${H}/psd-01-base.webp`} alt="El hero antes del tratamiento: la fotografía encuadrada sobre fondo oscuro" ancho={2400} alto={720} pie={<><Etiqueta tipo="derivado">exportación del PSD base</Etiqueta> Antes.</>} />
-          <Figura src={`${H}/psd-03-final.webp`} alt="El hero después del tratamiento y la composición del gráfico" ancho={2400} alto={720} pie={<><Etiqueta tipo="derivado">exportación del PSD final</Etiqueta> Después.</>} />
+          <Figura src="/brand/hero.webp" alt="El hero final: la fotografía tratada, con el lado izquierdo oscurecido y un tinte turquesa" ancho={2400} alto={720} pie={<><Etiqueta tipo="evidencia">public/brand/hero.webp</Etiqueta> Después: la etapa de tratamiento, sin gráfico.</>} />
         </div>
       </div>
 
@@ -377,8 +388,9 @@ export function Resultado() {
       </div>
 
       <div className="space-y-3 border-t border-tinta/20 pt-8">
-        <Subtitulo>Alcance y límites</Subtitulo>
-        <div className="grid gap-6 md:grid-cols-3">
+        <Subtitulo>Alcance y metodología</Subtitulo>
+        <Parrafo>Para leer el caso con criterio: qué es real, qué se puede comprobar y qué es explicación escrita después.</Parrafo>
+        <div className="grid gap-6 md:grid-cols-2">
           {alcance.map(([t, items]) => (
             <div key={t}>
               <h4 className="text-sm font-semibold uppercase tracking-wider">{t}</h4>

@@ -154,11 +154,11 @@ El proyecto incluye un **caso de estudio** de diseño dentro de la propia aplica
 <table>
   <tr>
     <td width="50%"><img src="public/diseno/logo/propuestas.png" alt="Lámina comparativa de las tres propuestas de logotipo: A Órbita, B Travesaño de luz y C Pulso" width="100%"></td>
-    <td width="50%"><img src="public/diseno/hero/psd-03-final.webp" alt="Hero final: fotografía de una persona con un móvil y gráfico de consumo, compuesto en Photopea" width="100%"></td>
+    <td width="50%"><img src="public/brand/hero.webp" alt="Hero final: fotografía de una persona con un móvil, tratada en Photopea, con el lado izquierdo oscurecido y un tinte turquesa" width="100%"></td>
   </tr>
   <tr>
     <td align="center"><sub>Las tres propuestas de identidad (A, B y C)</sub></td>
-    <td align="center"><sub>El hero, compuesto en Photopea</sub></td>
+    <td align="center"><sub>El hero final, tratado en Photopea</sub></td>
   </tr>
 </table>
 
@@ -167,11 +167,11 @@ El proyecto incluye un **caso de estudio** de diseño dentro de la propia aplica
 | [01 · Origen](https://argi-energia.vercel.app/diseno#origen) | El nombre, el concepto y cómo se conecta con el producto. |
 | [02 · Referencia](https://argi-energia.vercel.app/diseno#referencia) | La referencia sectorial observada antes de definir la identidad. |
 | [03 · Logotipo](https://argi-energia.vercel.app/diseno#logotipo) | Las tres propuestas exploradas y la selección del logotipo definitivo (B, «Travesaño de luz»). |
-| [04 · Identidad](https://argi-energia.vercel.app/diseno#identidad) | Variantes del logotipo, isotipo, paleta de cuatro colores y contrastes. |
-| [05 · Hero](https://argi-energia.vercel.app/diseno#hero) | La composición del hero en Photopea, etapa por etapa, con la estructura de capas. |
-| [06 · Interfaz](https://argi-energia.vercel.app/diseno#interfaz) | Cómo la identidad llega a la experiencia digital. |
+| [04 · Identidad](https://argi-energia.vercel.app/diseno#identidad) | Variantes del logotipo, isotipo, paleta y contrastes, y una guía de uso con construcción, zona de seguridad, tamaños mínimos, tipografía, iconografía y ejemplos correctos e incorrectos. |
+| [05 · Hero](https://argi-energia.vercel.app/diseno#hero) | La composición del hero en Photopea, etapa por etapa, y la revisión final que retiró el gráfico decorativo. |
+| [06 · Experiencia](https://argi-energia.vercel.app/diseno#interfaz) | Cómo la identidad llega a la interfaz, y la experiencia de producto: navegación, jerarquía de Inicio, recorridos y relación entre consumo, contador, tarifas y facturas. |
 | [07 · Sistema](https://argi-energia.vercel.app/diseno#sistema) | Tokens, radios, puntos de ruptura y componentes reales de la aplicación. |
-| [08 · Resultado](https://argi-energia.vercel.app/diseno#resultado) | La aplicación a 1440, 1024, 768 y 390 px, herramientas y alcance. |
+| [08 · Resultado](https://argi-energia.vercel.app/diseno#resultado) | La aplicación a 1440, 1024, 768 y 390 px, comprobación responsive, herramientas, alcance y metodología. |
 
 **La identidad en una frase.** El logotipo B convierte la inicial en el símbolo: la letra A y un travesaño en forma de rayo, que evoca a la vez un destello de energía y la luz de *argi*. La paleta combina tonos oscuros (estabilidad y confianza), turquesa (energía y dinamismo) y tonos claros (legibilidad).
 
@@ -182,9 +182,9 @@ El proyecto incluye un **caso de estudio** de diseño dentro de la propia aplica
 | `niebla` | `#F4F7F7` | Fondo de página y texto sobre oscuro |
 | `tinta` | `#162023` | Texto principal |
 
-**Cómo se hizo el hero.** La composición se automatizó en Photopea: cada operación fue una herramienta nativa accionada por automatización del navegador o un script ejecutado en el editor; ninguna fue manual. El logotipo y su lámina de propuestas se generaron con un script de Python (`gen.py`). Los PSD de trabajo se conservan fuera del repositorio.
+**Cómo se hizo el hero.** La composición se automatizó en Photopea: cada operación fue una herramienta nativa accionada por automatización del navegador o un script ejecutado en el editor; ninguna fue manual. En la revisión final se retiró el gráfico decorativo y el hero es la fotografía tratada. El logotipo y su lámina de propuestas se generaron con un script de Python (`gen.py`). Los PSD de trabajo se conservan fuera del repositorio.
 
-**Alcance del caso de estudio.** Es una documentación de proceso hecha sobre el trabajo conservado. No hubo pruebas con usuarios, wireframes previos ni una auditoría formal de accesibilidad, y las justificaciones conceptuales de logotipo, color y fotografía están escritas para explicar el proyecto, no como registro de lo que se pensó en cada decisión. La documentación detallada está en [`docs/DESIGN_PROCESS.md`](docs/DESIGN_PROCESS.md).
+**Alcance del caso de estudio.** Documenta el trabajo conservado y lo completa con justificaciones conceptuales, una guía de uso de la identidad y diagramas de producto reconstruidos desde el código; todo eso está rotulado como redactado al cerrar el caso, no como registro histórico. No hubo pruebas con usuarios ni una auditoría formal de accesibilidad, y no existen wireframes ni bocetos previos. La documentación detallada está en [`docs/DESIGN_PROCESS.md`](docs/DESIGN_PROCESS.md).
 
 ## Pruebas
 

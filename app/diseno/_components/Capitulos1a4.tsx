@@ -1,5 +1,6 @@
 import Figura from "./Figura";
-import { Aclaracion, Capitulo, Etiqueta, Limitacion, Parrafo, Subtitulo } from "./Piezas";
+import { Aclaracion, Capitulo, Etiqueta, Parrafo, Subtitulo } from "./Piezas";
+import GuiaIdentidad from "./Guia";
 
 const L = "/diseno/logo";
 const R = "/diseno/references";
@@ -38,7 +39,16 @@ export function Origen() {
           Es una justificación redactada para explicar el proyecto, no el registro de lo que se pensó en cada decisión.
         </Parrafo>
       </div>
-      <Limitacion oscuro>No se conservan notas sobre el origen del nombre más allá de su significado, así que no se cuenta ninguna otra historia.</Limitacion>
+      <div className="space-y-3">
+        <Subtitulo>Por qué «Argi»</Subtitulo>
+        <p><Etiqueta tipo="interpretacion" oscuro>justificación conceptual del proyecto</Etiqueta></p>
+        <Parrafo oscuro>
+          Un nombre en euskera da raíz y carácter propio a una marca de energía, y su significado ya contiene la promesa: la luz como imagen de lo que se entiende de un vistazo. Es corto, de dos sílabas, fácil de pronunciar y de recordar, y empieza por A, la letra con la que se construirá el símbolo. El nombre y la identidad visual salen así de la misma idea.
+        </Parrafo>
+        <Parrafo oscuro>
+          La aplicación mantiene esa raíz en un detalle comprobable: la clienta de demostración, Ane Etxeberria, vive en Donostia.
+        </Parrafo>
+      </div>
     </Capitulo>
   );
 }
@@ -154,6 +164,9 @@ export function Logotipo() {
           </Parrafo>
           <Parrafo oscuro>
             El travesaño en forma de rayo dice «electricidad»; al ocupar el lugar del trazo que une las dos patas, también dice «luz», el significado de <i>argi</i>. El turquesa de la letra y el tono claro del rayo separan lo que se ve de un vistazo de lo que se descubre al mirar. Es la única de las tres propuestas en la que nombre y símbolo no se pueden separar.
+          </Parrafo>
+          <Parrafo oscuro>
+            La construcción refuerza esa lectura. La A es una figura de base ancha y vértice estrecho, estable y reconocible, y el rayo ocupa el lugar del travesaño sin añadir ningún trazo ajeno a la letra, así que la A sigue leyéndose como A. El nombre en minúsculas, con «argi» en negrita y «energia» en peso normal, pone primero la marca y después la categoría.
           </Parrafo>
         </div>
       </div>
@@ -291,8 +304,8 @@ export function Identidad() {
         <Subtitulo>Tipografía</Subtitulo>
         <Parrafo>La interfaz usa <code>system-ui, sans-serif</code>: no carga ninguna fuente propia, así que la letra concreta depende del sistema del lector. El nombre del logotipo está dibujado con Inter.</Parrafo>
         <p className="text-2xl" style={{ fontFamily: "system-ui, sans-serif" }}>La energía, más clara.</p>
-        <Limitacion>No se conservan reglas originales de zona de respeto ni de tamaño mínimo del logotipo, así que no se muestran.</Limitacion>
       </div>
+      <GuiaIdentidad />
     </Capitulo>
   );
 }
