@@ -10,8 +10,8 @@ const capitulos: Item[] = [
   { id: "referencia", n: "02", corto: "Referencia", titulo: "Referencia sectorial y cromática" },
   { id: "logotipo", n: "03", corto: "Logotipo", titulo: "Exploración del logotipo" },
   { id: "identidad", n: "04", corto: "Identidad", titulo: "Identidad visual" },
-  { id: "hero", n: "05", corto: "Hero", titulo: "Creación del hero en Photopea" },
-  { id: "interfaz", n: "06", corto: "Interfaz", titulo: "Del diseño a la interfaz" },
+  { id: "hero", n: "05", corto: "Hero", titulo: "Creación y revisión del hero" },
+  { id: "interfaz", n: "06", corto: "Experiencia", titulo: "Del diseño a la experiencia" },
   { id: "sistema", n: "07", corto: "Sistema", titulo: "Sistema visual y componentes" },
   { id: "resultado", n: "08", corto: "Resultado", titulo: "Resultado final" },
 ];
@@ -61,7 +61,7 @@ export default function Diseno() {
             <ul className="mt-2 space-y-2">
               <li><Etiqueta tipo="evidencia" oscuro /> archivo o dato comprobable, o lo declarado por el autor.</li>
               <li><Etiqueta tipo="derivado" oscuro /> recorte, exportación o composición hecha a partir de un original.</li>
-              <li><Etiqueta tipo="interpretacion" oscuro /> justificación conceptual redactada para explicar el proyecto, no un registro de lo que se pensó entonces.</li>
+              <li><Etiqueta tipo="interpretacion" oscuro /> explicación, regla o diagrama redactado al cerrar el caso, no un registro de lo que se pensó entonces.</li>
               <li><Etiqueta tipo="pendiente" oscuro /> material que no se conserva: se indica y no se inventa.</li>
             </ul>
             <p className="mt-3 text-niebla/80">Los capítulos pasan del fondo oscuro al claro como recurso editorial, para separar la creación de la identidad (01 a 04) de su materialización (05 a 08).</p>

@@ -77,7 +77,7 @@ export default function FormularioContrato({ tarifaInicial, kwhInicial, potencia
       <ol className="grid grid-cols-4 gap-2 text-xs sm:text-sm">
         {pasos.map((p, i) => (
           <li key={p} aria-current={i === paso ? "step" : undefined}
-            className={`border-t-4 pt-2 ${i <= paso ? "border-lima font-semibold" : "border-slate-300 text-slate-500"}`}>{i + 1}. {p}</li>
+            className={`border-t-4 pt-2 ${i <= paso ? "border-lima font-semibold" : "border-slate-300 text-slate-600"}`}>{i + 1}. {p}</li>
         ))}
       </ol>
 

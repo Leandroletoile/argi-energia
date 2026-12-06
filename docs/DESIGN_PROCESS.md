@@ -15,7 +15,7 @@ Cada afirmación relevante lleva una de estas etiquetas:
 |---|---|
 | **[Hecho]** | Se puede comprobar en el repositorio, en un archivo conservado o en el código de la aplicación. |
 | **[Decisión confirmada]** | La declaró el autor del proyecto. No hay un archivo que la respalde, pero tampoco se pone en duda. |
-| **[Retrospectiva]** | Justificación redactada ahora para explicar una decisión ya tomada. Es una lectura de diseño, **no** un relato de lo que se pensó en su momento. |
+| **[Retrospectiva]** | Justificación, regla o diagrama redactado ahora (incluido el cierre del caso) para explicar el resultado que existe. Es una lectura de diseño, **no** un relato de lo que se pensó en su momento. |
 | **[Pendiente]** | No hay material. Se indica y no se inventa. |
 
 Este caso de estudio **no** afirma que hubiera entrevistas, pruebas con usuarios, sesiones de ideación, bocetos en papel ni iteraciones en herramientas, porque no existe evidencia de ninguna de ellas.
@@ -32,7 +32,7 @@ El mismo recorrido está presentado de forma visual en la página [`/diseno`](..
 | 4. Paleta y lenguaje visual | Tokens en `app/globals.css`; contrastes calculados; referencia sectorial (apartado 4) | Documentado |
 | 5. Fotografía del hero | `public/diseno/hero/photopea-b-01-fotografia-original.png`; licencia Pexels | Documentado; justificación conceptual en el apartado 5 |
 | 6. Edición en Photopea | Registro técnico ([`proceso-hero.md`](design-process/proceso-hero.md)), tres PSD analizados y capturas | Documentado |
-| 7. Versiones del hero | Exportaciones `psd-01`, `psd-02` y `psd-03` | Documentado |
+| 7. Versiones del hero | Exportaciones `psd-01`, `psd-02` y `psd-03`; el hero final es la etapa 2 | Documentado |
 | 8. Aplicación a la interfaz | Código de `app/` y `components/` | Documentado |
 | 9. Decisiones de UX | Código de `app/` y `components/` | Documentado; sin pruebas con usuarios |
 | 10. Resultado final | `public/brand/hero.webp`, `public/brand/logo.svg`, `app/icon.svg` | Documentado |
@@ -64,7 +64,9 @@ Una factura eléctrica combina energía, potencia, impuestos y franjas horarias,
 
 **[Retrospectiva]** El posicionamiento que se desprende del producto es el de una comercializadora que se presenta por su claridad: explica, muestra y deja el control en manos del cliente, además de permitir comparar tarifas. Todo lo demás del caso (logotipo, color, imagen y experiencia) se lee mejor como consecuencia de esa idea.
 
-**[Pendiente]** El origen del nombre más allá de su significado, y cualquier documento de posicionamiento original. No se cuenta ninguna otra historia.
+### Por qué «Argi»
+
+**[Retrospectiva]** Un nombre en euskera da raíz y carácter propio a una marca de energía, y su significado ya contiene la promesa: la luz como imagen de lo que se entiende de un vistazo. Es corto, de dos sílabas, fácil de pronunciar y de recordar, y empieza por A, la letra con la que se construye el símbolo. Nombre e identidad visual salen así de la misma idea. **[Hecho]** La clienta de demostración, Ane Etxeberria, vive en Donostia. No se atribuye al nombre ninguna otra historia de origen.
 
 ---
 
@@ -126,7 +128,20 @@ Se exploraron tres direcciones para el símbolo y el nombre. Las tres comparten 
 
 **[Retrospectiva]** Que el símbolo funcione aislado es consecuencia de que la inicial sea el símbolo: no hace falta añadir ningún elemento para que la marca se reconozca en una pestaña del navegador. La variante de fondo claro responde a un límite de color (el turquesa no tiene contraste suficiente sobre claro, ver apartado 4) y por eso usa un turquesa más oscuro.
 
-**[Pendiente]** No se conservan reglas originales de zona de respeto ni de tamaño mínimo del logotipo. No se inventan.
+### Guía de uso de la identidad
+
+**[Retrospectiva]** El proyecto no conserva reglas de uso originales. Las siguientes se definieron al cerrar el caso, a partir de los archivos reales del logotipo y del comportamiento de la aplicación. La versión visual, con diagramas y ejemplos, está en el capítulo 04 de `/diseno`.
+
+- **[Hecho]** Construcción, medida en `logo-principal.svg` (lienzo de 436 × 96 unidades): la marca ocupa 418 × 80; la A mide 84 × 80; entre la A y el nombre hay 21 unidades; el nombre mide 313 de ancho. La marca es unas 5,2 veces más ancha que alta.
+- **Zona de seguridad:** x = 20 unidades, un cuarto de la altura de la A y casi la separación entre isotipo y nombre. Se mide desde el borde de la marca en los cuatro lados; no debe invadirla ningún texto, borde ni imagen.
+- **Tamaños mínimos:** el logotipo completo, 110 px de ancho; el isotipo, 16 px. Por debajo de 110 px se usa solo el isotipo. **[Hecho]** Se renderizó el SVG a 90, 110, 130 y 150 px y se revisó la legibilidad; en la aplicación se usa a 140, 150 y 170 px.
+- **Variantes:** `logo-principal.svg` sobre oscuro (y sobre fotografía solo en zonas oscurecidas); `logo-fondo-claro.svg` sobre claro; `logo-monocromatico.svg` para una sola tinta.
+- **Función de cada color:** `bosque`, superficie oscura que da estabilidad y confianza; `lima` (turquesa), acento de energía, solo sobre oscuro o como relleno con texto oscuro; `niebla`, superficie clara y texto sobre oscuro, que favorece la legibilidad; `tinta`, texto sobre claro. Rojo, ámbar y verde se reservan para estados.
+- **Jerarquía tipográfica** (tamaños del código): título de página 30 px en negrita; título de tarjeta 16 px en seminegrita; texto 16 px; apoyo 14 px; etiquetas y notas 12 px, el mínimo. Familia `system-ui`; Inter solo en el nombre del logotipo, convertido a curvas.
+- **Iconografía:** Lucide, trazo lineal; 18 px en navegación y tarjetas, 22 px en el menú móvil, 16 px en acciones secundarias. El icono acompaña al texto, es decorativo y hereda su color; el turquesa se reserva para el elemento activo.
+- **Usos incorrectos:** logotipo principal sobre claro, deformarlo, cambiar sus colores, ponerlo sobre una fotografía sin oscurecer, girarlo o añadirle sombras, y pegarlo a otros elementos dentro de la zona de seguridad.
+
+**[Retrospectiva]** La construcción del símbolo apoya la idea de B: la A es una figura de base ancha y vértice estrecho, estable y reconocible, y el rayo ocupa el lugar del travesaño sin añadir ningún trazo ajeno a la letra, así que la A sigue leyéndose como A.
 
 ---
 
@@ -207,7 +222,7 @@ La paleta se define como cuatro tokens de Tailwind con `@theme` en `app/globals.
 
 **[Hecho]** En la imagen el móvil se ve de canto, por lo que no hay pantalla visible. Eso condicionó la composición (ver apartado 6).
 
-**[Retrospectiva]** Los tonos oscuros de la fotografía encajan con la paleta, y el gráfico que flota junto al móvil pone en imagen el concepto: la información de la energía, visible y al alcance de la mano. Es la justificación conceptual de la elección, no el registro de cómo se eligió.
+**[Retrospectiva]** Los tonos oscuros de la fotografía encajan con la paleta y dejan una zona libre para el saludo; los datos los muestra la interfaz, no la imagen. Es la justificación conceptual de la elección, no el registro de cómo se eligió.
 
 ---
 
@@ -238,7 +253,7 @@ El registro técnico anota el objetivo de cada operación. Con esos objetivos, e
 
 **[Hecho]** El documento final tiene 12 capas en 5 grupos: `02 — Recorte y composición`, `03 — Correcciones fotográficas`, `04 — Color y degradados`, `06 — Gráficos y detalles` y `07 — Ajustes finales`, además de las capas `00 — Fondo #0B1417` y `01 — Fotografía original`.
 
-**[Hecho]** El resultado final, `hero.webp`, coincide visualmente con el PSD final.
+**[Hecho]** La composición con gráfico (PSD final) se descartó en la revisión final, descrita en el apartado 7. El archivo `hero.webp` de la aplicación es la exportación de la etapa de tratamiento.
 
 ---
 
@@ -250,9 +265,17 @@ La imagen se construye en tres pasos, cada uno con su archivo.
 |---|---|---|
 | 1. Base | La fotografía se encuadra en un lienzo panorámico de 2400 × 720 px sobre el fondo de marca. | ![Base](../public/diseno/hero/psd-01-base.webp) |
 | 2. Tratamiento | Se corrigen tono y contraste, se añade el degradado con máscara y el tinte turquesa. | ![Tratamiento](../public/diseno/hero/psd-02-tratamiento.webp) |
-| 3. Composición final | Se añade el gráfico de consumo con los datos de demostración. | ![Composición final](../public/diseno/hero/psd-03-final.webp) |
+| 3. Composición con gráfico (descartada) | Se añade el gráfico de consumo con los datos de demostración. | ![Composición final](../public/diseno/hero/psd-03-final.webp) |
 
-**[Hecho]** Estas tres imágenes son exportaciones del compuesto de cada PSD. `public/brand/hero.webp`, el archivo que usa la aplicación, coincide con la exportación final (diferencia media inferior a 1 sobre 255).
+**[Hecho]** Estas tres imágenes son exportaciones del compuesto de cada PSD. `public/brand/hero.webp`, el archivo que usa la aplicación, es la copia de la exportación de la etapa 2 (`psd-02-tratamiento.webp`).
+
+### Revisión final del hero
+
+**[Retrospectiva]** Al revisar la composición con criterio de producto aparecieron tres problemas: el móvil se ve de canto, sin pantalla, así que el gráfico flotaba a su lado sin apoyo en la imagen; la escala de las barras empezaba en 150 kWh y era decorativa, por lo que podía leerse como un dato real; y las barras, la curva y los puntos eran píxeles en capas separadas, sin integración con la fotografía.
+
+**[Decisión de cierre]** Se retiró el gráfico. El hero final es la etapa 2: la fotografía con corrección de tono, degradado oscuro a la izquierda y tinte turquesa. La imagen aporta atmósfera y marca, y los datos los muestra la aplicación con sus cifras simuladas rotuladas. El hero ya no contiene ningún elemento que parezca una medición. La etapa 3 se conserva en la secuencia como parte del proceso.
+
+**[Hecho]** El saludo de Inicio se leía sobre zonas claras de la fotografía. Sobre los píxeles de la imagen se estimó un contraste de entre 1,7:1 y 3,4:1 con el degradado anterior (negro del 70 % al 30 % y a transparente). Se reforzó la capa a un degradado del 80 % al 40 % de negro en pantallas pequeñas y medianas, y del 75 % a transparente desde 1280 px, con una estimación superior a 4,5:1 en los anchos probados. Es un cálculo sobre la luminancia de la imagen, no una medición sobre la página renderizada.
 
 **[Retrospectiva]** La progresión va de lo documental a lo de marca: primero una fotografía neutra, después una imagen que ya pertenece a la paleta y, al final, una imagen que además explica el producto. Cada paso añade una capa de sentido sin quitar la anterior.
 
@@ -260,19 +283,19 @@ La comparativa siguiente muestra el hero sin y con el grupo `04 — Color y degr
 
 ![Comparativa con y sin el grupo de color y degradados](../public/diseno/06-hero-comparativa.png)
 
-**[Hecho]** Con la capa negra al 70 % que la aplicación superpone, el gráfico y casi toda la fotografía se pierden (captura `photopea-a-04-prueba-capa-negra-70.png`). **[Retrospectiva]** En Inicio el hero funciona sobre todo como atmósfera: el saludo se lee sobre el lado oscuro y la imagen aporta marca, no datos. El gráfico es más visible en el archivo original que en la aplicación.
+**[Hecho]** El PSD incluye una capa negra oculta al 70 % que simulaba la superposición de la aplicación; con ella el gráfico y casi toda la fotografía se pierden (captura `photopea-a-04-prueba-capa-negra-70.png`). **[Retrospectiva]** En Inicio el hero funciona sobre todo como atmósfera: el saludo se lee sobre el lado oscuro y la imagen aporta marca, no datos.
 
 ---
 
 ## 8. Aplicación de la identidad a la interfaz
 
-**[Hecho]** El resultado exportado es `public/brand/hero.webp` (2400 × 720 px). Se usa como imagen de fondo en Inicio (`app/page.tsx`) y, al 40 % de opacidad, en `/entrar`. Sobre la imagen, Inicio superpone un degradado de negro al 70 % a transparente, de izquierda a derecha (`from-black/70 via-black/30 to-transparent`), que es la capa que la «vista previa al 70 %» del PSD simula.
+**[Hecho]** El resultado exportado es `public/brand/hero.webp` (2400 × 720 px), copia de la exportación de la etapa 2. Se usa como imagen de fondo en Inicio (`app/page.tsx`) y, al 40 % de opacidad, en `/entrar`. Sobre la imagen, Inicio superpone un degradado de negro: `from-black/80 via-black/65 to-black/40` en pantallas pequeñas y medianas y `xl:from-black/75 xl:via-black/60 xl:to-transparent` desde 1280 px.
 
 | Dónde | Cómo se aplica **[Hecho]** | Qué consigue **[Retrospectiva]** |
 |---|---|---|
 | **Navegación** (barra lateral) | Fondo `bosque`, logotipo y acento `lima` en la página activa, con `aria-current` | La marca está siempre presente y el acento marca dónde está la persona. |
 | **Acceso** (`/entrar`) | `hero.webp` a pantalla completa al 40 % de opacidad, degradado vertical en `bosque`, logotipo y botón `lima` sobre el panel | La primera pantalla es la más cercana a la identidad: oscura, con el hero y un solo botón de acción. |
-| **Inicio** | `hero.webp` como fondo del saludo, con un degradado negro de izquierda a derecha | La imagen da calidez al saludo sin comprometer la lectura del texto. |
+| **Inicio** | `hero.webp` como fondo del saludo, con un degradado negro de izquierda a derecha, reforzado en pantallas pequeñas | La imagen da calidez al saludo sin comprometer la lectura del texto. |
 | **Facturación** | Documento con cabecera `bosque` y logotipo, una franja `lima` y las zonas de color forzadas para impresión | La factura impresa sigue siendo reconocible como Argi. |
 | **Favicon** | `app/icon.svg`, el isotipo | La marca sigue visible en la pestaña. |
 
@@ -292,7 +315,7 @@ La comparativa siguiente muestra el hero sin y con el grupo `04 — Color y degr
 
 **[Hecho]** Observación: a 768 px el contenido mide unos 528 px y las tarjetas de Recomendaciones y Alertas quedan estrechas, con títulos en varias líneas.
 
-**[Pendiente]** Límites del método: solo Chrome, sin dispositivos físicos, sin lectores de pantalla y sin auditoría formal de accesibilidad.
+**[Hecho]** Límites del método: solo Chrome, sin dispositivos físicos, sin lectores de pantalla y sin auditoría formal de accesibilidad.
 
 **[Hecho]** Las capturas de la aplicación a 1440, 1024, 768 y 390 px se tomaron el 6 de diciembre de 2026 y están en la página `/diseno` (capítulos 6 a 8).
 
@@ -301,6 +324,17 @@ La comparativa siguiente muestra el hero sin y con el grupo `04 — Color y degr
 ## 9. Decisiones de diseño y UX
 
 Los principios que ordenan la experiencia se pueden leer en el código. **[Retrospectiva]** Se formulan aquí como principios para explicar por qué estas decisiones forman un conjunto; **[Hecho]** cada una se puede comprobar en el archivo indicado.
+
+### Arquitectura, jerarquía y recorridos
+
+**[Retrospectiva]** Los diagramas de la página `/diseno` (capítulo 06) son reconstrucciones hechas a partir del código; no son bocetos originales.
+
+- **[Hecho]** Ocho secciones en dos grupos que responden a «cómo va mi energía» (Inicio, Mi consumo, Contador y potencia, Eficiencia) y «cómo está mi contrato» (Tarifas, Facturas, Averías, Mi cuenta), en una barra lateral fija desde 768 px y un menú desplegable por debajo. Contratar no tiene entrada en el menú: se llega desde Tarifas, con la tarifa y el consumo elegidos, o desde una recomendación.
+- **[Hecho]** Inicio ordena la información de lo inmediato a lo accionable: saludo, factura estimada, última factura, cuatro indicadores, recomendaciones y alertas, evolución de 12 meses y accesos rápidos.
+- **[Hecho]** Recorridos con enlaces reales: «¿por qué subió mi factura?» (Inicio, Mi consumo, Eficiencia); «¿me conviene otra tarifa?» (Tarifas, Contratar, Mi cuenta, Contador y potencia); «¿pago potencia que no uso?» (recomendación, Contador y potencia, solicitud, Mi cuenta); y revisar y pagar una factura.
+- **[Hecho]** El contador genera las lecturas; las lecturas forman las series de consumo; la factura sale de esas series y del contrato vigente al cierre del mes; el comparador usa el mismo perfil horario y las recomendaciones se calculan con las mismas series que los gráficos.
+- **[Hecho]** Dos correcciones de contraste hechas al cerrar el caso, calculadas con los valores hexadecimales: los pasos aún no alcanzados de Contratar pasaron de `text-slate-500` (4,42:1 sobre `niebla`) a `text-slate-600` (7,03:1), y la capa oscura sobre el hero de Inicio se reforzó (apartado 7).
+- **[Hecho]** Criterios responsive: barra lateral de 240 px desde 768 px, tarjetas de cuatro a dos y a una columna, tablas con desplazamiento propio, gráficos con tabla equivalente y texto mínimo de 12 px.
 
 ### Claridad
 
@@ -345,7 +379,7 @@ Decisiones que se ven en el código, sin que haya una auditoría que las respald
 - Movimiento reducido: la animación de entrada se desactiva con `prefers-reduced-motion`.
 - Impresión de facturas con estilos propios.
 
-**[Pendiente]** No hay pruebas con usuarios ni auditoría formal de accesibilidad. Estos principios describen lo que el código hace, no resultados medidos.
+**[Hecho]** No hay pruebas con usuarios ni auditoría formal de accesibilidad. Estos principios describen lo que el código hace, no resultados medidos.
 
 ---
 
@@ -363,13 +397,12 @@ Argi Energia es una marca conceptual de un proyecto de portfolio, con datos fict
 
 ---
 
-## Limitaciones documentales
+## Alcance y metodología
 
-Lo que no se conserva y, por tanto, no se cuenta. Las justificaciones de logotipo, color y fotografía no están aquí porque se desarrollan como justificación conceptual del proyecto (etiqueta **[Retrospectiva]**):
-
-- Origen del nombre más allá de su significado.
-- Wireframes, bocetos y pruebas con usuarios.
-- Reglas originales de zona de respeto y tamaño mínimo del logotipo.
+- **Qué es el proyecto.** Un proyecto de portfolio con marca, clienta, precios y lecturas ficticios o simulados. No hay backend, base de datos ni autenticación reales; los pagos y las solicitudes no llegan a ningún servicio.
+- **Qué se puede comprobar.** Los archivos de marca, las exportaciones de los PSD, el registro técnico de Photopea, las capturas del 6 de diciembre de 2026, el código y sus enlaces, la comprobación responsive y las 104 pruebas de la lógica.
+- **Qué se redactó o definió al cerrar el caso** **[Retrospectiva]**. Las justificaciones del nombre, el logotipo B, la paleta, la fotografía y el tratamiento; la guía de uso de la identidad; los diagramas reconstruidos; y la decisión de retirar el gráfico del hero.
+- **Qué no se hizo.** Pruebas con usuarios, pruebas con lectores de pantalla, auditoría formal de accesibilidad, wireframes y bocetos previos (no existieron o no se conservan), los archivos de Scissor Studio, pruebas en dispositivos físicos o en otros navegadores, y cualquier historia de origen del nombre más allá de su significado.
 
 ---
 
@@ -385,7 +418,7 @@ Separa qué herramienta intervino en cada etapa de cómo se produjo cada archivo
 | `logo-principal.svg`, `logo-fondo-claro.svg`, `logo-monocromatico.svg`, `isotipo.svg` y versiones editables | El mismo script, a partir de la geometría de la propuesta B definida en él | **[Hecho]** |
 | Fotografía | Pexels (cottonbro studio) | **[Hecho]** [`licencia-fotografia.md`](design-process/licencia-fotografia.md) |
 | Composición del hero | Photopea: operaciones de interfaz accionadas por automatización del navegador y scripts ejecutados en el editor; ninguna operación manual | **[Hecho]** [`proceso-hero.md`](design-process/proceso-hero.md), tres PSD y diez capturas |
-| Exportación a `hero.webp` | El paso concreto no se conserva | **[Hecho]** el resultado coincide visualmente con el PSD final |
+| Revisión final del hero (`hero.webp`) | Copia de la exportación de la etapa 2, `psd-02-tratamiento.webp`; sin script ni Photopea adicionales | **[Hecho]** decisión de cierre del caso, apartado 7 |
 | Aplicación | Next.js 15, React 19, TypeScript, Tailwind CSS 4, Recharts 3 e iconos Lucide | **[Hecho]** |
 
 `propuestas.png` y `preview.png` no son capturas de Scissor Studio ni se atribuye a esa herramienta su generación. La biblioteca Motion figura como dependencia, pero no se usa en el código, por lo que no se lista como herramienta.
