@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <title>Argi Energia - isotipo</title>
+  <rect id="fondo" width="96" height="96" rx="21" fill="#0B1417"/>
+  <g id="isotipo">
+    <path id="letra-a" fill="#1FCBB8" d="M41.6 16 L54.4 16 L81.6 80 L64 80 L48 40 L32 80 L14.4 80 Z"/>
+    <path id="travesano-rayo" fill="#F4F7F7" d="M31.2 67.2 L51.2 52 L50 60.8 L66.4 56 L46.4 72 L47.6 63.2 Z"/>
+  </g>
+</svg>

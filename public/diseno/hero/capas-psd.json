@@ -1,0 +1,469 @@
+{
+ "hero-01-base.psd": {
+  "ancho": 2400,
+  "alto": 720,
+  "profundidad": 8,
+  "modo": "RGB",
+  "capas": [
+   {
+    "tipo": "grupo",
+    "nombre": "02 — Recorte y composición",
+    "nivel": 0,
+    "visible": true,
+    "opacidad": 100
+   },
+   {
+    "tipo": "capa",
+    "nombre": "Guía zona visible y 223-497 (oculta)",
+    "nivel": 1,
+    "visible": false,
+    "opacidad": 20,
+    "modo": "norm",
+    "caja": [
+     0,
+     223,
+     2400,
+     497
+    ],
+    "mascara": false,
+    "ajuste": null
+   },
+   {
+    "tipo": "capa",
+    "nombre": "01 — Fotografía original",
+    "nivel": 0,
+    "visible": true,
+    "opacidad": 100,
+    "modo": "norm",
+    "caja": [
+     0,
+     -992,
+     3000,
+     1008
+    ],
+    "mascara": false,
+    "ajuste": null
+   },
+   {
+    "tipo": "capa",
+    "nombre": "00 — Fondo #0B1417",
+    "nivel": 0,
+    "visible": true,
+    "opacidad": 100,
+    "modo": "norm",
+    "caja": [
+     0,
+     0,
+     2400,
+     720
+    ],
+    "mascara": false,
+    "ajuste": null
+   }
+  ]
+ },
+ "hero-02-tratamiento.psd": {
+  "ancho": 2400,
+  "alto": 720,
+  "profundidad": 8,
+  "modo": "RGB",
+  "capas": [
+   {
+    "tipo": "grupo",
+    "nombre": "04 — Color y degradados",
+    "nivel": 0,
+    "visible": true,
+    "opacidad": 100
+   },
+   {
+    "tipo": "capa",
+    "nombre": "Tinte turquesa #1FCBB8 (Luz suave 18%)",
+    "nivel": 1,
+    "visible": true,
+    "opacidad": 18,
+    "modo": "sLit",
+    "caja": [
+     0,
+     0,
+     2400,
+     720
+    ],
+    "mascara": false,
+    "ajuste": null
+   },
+   {
+    "tipo": "capa",
+    "nombre": "Degradado #0B1417 con máscara",
+    "nivel": 1,
+    "visible": true,
+    "opacidad": 90,
+    "modo": "norm",
+    "caja": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mascara": true,
+    "ajuste": {
+     "SoCo": 112
+    }
+   },
+   {
+    "tipo": "grupo",
+    "nombre": "03 — Correcciones fotográficas",
+    "nivel": 0,
+    "visible": true,
+    "opacidad": 100
+   },
+   {
+    "tipo": "capa",
+    "nombre": "Tono-Saturación -28",
+    "nivel": 1,
+    "visible": true,
+    "opacidad": 100,
+    "modo": "norm",
+    "caja": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mascara": true,
+    "ajuste": {
+     "tono_saturacion": {
+      "tono": 0,
+      "saturacion": -28,
+      "luminosidad": 0,
+      "colorize": 0
+     }
+    }
+   },
+   {
+    "tipo": "capa",
+    "nombre": "Brillo 12 - Contraste 22",
+    "nivel": 1,
+    "visible": true,
+    "opacidad": 100,
+    "modo": "norm",
+    "caja": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mascara": true,
+    "ajuste": {
+     "brillo_contraste": {
+      "brillo": 0,
+      "contraste": 0
+     }
+    }
+   },
+   {
+    "tipo": "grupo",
+    "nombre": "02 — Recorte y composición",
+    "nivel": 0,
+    "visible": true,
+    "opacidad": 100
+   },
+   {
+    "tipo": "capa",
+    "nombre": "Guía zona visible y 223-497 (oculta)",
+    "nivel": 1,
+    "visible": false,
+    "opacidad": 20,
+    "modo": "norm",
+    "caja": [
+     0,
+     223,
+     2400,
+     497
+    ],
+    "mascara": false,
+    "ajuste": null
+   },
+   {
+    "tipo": "capa",
+    "nombre": "01 — Fotografía original",
+    "nivel": 0,
+    "visible": true,
+    "opacidad": 100,
+    "modo": "norm",
+    "caja": [
+     0,
+     -992,
+     3000,
+     1008
+    ],
+    "mascara": false,
+    "ajuste": null
+   },
+   {
+    "tipo": "capa",
+    "nombre": "00 — Fondo #0B1417",
+    "nivel": 0,
+    "visible": true,
+    "opacidad": 100,
+    "modo": "norm",
+    "caja": [
+     0,
+     0,
+     2400,
+     720
+    ],
+    "mascara": false,
+    "ajuste": null
+   }
+  ]
+ },
+ "hero-03-final.psd": {
+  "ancho": 2400,
+  "alto": 720,
+  "profundidad": 8,
+  "modo": "RGB",
+  "capas": [
+   {
+    "tipo": "grupo",
+    "nombre": "07 — Ajustes finales",
+    "nivel": 0,
+    "visible": true,
+    "opacidad": 100
+   },
+   {
+    "tipo": "capa",
+    "nombre": "Vista previa capa negra 70% (mantener oculta)",
+    "nivel": 1,
+    "visible": false,
+    "opacidad": 70,
+    "modo": "norm",
+    "caja": [
+     0,
+     0,
+     2400,
+     720
+    ],
+    "mascara": false,
+    "ajuste": null
+   },
+   {
+    "tipo": "grupo",
+    "nombre": "06 — Gráficos y detalles",
+    "nivel": 0,
+    "visible": true,
+    "opacidad": 100
+   },
+   {
+    "tipo": "capa",
+    "nombre": "Línea base",
+    "nivel": 1,
+    "visible": true,
+    "opacidad": 35,
+    "modo": "norm",
+    "caja": [
+     980,
+     452,
+     1290,
+     454
+    ],
+    "mascara": false,
+    "ajuste": null
+   },
+   {
+    "tipo": "capa",
+    "nombre": "Puntos de datos",
+    "nivel": 1,
+    "visible": true,
+    "opacidad": 100,
+    "modo": "norm",
+    "caja": [
+     1005,
+     285,
+     1269,
+     373
+    ],
+    "mascara": false,
+    "ajuste": null
+   },
+   {
+    "tipo": "capa",
+    "nombre": "Curva de consumo",
+    "nivel": 1,
+    "visible": true,
+    "opacidad": 100,
+    "modo": "norm",
+    "caja": [
+     1012,
+     290,
+     1262,
+     369
+    ],
+    "mascara": false,
+    "ajuste": null
+   },
+   {
+    "tipo": "capa",
+    "nombre": "Barras consumo Jun-Nov (ficticio)",
+    "nivel": 1,
+    "visible": true,
+    "opacidad": 55,
+    "modo": "norm",
+    "caja": [
+     1000,
+     320,
+     1274,
+     450
+    ],
+    "mascara": false,
+    "ajuste": null
+   },
+   {
+    "tipo": "grupo",
+    "nombre": "04 — Color y degradados",
+    "nivel": 0,
+    "visible": true,
+    "opacidad": 100
+   },
+   {
+    "tipo": "capa",
+    "nombre": "Tinte turquesa #1FCBB8 (Luz suave 18%)",
+    "nivel": 1,
+    "visible": true,
+    "opacidad": 18,
+    "modo": "sLit",
+    "caja": [
+     0,
+     0,
+     2400,
+     720
+    ],
+    "mascara": false,
+    "ajuste": null
+   },
+   {
+    "tipo": "capa",
+    "nombre": "Degradado #0B1417 con máscara",
+    "nivel": 1,
+    "visible": true,
+    "opacidad": 90,
+    "modo": "norm",
+    "caja": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mascara": true,
+    "ajuste": {
+     "SoCo": 112
+    }
+   },
+   {
+    "tipo": "grupo",
+    "nombre": "03 — Correcciones fotográficas",
+    "nivel": 0,
+    "visible": true,
+    "opacidad": 100
+   },
+   {
+    "tipo": "capa",
+    "nombre": "Tono-Saturación -28",
+    "nivel": 1,
+    "visible": true,
+    "opacidad": 100,
+    "modo": "norm",
+    "caja": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mascara": true,
+    "ajuste": {
+     "tono_saturacion": {
+      "tono": 0,
+      "saturacion": -28,
+      "luminosidad": 0,
+      "colorize": 0
+     }
+    }
+   },
+   {
+    "tipo": "capa",
+    "nombre": "Brillo 12 - Contraste 22",
+    "nivel": 1,
+    "visible": true,
+    "opacidad": 100,
+    "modo": "norm",
+    "caja": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mascara": true,
+    "ajuste": {
+     "brillo_contraste": {
+      "brillo": 0,
+      "contraste": 0
+     }
+    }
+   },
+   {
+    "tipo": "grupo",
+    "nombre": "02 — Recorte y composición",
+    "nivel": 0,
+    "visible": true,
+    "opacidad": 100
+   },
+   {
+    "tipo": "capa",
+    "nombre": "Guía zona visible y 223-497 (oculta)",
+    "nivel": 1,
+    "visible": false,
+    "opacidad": 20,
+    "modo": "norm",
+    "caja": [
+     0,
+     223,
+     2400,
+     497
+    ],
+    "mascara": false,
+    "ajuste": null
+   },
+   {
+    "tipo": "capa",
+    "nombre": "01 — Fotografía original",
+    "nivel": 0,
+    "visible": true,
+    "opacidad": 100,
+    "modo": "norm",
+    "caja": [
+     0,
+     -992,
+     3000,
+     1008
+    ],
+    "mascara": false,
+    "ajuste": null
+   },
+   {
+    "tipo": "capa",
+    "nombre": "00 — Fondo #0B1417",
+    "nivel": 0,
+    "visible": true,
+    "opacidad": 100,
+    "modo": "norm",
+    "caja": [
+     0,
+     0,
+     2400,
+     720
+    ],
+    "mascara": false,
+    "ajuste": null
+   }
+  ]
+ }
+}
