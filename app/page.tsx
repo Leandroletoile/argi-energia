@@ -1,16 +1,13 @@
 import Link from "next/link";
-import { CalendarDays, Lightbulb } from "lucide-react";
-import { AlertasInicio, EvolucionInicio, PotenciaInicio, TarjetasSimuladas } from "@/components/InicioSimulado";
-import StatCard from "@/components/StatCard";
+import { AlertasInicio, EvolucionInicio, PanelFactura, RecomendacionesInicio, TarjetasSecundarias } from "@/components/InicioSimulado";
 import ResumenFactura from "@/components/ResumenFactura";
-import { Card } from "@/components/ui/Card";
-import { suministro, titular } from "@/lib/data";
+import { titular } from "@/lib/data";
 
 const accesos = [
   { href: "/consumo", texto: "Analizar consumo" },
   { href: "/comparador", texto: "Comparar tarifas" },
   { href: "/facturas", texto: "Ver facturas" },
-  { href: "/cuenta", texto: "Editar mis datos" },
+  { href: "/cuenta", texto: "Mi contrato" },
 ];
 
 export default function Home() {
@@ -20,27 +17,25 @@ export default function Home() {
         <img src="/brand/hero.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
         <div className="relative bg-linear-to-r from-black/70 via-black/30 to-transparent p-8">
           <h1 className="text-3xl font-semibold">Hola, {titular.nombre.split(" ")[0]}</h1>
-          <p>Este es el resumen de tu energía.</p>
+          <p>Este es el resumen de tu energía. Los datos del contador, los precios y los importes son simulados.</p>
         </div>
       </section>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <TarjetasSimuladas />
-        <PotenciaInicio />
-        <StatCard label="Próxima facturación" valor={suministro.proximaFactura} Icon={CalendarDays} />
+      <div className="grid gap-4 lg:grid-cols-3">
+        <PanelFactura />
         <ResumenFactura />
       </div>
 
-      <EvolucionInicio />
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <TarjetasSecundarias />
+      </div>
 
       <div className="grid gap-4 md:grid-cols-2">
+        <RecomendacionesInicio />
         <AlertasInicio />
-        <Card>
-          <h2 className="flex items-center gap-2 font-semibold"><Lightbulb size={18} aria-hidden /> Recomendación</h2>
-          <p className="mt-2">Programa lavadora y lavavajillas en horas valle.</p>
-          <Link href="/eficiencia" className="underline">Ver más consejos</Link>
-        </Card>
       </div>
+
+      <EvolucionInicio />
 
       <nav aria-label="Accesos rápidos" className="grid gap-3 sm:grid-cols-4">
         {accesos.map((a) => (

@@ -3,7 +3,9 @@ import { FormEvent, useEffect, useState } from "react";
 import { Card } from "@/components/ui/Card";
 import Link from "next/link";
 import { titular } from "@/lib/data";
-import { numero } from "@/lib/calculos";
+import { euros, numero } from "@/lib/calculos";
+import { costeTotal, estadoSolicitud } from "@/lib/contrato";
+import { fechaLarga } from "@/lib/fechas";
 import { MAX } from "@/lib/texto";
 import { leerPerfil, normalizarPerfil, validarPerfil } from "@/lib/perfil";
 import { useContrato } from "@/lib/useContrato";
@@ -15,7 +17,7 @@ export default function Cuenta() {
   const [form, setForm] = useState(inicial);
   const [errores, setErrores] = useState<{ email?: string; telefono?: string }>({});
   const [mensaje, setMensaje] = useState("");
-  const { contrato, restablecer } = useContrato();
+  const { contrato, restablecer, solicitudes, pendiente, historial, permanenciaHasta, hoy } = useContrato();
 
   useEffect(() => {
     try {
@@ -55,6 +57,26 @@ export default function Cuenta() {
           <Link href="/comparador" className="underline">Comparar tarifas</Link>
           <button type="button" onClick={restablecer} className="underline">Restablecer contrato de demostración</button>
         </div>
+      </Card>
+      <Card>
+        <h2 className="mb-3 font-semibold">Condiciones del contrato</h2>
+        <dl className="grid gap-2 sm:grid-cols-2">
+          <div><dt className="text-sm">Permanencia</dt><dd>{permanenciaHasta ? `Hasta el ${fechaLarga(permanenciaHasta)}` : "Sin permanencia"}</dd></div>
+          <div><dt className="text-sm">Cambio en curso</dt><dd>{pendiente ? `${pendiente.id}: ${estadoSolicitud(pendiente, hoy)}, se aplica el ${fechaLarga(pendiente.efectiva)}` : "Ninguno"}</dd></div>
+        </dl>
+        <h3 className="mb-2 mt-4 text-sm font-semibold">Historial del contrato</h3>
+        <ul className="space-y-1 text-sm">
+          {historial.map((h) => <li key={h.fecha + h.motivo}>{fechaLarga(h.fecha)} · {h.motivo} · {h.tarifa}, {numero(h.potencia)} kW</li>)}
+        </ul>
+        {solicitudes.length > 0 && (
+          <>
+            <h3 className="mb-2 mt-4 text-sm font-semibold">Solicitudes de cambio</h3>
+            <ul className="space-y-1 text-sm">
+              {solicitudes.map((x) => <li key={x.id}>{x.id} · {estadoSolicitud(x, hoy)} · efectiva {fechaLarga(x.efectiva)} · coste orientativo {euros(costeTotal(x))}</li>)}
+            </ul>
+          </>
+        )}
+        <p className="mt-3 text-xs">Plazos, costes y permanencias son valores de ejemplo para la demostración.</p>
       </Card>
       <Card>
         <form onSubmit={guardar} noValidate className="space-y-4">

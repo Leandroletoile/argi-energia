@@ -1,10 +1,13 @@
 "use client";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { Card } from "@/components/ui/Card";
 import { tarifas, titular } from "@/lib/data";
 import { calcularFactura, euros, numero } from "@/lib/calculos";
+import { fechaLarga } from "@/lib/fechas";
 import { generarDias } from "@/lib/simulacion";
+import { COSTE_POR_KW, Solicitud, costeTotal, crearSolicitud } from "@/lib/contrato";
+import { leerPerfil } from "@/lib/perfil";
 import { repartoDelMes } from "@/lib/resumen";
 import { useSimulacion } from "@/lib/useSimulacion";
 import { Datos, Errores, normalizarDatos, referencia, validarDatos } from "@/lib/contratacion";
@@ -23,7 +26,9 @@ const boton = "rounded-lg bg-bosque px-4 py-2 text-white disabled:opacity-50";
 const secundario = "rounded-lg border px-4 py-2";
 
 export default function FormularioContrato({ tarifaInicial, kwhInicial, potenciaInicial }: { tarifaInicial?: string; kwhInicial: number; potenciaInicial: number }) {
-  const { contrato, cambiar } = useContrato();
+  const { contrato, solicitar, todas, hoy, pendiente } = useContrato();
+  const [solicitud, setSolicitud] = useState<Solicitud | null>(null);
+  const [fallo, setFallo] = useState("");
   const [paso, setPaso] = useState(0);
   const [nombreTarifa, setNombreTarifa] = useState((tarifas.find((t) => t.nombre === tarifaInicial) ?? tarifas.find((t) => t.nombre === contrato.tarifa) ?? tarifas[0]).nombre);
   const [kwh, setKwh] = useState(kwhInicial >= 50 && kwhInicial <= 800 ? kwhInicial : 290);
@@ -33,9 +38,18 @@ export default function FormularioContrato({ tarifaInicial, kwhInicial, potencia
   const [acepto, setAcepto] = useState(false);
   const [codigo, setCodigo] = useState("");
 
+  // Si ya guardaste tus datos de contacto en Mi cuenta, se rellenan solos
+  useEffect(() => {
+    try {
+      const guardado = localStorage.getItem("argi-perfil");
+      if (guardado) { const p = leerPerfil(guardado, { email: titular.email, telefono: titular.telefono, avisos: true }); setDatos((d) => ({ ...d, email: p.email, telefono: p.telefono })); }
+    } catch { /* sin almacenamiento */ }
+  }, []);
+
   const tarifa = tarifas.find((t) => t.nombre === nombreTarifa) ?? tarifas[0];
   const { dias: nDias } = useSimulacion();
   const coste = calcularFactura(tarifa, kwh, potencia, repartoDelMes(generarDias(nDias)));
+  const vista = crearSolicitud({ solicitudes: todas, hoy, destino: { tarifa: tarifa.nombre, potencia }, condiciones: tarifas });
 
   function enviarDatos(e: FormEvent) {
     e.preventDefault();
@@ -47,8 +61,11 @@ export default function FormularioContrato({ tarifaInicial, kwhInicial, potencia
   }
 
   function confirmar() {
+    const r = solicitar({ tarifa: tarifa.nombre, potencia });
+    if (!r.ok) return setFallo(r.error);
     setCodigo(referencia(new Date()));
-    cambiar({ tarifa: tarifa.nombre, potencia });
+    setSolicitud(r.solicitud);
+    setFallo("");
     setPaso(3);
   }
 
@@ -56,6 +73,7 @@ export default function FormularioContrato({ tarifaInicial, kwhInicial, potencia
     <>
       <h1 className="text-3xl font-bold">Contratar tarifa</h1>
       <p className="text-sm">Simulación: no se envía nada ni se piden datos bancarios. Usa datos inventados.</p>
+      {pendiente && <p role="status" className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm">Ya tienes una solicitud en curso ({pendiente.id}), que se aplicará el {fechaLarga(pendiente.efectiva)}. No podrás pedir otro cambio hasta entonces.</p>}
       <ol className="grid grid-cols-4 gap-2 text-xs sm:text-sm">
         {pasos.map((p, i) => (
           <li key={p} aria-current={i === paso ? "step" : undefined}
@@ -114,13 +132,23 @@ export default function FormularioContrato({ tarifaInicial, kwhInicial, potencia
             <div><dt className="text-sm">Potencia y consumo</dt><dd>{numero(potencia)} kW · {kwh} kWh/mes</dd></div>
             <div><dt className="text-sm">Coste estimado</dt><dd className="text-2xl font-bold">{euros(coste.total)}<span className="text-sm font-normal"> /mes, con impuestos de ejemplo</span></dd></div>
           </dl>
+          {vista.ok ? (
+            <div className="rounded-xl border bg-niebla p-3 text-sm">
+              <p><strong>Se aplicaría el {fechaLarga(vista.solicitud.efectiva)}</strong>; hasta entonces sigues con {contrato.tarifa} y {numero(contrato.potencia)} kW.</p>
+              <p>Coste orientativo del cambio: <strong>{euros(costeTotal(vista.solicitud))}</strong>
+                {vista.solicitud.costePotencia > 0 && ` (${COSTE_POR_KW} € por kW que subes, cifra de ejemplo)`}
+                {vista.solicitud.penalizacion > 0 && ` · incluye ${euros(vista.solicitud.penalizacion)} por salir antes de terminar la permanencia`}.</p>
+              {tarifa.permanenciaMeses > 0 && <p>Esta tarifa tiene {tarifa.permanenciaMeses} meses de permanencia; salir antes cuesta {euros(tarifa.penalizacion)}.</p>}
+            </div>
+          ) : <p role="alert" className="text-sm text-red-700">{vista.error}</p>}
+          {fallo && <p role="alert" className="text-sm text-red-700">{fallo}</p>}
           <label className="flex gap-2">
             <input type="checkbox" checked={acepto} onChange={(e) => setAcepto(e.target.checked)} />
             Entiendo que es una simulación: el cambio solo se aplica a mi cuenta de demostración.
           </label>
           <div className="flex gap-2">
             <button onClick={() => setPaso(1)} className={secundario}>Atrás</button>
-            <button onClick={confirmar} disabled={!acepto} className={boton}>Confirmar solicitud</button>
+            <button onClick={confirmar} disabled={!acepto || !vista.ok} className={boton}>Confirmar solicitud</button>
           </div>
         </Card>
       )}
@@ -128,8 +156,9 @@ export default function FormularioContrato({ tarifaInicial, kwhInicial, potencia
       {paso === 3 && (
         <Card key="confirmacion" className="space-y-3">
           <h2 role="status" className="text-xl font-bold">Solicitud de demostración registrada</h2>
-          <p>Referencia <strong>{codigo}</strong> · {tarifa.nombre} · {numero(potencia)} kW · {euros(coste.total)} /mes estimados.</p>
-          <p className="text-sm">Tu cuenta de demostración ya usa esta tarifa y esta potencia: se ve en Inicio, Cuenta, Comparador y Contador.</p>
+          <p>Referencia <strong>{codigo}</strong> · {solicitud?.id} · Estado: <strong>Recibida</strong></p>
+          <p>{tarifa.nombre} · {numero(potencia)} kW · {euros(coste.total)} /mes estimados{solicitud ? ` · coste orientativo del cambio: ${euros(costeTotal(solicitud))}` : ""}.</p>
+          <p className="text-sm">El cambio se aplicará el <strong>{solicitud ? fechaLarga(solicitud.efectiva) : ""}</strong>. Avanza los días en el simulador del contador y verás cómo pasa a «En tramitación» y a «Aplicada»; entonces cambia en Inicio, Facturas y Comparador. Puedes seguirla en Mi cuenta.</p>
           <div className="flex gap-2">
             <Link href="/" className={boton}>Volver al inicio</Link>
             <Link href="/comparador" className={secundario}>Ver otras tarifas</Link>

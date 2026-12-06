@@ -1,8 +1,14 @@
 "use client";
-import { useSyncExternalStore } from "react";
-import type { Factura } from "./data";
-import { aplicarPagos, leerPagos } from "./pagos";
+import { useMemo, useSyncExternalStore } from "react";
+import { facturasEmitidas, facturasSimuladas } from "./facturacion.ts";
+import type { FacturaCerrada } from "./facturacion.ts";
+import { tarifas } from "./data";
+import { LECTURA_INICIAL } from "./lecturas.ts";
+import { leerPagos } from "./pagos.ts";
+import { generarDias } from "./simulacion.ts";
 import { useApi } from "./useApi";
+import { useContrato } from "./useContrato";
+import { useSimulacion } from "./useSimulacion";
 
 const CLAVE = "argi-pagos";
 const EVENTO = "argi-pagos-cambio";
@@ -27,11 +33,17 @@ function suscribir(avisar: () => void) {
   };
 }
 
+/** Facturas emitidas hasta la fecha simulada: las históricas de la API y las que genera el contador. */
 export function useFacturas() {
-  const { datos, cargando, error, reintentar } = useApi<Factura[]>("/api/facturas");
-  const pagadas = leerPagos(useSyncExternalStore(suscribir, leer, () => "[]"));
+  const { datos, cargando, error, reintentar } = useApi<FacturaCerrada[]>("/api/facturas");
+  const { dias: n } = useSimulacion();
+  const { hoy, todas } = useContrato();
+  const crudo = useSyncExternalStore(suscribir, leer, () => "[]");
+  const pagadas = useMemo(() => leerPagos(crudo), [crudo]);
+  const simuladas = useMemo(() => facturasSimuladas(generarDias(n), tarifas, todas, LECTURA_INICIAL.valor), [n, todas]);
+  const lista = useMemo(() => facturasEmitidas([...(datos ?? []), ...simuladas], hoy, pagadas), [datos, simuladas, hoy, pagadas]);
   return {
-    lista: aplicarPagos(datos ?? [], pagadas),
+    lista,
     cargando, error, reintentar,
     hayPagos: pagadas.length > 0,
     pagar: (id: string) => escribir(JSON.stringify([...new Set([...pagadas, id])])),

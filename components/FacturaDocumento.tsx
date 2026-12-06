@@ -1,13 +1,15 @@
-import { Factura, tarifas, titular } from "@/lib/data";
+import { tarifas, titular } from "@/lib/data";
+import type { Factura } from "@/lib/facturacion";
+import { fechaLarga, periodoTexto } from "@/lib/fechas";
 import { IMPUESTO_ELECTRICO, IVA, calcularFactura, euros } from "@/lib/calculos";
 
 export default function FacturaDocumento({ factura: f }: { factura: Factura }) {
   const tarifa = tarifas.find((t) => t.nombre === f.tarifa) ?? tarifas[0];
-  const d = calcularFactura(tarifa, f.kwh, f.potencia);
+  const d = calcularFactura(tarifa, f.kwh, f.potencia, f.reparto, f.dias);
   const pct = (n: number) => (n * 100).toLocaleString("es-ES");
   const conceptos = [
     { nombre: "Energía consumida (variable)", detalle: tarifa.franjas ? `${f.kwh} kWh con precios por franjas, de ejemplo` : `${f.kwh} kWh × ${tarifa.precioKwh.toLocaleString("es-ES")} €`, importe: d.energia },
-    { nombre: "Potencia contratada (fija)", detalle: `${f.potencia.toLocaleString("es-ES")} kW × 30 días × ${tarifa.precioKwDia.toLocaleString("es-ES")} €`, importe: d.potencia },
+    { nombre: "Potencia contratada (fija)", detalle: `${f.potencia.toLocaleString("es-ES")} kW × ${f.dias} días × ${tarifa.precioKwDia.toLocaleString("es-ES")} €`, importe: d.potencia },
     { nombre: "Impuesto eléctrico", detalle: `${pct(IMPUESTO_ELECTRICO)} % de ejemplo`, importe: d.impuesto },
     { nombre: "Alquiler del contador", detalle: "Importe de ejemplo", importe: d.contador },
     { nombre: "IVA", detalle: `${pct(IVA)} % de ejemplo`, importe: d.iva },
@@ -33,8 +35,10 @@ export default function FacturaDocumento({ factura: f }: { factura: Factura }) {
         </section>
         <section className="sm:text-right print:text-right">
           <h3 className="font-bold">Período</h3>
-          <p>{f.mes} {f.anio}</p>
-          <p>Tarifa: {tarifa.nombre}</p>
+          <p>{f.mesNombre} {f.anio} ({periodoTexto(f.desde, f.hasta)})</p>
+          <p>Tarifa: {tarifa.nombre} · {f.potencia.toLocaleString("es-ES")} kW</p>
+          <p>Emitida el {fechaLarga(f.emision)} · vence el {fechaLarga(f.vencimiento)}</p>
+          <p>Lecturas del contador: {f.lecturaInicial.toLocaleString("es-ES")} a {f.lecturaFinal.toLocaleString("es-ES")} kWh</p>
           <p>Estado: <strong>{f.estado}</strong></p>
         </section>
       </div>
@@ -42,7 +46,7 @@ export default function FacturaDocumento({ factura: f }: { factura: Factura }) {
       <table className="w-full text-left">
         <thead>
           <tr className="marca bg-niebla">
-            <th className="p-2">Concepto</th><th className="p-2">Detalle</th><th className="p-2 text-right">Importe</th>
+            <th scope="col" className="p-2">Concepto</th><th scope="col" className="p-2">Detalle</th><th scope="col" className="p-2 text-right">Importe</th>
           </tr>
         </thead>
         <tbody>
@@ -59,7 +63,7 @@ export default function FacturaDocumento({ factura: f }: { factura: Factura }) {
       </p>
 
       <footer className="mt-6 border-t pt-3 text-xs text-slate-600">
-        Documento sin validez fiscal. Marca y datos ficticios; precios e impuestos de ejemplo, calculados para un mes de 30 días.
+        Documento sin validez fiscal. Marca y datos ficticios; precios e impuestos de ejemplo, calculados con los días reales del período.
       </footer>
     </article>
   );

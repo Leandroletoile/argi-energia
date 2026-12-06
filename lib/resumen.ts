@@ -1,18 +1,17 @@
 import { calcularFactura } from "./calculos.ts";
+import { diasDelMes, nombreDelMes } from "./fechas.ts";
 import type { Tarifa } from "./data";
 import { resumenFranjas } from "./simulacion.ts";
 import type { Consejo, DiaSim } from "./simulacion.ts";
 import { REPARTO_NOVIEMBRE, repartoDesdeFranjas } from "./tarifas.ts";
 import type { Reparto } from "./tarifas.ts";
-
-export const MEDIA_NOVIEMBRE = 290 / 30; // kWh al día
+import { kwhDelMes, mediaDiariaDelMes } from "./consumo.ts";
+import type { MesSerie } from "./consumo.ts";
+import { mesAnterior } from "./fechas.ts";
 
 const redondear = (n: number) => Math.round(n * 100) / 100;
 
-export const diasEnElMes = (fechaIso: string) => {
-  const [anio, mes] = fechaIso.split("-").map(Number);
-  return new Date(Date.UTC(anio, mes, 0)).getUTCDate();
-};
+export const diasEnElMes = (fechaIso: string) => diasDelMes(Number(fechaIso.slice(0, 4)), Number(fechaIso.slice(5, 7)));
 
 /** Días simulados que pertenecen al mes del último día. */
 export function diasDelMesEnCurso(dias: DiaSim[]): DiaSim[] {
@@ -30,14 +29,25 @@ export function proyeccionMes(dias: DiaSim[]) {
   return { kwhAcumulado, diasTranscurridos: mes.length, diasDelMes, mediaDiaria, kwhProyectado: Math.round(mediaDiaria * diasDelMes) };
 }
 
-export const variacionVsNoviembre = (mediaDiaria: number) => Math.round(((mediaDiaria - MEDIA_NOVIEMBRE) / MEDIA_NOVIEMBRE) * 100);
+/** Media diaria del mes en curso frente a la del mes anterior de la serie mensual. */
+export function variacionMensual(serie: MesSerie[]) {
+  const actual = serie[serie.length - 1];
+  const prev = mesAnterior(actual.anio, actual.mes);
+  const anterior = kwhDelMes(serie, prev.anio, prev.mes);
+  const mediaActual = mediaDiariaDelMes(actual);
+  const mediaAnterior = mediaDiariaDelMes(anterior);
+  return {
+    mediaActual, mediaAnterior, mesAnterior: nombreDelMes(prev.mes),
+    variacion: mediaAnterior ? Math.round(((mediaActual - mediaAnterior) / mediaAnterior) * 100) : 0,
+  };
+}
 
-/** Factura estimada con la tarifa actual (por nombre; la primera si no aparece) y la más barata para ese consumo. */
 /** Reparto por franjas del mes en curso del contador simulado. */
 export const repartoDelMes = (dias: DiaSim[]): Reparto => repartoDesdeFranjas(resumenFranjas(diasDelMesEnCurso(dias)));
 
-export function estimacion(kwh: number, tarifas: Tarifa[], potencia: number, actual?: string, reparto: Reparto = REPARTO_NOVIEMBRE) {
-  const totales = tarifas.map((t) => calcularFactura(t, kwh, potencia, reparto).total);
+/** Factura estimada con la tarifa actual (por nombre; la primera si no aparece) y la más barata para ese consumo. */
+export function estimacion(kwh: number, tarifas: Tarifa[], potencia: number, actual?: string, reparto: Reparto = REPARTO_NOVIEMBRE, dias = 30) {
+  const totales = tarifas.map((t) => calcularFactura(t, kwh, potencia, reparto, dias).total);
   const estimado = totales[Math.max(0, tarifas.findIndex((t) => t.nombre === actual))];
   return { estimado, mejor: Math.min(...totales), ahorro: redondear(estimado - Math.min(...totales)) };
 }
@@ -46,8 +56,8 @@ export const nombreMes = (fechaIso: string) =>
   new Date(`${fechaIso}T00:00:00Z`).toLocaleDateString("es-ES", { month: "long", timeZone: "UTC" });
 
 /** Avisa si otra tarifa saldría claramente más barata con tu consumo, tu potencia y tu reparto. */
-export function consejosTarifa(kwh: number, tarifas: Tarifa[], potencia: number, actual: string, reparto: Reparto): Consejo[] {
-  const totales = tarifas.map((t) => ({ nombre: t.nombre, total: calcularFactura(t, kwh, potencia, reparto).total }));
+export function consejosTarifa(kwh: number, tarifas: Tarifa[], potencia: number, actual: string, reparto: Reparto, dias = 30): Consejo[] {
+  const totales = tarifas.map((t) => ({ nombre: t.nombre, total: calcularFactura(t, kwh, potencia, reparto, dias).total }));
   const mia = totales.find((t) => t.nombre === actual);
   const mejor = totales.reduce((m, t) => (t.total < m.total ? t : m), totales[0]);
   if (!mia || mejor.nombre === mia.nombre || mia.total - mejor.total < 1) {
