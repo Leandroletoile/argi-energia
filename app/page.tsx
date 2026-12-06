@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { Zap, Euro, PlugZap, CalendarDays, PiggyBank, TriangleAlert, Lightbulb } from "lucide-react";
-import ConsumoChart from "@/components/ConsumoChart";
+import { PlugZap, CalendarDays, Lightbulb } from "lucide-react";
+import { AlertasInicio, EvolucionInicio, TarjetasSimuladas } from "@/components/InicioSimulado";
 import StatCard from "@/components/StatCard";
 import ResumenFactura from "@/components/ResumenFactura";
 import { Card } from "@/components/ui/Card";
-import { consumo, diario, suministro, tarifas, titular } from "@/lib/data";
-import { calcularFactura, diasInusuales, euros, numero, variacion } from "@/lib/calculos";
+import { suministro, titular } from "@/lib/data";
+import { numero } from "@/lib/calculos";
 
 const accesos = [
   { href: "/consumo", texto: "Analizar consumo" },
@@ -15,12 +15,6 @@ const accesos = [
 ];
 
 export default function Home() {
-  const actual = consumo[consumo.length - 1].kwh;
-  const cambio = variacion(actual, consumo[consumo.length - 2].kwh);
-  const estimado = calcularFactura(tarifas[0], actual, suministro.potencia).total;
-  const mejor = Math.min(...tarifas.map((t) => calcularFactura(t, actual, suministro.potencia).total));
-  const alertas = diasInusuales(diario);
-
   return (
     <>
       <section className="relative overflow-hidden rounded-2xl bg-bosque text-white">
@@ -32,24 +26,16 @@ export default function Home() {
       </section>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <StatCard label="Consumo en noviembre" valor={`${actual} kWh`} detalle={`${cambio > 0 ? "▲" : "▼"} ${Math.abs(cambio)} % frente a octubre`} Icon={Zap} />
-        <StatCard label="Próxima factura estimada" valor={euros(estimado)} detalle="Con impuestos de ejemplo" Icon={Euro} />
+        <TarjetasSimuladas />
         <StatCard label="Potencia contratada" valor={`${numero(suministro.potencia)} kW`} Icon={PlugZap} />
         <StatCard label="Próxima facturación" valor={suministro.proximaFactura} Icon={CalendarDays} />
         <ResumenFactura />
-        <StatCard label="Ahorro posible al mes" valor={euros(estimado - mejor)} detalle="Cambiando de tarifa (simulado)" Icon={PiggyBank} />
       </div>
 
-      <Card>
-        <h2 className="mb-4 font-semibold">Evolución del consumo</h2>
-        <ConsumoChart data={consumo} x="mes" series={[{ key: "kwh", nombre: "Consumo", color: "#1fcbb8" }]} />
-      </Card>
+      <EvolucionInicio />
 
       <div className="grid gap-4 md:grid-cols-2">
-        <Card>
-          <h2 className="flex items-center gap-2 font-semibold"><TriangleAlert size={18} aria-hidden /> Alertas</h2>
-          <p className="mt-2">{alertas.length ? `${alertas.length} días de noviembre superaron tu media en más de un 25 %: ${alertas.map((d) => d.dia).join(", ")}.` : "Sin consumos inusuales."}</p>
-        </Card>
+        <AlertasInicio />
         <Card>
           <h2 className="flex items-center gap-2 font-semibold"><Lightbulb size={18} aria-hidden /> Recomendación</h2>
           <p className="mt-2">Programa lavadora y lavavajillas en horas valle.</p>

@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Activity, ArrowUpToLine, Sigma } from "lucide-react";
 import ConsumoChart from "@/components/ConsumoChart";
 import Esqueleto from "@/components/Esqueleto";
@@ -8,6 +8,8 @@ import StatCard from "@/components/StatCard";
 import { Card } from "@/components/ui/Card";
 import { media, variacion } from "@/lib/calculos";
 import { useApi } from "@/lib/useApi";
+import { generarDias } from "@/lib/simulacion";
+import { useSimulacion } from "@/lib/useSimulacion";
 
 const periodos = ["Diario", "Mensual", "Anual"] as const;
 type Periodo = (typeof periodos)[number];
@@ -32,15 +34,27 @@ export default function Consumo() {
 
 function Vista({ datos: { anual, diario, franjas } }: { datos: Datos }) {
   const [periodo, setPeriodo] = useState<Periodo>("Mensual");
+  const { dias: n } = useSimulacion();
+  const sim = useMemo(() => generarDias(n), [n]);
 
   // El total anual compara solo los meses que existen en ambos años
   const comunes = anual.filter((m) => m.actual !== undefined);
   const total2025 = comunes.reduce((s, m) => s + m.anterior, 0);
   const total2026 = comunes.reduce((s, m) => s + (m.actual ?? 0), 0);
 
+  // Diciembre sale de la simulación del contador; los totales anuales siguen siendo de datos cerrados
+  const dic = sim.filter((d) => d.fecha.startsWith("2026-12"));
+  const dicCompleto = dic.length >= 31;
+  const dicKwh = Math.round(dic.reduce((s, d) => s + d.kwh, 0));
+  const mensual = anual.map((m) => (m.mes === "Dic" && dic.length ? { ...m, mes: dicCompleto ? "Dic" : "Dic*", actual: dicKwh } : m));
+  const ultimos30 = [
+    ...diario.map((d) => ({ dia: `${d.dia}/11`, kwh: d.kwh })),
+    ...sim.map((d) => ({ dia: `${Number(d.fecha.slice(8))}/${d.fecha.slice(5, 7)}`, kwh: d.kwh })),
+  ].slice(-30);
+
   const vistas = {
-    Diario: { data: diario, x: "dia", valores: diario.map((d) => d.kwh), series: [{ key: "kwh", nombre: "Noviembre 2026", color: "#1fcbb8" }] },
-    Mensual: { data: anual, x: "mes", valores: comunes.map((m) => m.actual ?? 0), series: [{ key: "anterior", nombre: "2025", color: "#9fb3b6" }, { key: "actual", nombre: "2026", color: "#1fcbb8" }] },
+    Diario: { data: ultimos30, x: "dia", valores: ultimos30.map((d) => d.kwh), series: [{ key: "kwh", nombre: "Últimos 30 días", color: "#1fcbb8" }] },
+    Mensual: { data: mensual, x: "mes", valores: comunes.map((m) => m.actual ?? 0), series: [{ key: "anterior", nombre: "2025", color: "#9fb3b6" }, { key: "actual", nombre: "2026", color: "#1fcbb8" }] },
     Anual: { data: [{ anio: "2025", kwh: total2025 }, { anio: "2026", kwh: total2026 }], x: "anio", valores: [total2025, total2026], series: [{ key: "kwh", nombre: "Enero a noviembre", color: "#1fcbb8" }] },
   };
   const v = vistas[periodo];
@@ -58,7 +72,11 @@ function Vista({ datos: { anual, diario, franjas } }: { datos: Datos }) {
         <StatCard label="Máximo" valor={`${Math.max(...v.valores)} kWh`} Icon={ArrowUpToLine} />
         <StatCard label="2026 frente a 2025" valor={`${variacion(total2026, total2025)} %`} detalle="Enero a noviembre" Icon={Sigma} />
       </div>
-      <Card><ConsumoChart data={v.data} x={v.x} series={v.series} /></Card>
+      <Card>
+        <ConsumoChart data={v.data} x={v.x} series={v.series} />
+        {periodo === "Diario" && <p className="mt-2 text-xs">Noviembre son datos cerrados; desde el 1 de diciembre, lecturas de tu contador simulado.</p>}
+        {periodo === "Mensual" && dic.length > 0 && !dicCompleto && <p className="mt-2 text-xs">* Diciembre en curso: {dic.length} {dic.length === 1 ? "día simulado" : "días simulados"}.</p>}
+      </Card>
       <Card>
         <h2 className="mb-3 font-semibold">Franjas horarias (noviembre)</h2>
         {franjas.map((f) => (

@@ -1,0 +1,47 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { diasDelMesEnCurso, diasEnElMes, estimacion, MEDIA_NOVIEMBRE, proyeccionMes, variacionVsNoviembre } from "../lib/resumen.ts";
+import { generarDias } from "../lib/simulacion.ts";
+
+const tarifas = [
+  { nombre: "A", tipo: "Fija", precioKwh: 0.165, precioKwDia: 0.1, descripcion: "" },
+  { nombre: "B", tipo: "Indexada", precioKwh: 0.142, precioKwDia: 0.095, descripcion: "" },
+];
+
+test("diasEnElMes", () => {
+  assert.equal(diasEnElMes("2026-12-10"), 31);
+  assert.equal(diasEnElMes("2027-02-01"), 28);
+  assert.equal(diasEnElMes("2028-02-01"), 29);
+  assert.equal(diasEnElMes("2026-11-30"), 30);
+});
+
+test("diasDelMesEnCurso separa el último mes", () => {
+  assert.equal(diasDelMesEnCurso(generarDias(6)).length, 6);
+  const m = diasDelMesEnCurso(generarDias(35));
+  assert.equal(m.length, 4);
+  assert.ok(m.every((d) => d.fecha.startsWith("2027-01")));
+  assert.deepEqual(diasDelMesEnCurso([]), []);
+});
+
+test("proyeccionMes extrapola el consumo al mes completo", () => {
+  const p = proyeccionMes(generarDias(10));
+  assert.equal(p.diasTranscurridos, 10);
+  assert.equal(p.diasDelMes, 31);
+  assert.ok(Math.abs(p.kwhProyectado - Math.round((p.kwhAcumulado / 10) * 31)) <= 1);
+  assert.ok(p.kwhProyectado > 200 && p.kwhProyectado < 450);
+  assert.equal(proyeccionMes([]).kwhProyectado, 0);
+});
+
+test("variacionVsNoviembre compara con la media de noviembre", () => {
+  assert.equal(variacionVsNoviembre(MEDIA_NOVIEMBRE), 0);
+  assert.equal(variacionVsNoviembre(MEDIA_NOVIEMBRE * 1.2), 20);
+  assert.equal(variacionVsNoviembre(MEDIA_NOVIEMBRE * 0.5), -50);
+});
+
+test("estimacion usa la primera tarifa y calcula el ahorro con la mejor", () => {
+  const e = estimacion(290, tarifas, 4.6);
+  assert.ok(e.mejor <= e.estimado);
+  assert.equal(e.ahorro, Math.round((e.estimado - e.mejor) * 100) / 100);
+  assert.ok(e.ahorro > 0);
+  assert.equal(estimacion(290, [tarifas[0]], 4.6).ahorro, 0);
+});
