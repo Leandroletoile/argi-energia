@@ -29,3 +29,19 @@ export function leerLecturas(texto: string): Lectura[] {
     return Array.isArray(v) ? v.filter((l): l is Lectura => !!l && typeof l.fecha === "string" && typeof l.valor === "number") : [];
   } catch { return []; }
 }
+
+/** Autolectura: se compara con la última lectura automática del contador. */
+export function validarAutolectura(texto: string, automatica: number): string {
+  const t = texto.trim().replace(",", ".");
+  if (t.length > 12) return "El número es demasiado largo.";
+  if (!/^\d+(\.\d+)?$/.test(t)) return "Escribe solo números.";
+  const v = Number(t);
+  if (v < automatica) return `La lectura no puede ser menor que la última del contador (${automatica} kWh).`;
+  if (v - automatica > 60) return "La diferencia con la lectura automática es demasiado grande; revisa el número.";
+  return "";
+}
+
+export function compararLectura(manual: number, automatica: number) {
+  const diferencia = Math.round((manual - automatica) * 100) / 100;
+  return { diferencia, coincide: diferencia <= 1 };
+}
