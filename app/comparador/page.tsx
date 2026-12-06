@@ -1,15 +1,22 @@
 "use client";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import ConsumoChart from "@/components/ConsumoChart";
 import { Card } from "@/components/ui/Card";
 import { suministro, tarifas } from "@/lib/data";
 import { costeMensual, euros, numero } from "@/lib/calculos";
+import { sugerirConsumo } from "@/lib/eficiencia";
+import { proyeccionMes } from "@/lib/resumen";
+import { generarDias } from "@/lib/simulacion";
+import { useSimulacion } from "@/lib/useSimulacion";
 
 const potencias = [2.3, 3.45, 4.6, 5.75, 6.9];
 
 export default function Comparador() {
-  const [kwh, setKwh] = useState(290);
+  const { dias: n } = useSimulacion();
+  const sugerido = useMemo(() => sugerirConsumo(proyeccionMes(generarDias(n)).kwhProyectado), [n]);
+  const [manual, setManual] = useState<number | null>(null);
+  const kwh = manual ?? sugerido; // sin ajuste manual, se usa tu consumo proyectado
   const [potencia, setPotencia] = useState(suministro.potencia);
   const resultados = tarifas
     .map((t) => ({ ...t, coste: costeMensual(t, kwh, potencia) }))
@@ -22,7 +29,10 @@ export default function Comparador() {
       <h1 className="text-3xl font-bold">Comparador de tarifas</h1>
       <Card className="grid gap-4 md:grid-cols-2">
         <label className="font-semibold">Consumo mensual: {kwh} kWh
-          <input type="range" min={50} max={800} step={10} value={kwh} onChange={(e) => setKwh(Number(e.target.value))} className="mt-3 w-full accent-bosque" />
+          <input type="range" min={50} max={800} step={10} value={kwh} onChange={(e) => setManual(Number(e.target.value))} className="mt-3 w-full accent-bosque" />
+          {manual === null
+            ? <span className="mt-1 block text-xs font-normal">Calculado con tu consumo proyectado del mes.</span>
+            : <button type="button" onClick={() => setManual(null)} className="mt-1 text-xs font-normal underline">Usar mi consumo proyectado ({sugerido} kWh)</button>}
         </label>
         <label className="font-semibold">Potencia contratada
           <select value={potencia} onChange={(e) => setPotencia(Number(e.target.value))} className="mt-2 block w-full rounded-lg border p-2">
