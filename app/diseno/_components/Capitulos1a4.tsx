@@ -17,6 +17,10 @@ export function Origen() {
             El nombre procede del término vasco <i>argi</i>. El concepto creativo que lo acompaña es <b>«La energía, más clara»</b>.
           </Parrafo>
           <p><Etiqueta tipo="evidencia" oscuro>declarado por el autor</Etiqueta></p>
+          <Parrafo oscuro>
+            La luz es a la vez la energía y la posibilidad de hacer visible lo que suele resultar confuso. De ahí el concepto: transformar información que suele ser compleja (consumos, facturas, tarifas y gastos) en una experiencia clara, transparente y accesible.
+          </Parrafo>
+          <p><Etiqueta tipo="interpretacion" oscuro>justificación conceptual del proyecto</Etiqueta></p>
         </div>
         <img src={`${L}/isotipo.svg`} alt="Isotipo de Argi Energia: una letra A turquesa con un rayo claro como travesaño" width={160} height={160} className="h-32 w-32 md:h-40 md:w-40" />
       </div>
@@ -28,10 +32,13 @@ export function Origen() {
           «Más clara» se puede leer en lo que el portal hace, no solo en lo que dice la marca. La aplicación muestra el consumo, una factura estimada con una barra de progreso y recomendaciones personalizadas, y explica kW, kWh y tarifa con un glosario en toda la interfaz.
         </Parrafo>
         <Parrafo oscuro>
-          Esta lectura es una explicación escrita después. No se atribuye a una decisión tomada en su momento.
+          Esa claridad es el hilo de todo el caso: el logotipo la expresa con un destello, la paleta con un orden de tonos y la interfaz con la forma de organizar la información.
+        </Parrafo>
+        <Parrafo oscuro>
+          Es una justificación redactada para explicar el proyecto, no el registro de lo que se pensó en cada decisión.
         </Parrafo>
       </div>
-      <Limitacion oscuro>No se conservan notas sobre cómo se eligió el nombre más allá de su significado, así que no se cuenta ninguna otra historia de origen.</Limitacion>
+      <Limitacion oscuro>No se conservan notas sobre el origen del nombre más allá de su significado, así que no se cuenta ninguna otra historia.</Limitacion>
     </Capitulo>
   );
 }
@@ -139,7 +146,16 @@ export function Logotipo() {
           <li>Está construida con dos formas y dos colores: la letra y el travesaño-rayo.</li>
           <li>El isotipo funciona aislado como favicon y se lee a 16 px (capítulo 04).</li>
         </ul>
-        <Limitacion oscuro>No se conserva el motivo original de la elección de B, así que solo se muestran estas características observables.</Limitacion>
+        <div className="space-y-2 pt-2">
+          <h4 className="font-semibold">Por qué B encaja con el concepto</h4>
+          <Etiqueta tipo="interpretacion" oscuro>justificación conceptual del proyecto</Etiqueta>
+          <Parrafo oscuro>
+            En A y en C la energía se resuelve con una imagen conocida: un círculo con un rayo y un gráfico de barras. B parte del nombre: «argi» empieza por A, y esa A lleva dentro el destello. La inicial y el símbolo son la misma figura.
+          </Parrafo>
+          <Parrafo oscuro>
+            El travesaño en forma de rayo dice «electricidad»; al ocupar el lugar del trazo que une las dos patas, también dice «luz», el significado de <i>argi</i>. El turquesa de la letra y el tono claro del rayo separan lo que se ve de un vistazo de lo que se descubre al mirar. Es la única de las tres propuestas en la que nombre y símbolo no se pueden separar.
+          </Parrafo>
+        </div>
       </div>
 
       <div className="space-y-3">
@@ -187,7 +203,7 @@ export function Identidad() {
     ["Turquesa sobre blanco", "2,04", "No válido para texto"],
     ["Turquesa sobre niebla", "1,89", "No válido para texto"],
   ];
-  const tokens = [["bosque", "Noche", "#0B1417", "#F4F7F7"], ["lima", "Turquesa", "#1FCBB8", "#0B1417"], ["niebla", "Niebla", "#F4F7F7", "#162023"], ["tinta", "Tinta", "#162023", "#F4F7F7"]];
+  const tokens = [["bosque", "Noche", "#0B1417", "#F4F7F7", "Estabilidad y confianza"], ["lima", "Turquesa", "#1FCBB8", "#0B1417", "Energía y dinamismo"], ["niebla", "Niebla", "#F4F7F7", "#162023", "Legibilidad y claridad"], ["tinta", "Tinta", "#162023", "#F4F7F7", "Texto de la misma familia"]];
   return (
     <Capitulo id="identidad" n="04" titulo="Identidad visual" oscuro={false}>
       <Parrafo>
@@ -244,14 +260,19 @@ export function Identidad() {
         <Subtitulo>Paleta</Subtitulo>
         <p><Etiqueta tipo="evidencia">cuatro tokens de app/globals.css</Etiqueta></p>
         <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
-          {tokens.map(([t, n, hex, texto]) => (
+          {tokens.map(([t, n, hex, texto, sig]) => (
             <li key={t} className="rounded-xl border border-black/10 p-4" style={{ background: hex, color: texto }}>
               <b className="block">{n}</b>
               <code className="text-xs">{t}</code>
               <span className="block text-sm">{hex}</span>
+              <span className="mt-2 block text-sm font-semibold">{sig}</span>
             </li>
           ))}
         </ul>
+        <Parrafo>
+          Los tonos oscuros transmiten estabilidad y confianza, los turquesas representan la energía y el dinamismo, y los tonos claros favorecen la lectura. El turquesa es el único color vivo y se reserva para lo que debe verse primero: la luz de la marca.
+        </Parrafo>
+        <p><Etiqueta tipo="interpretacion">justificación conceptual del proyecto</Etiqueta></p>
         <div className="overflow-x-auto rounded-xl border border-black/10 bg-white">
           <table className="w-full min-w-[30rem] border-collapse text-left text-sm">
             <caption className="sr-only">Contrastes de color según WCAG</caption>

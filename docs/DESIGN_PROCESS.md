@@ -30,7 +30,7 @@ El mismo recorrido está presentado de forma visual en la página [`/diseno`](..
 | 2. Exploración de identidad | Lámina `public/diseno/logo/propuestas.png` y recortes A, B y C | Documentado |
 | 3. Logotipo | `public/brand/logo.svg`; cuatro variantes y el isotipo en `public/diseno/logo/` | Documentado |
 | 4. Paleta y lenguaje visual | Tokens en `app/globals.css`; contrastes calculados; referencia sectorial ([`visual-research.md`](design-process/visual-research.md)) | Documentado |
-| 5. Fotografía del hero | `public/diseno/hero/photopea-b-01-fotografia-original.png`; licencia Pexels | Documentado; criterio de selección pendiente |
+| 5. Fotografía del hero | `public/diseno/hero/photopea-b-01-fotografia-original.png`; licencia Pexels | Documentado; justificación conceptual en el apartado 5 |
 | 6. Edición en Photopea | Registro técnico, tres PSD analizados y capturas ([`hero-process.md`](design-process/hero-process.md)) | Documentado |
 | 7. Versiones del hero | Exportaciones `psd-01`, `psd-02` y `psd-03` | Documentado |
 | 8. Aplicación a la interfaz | Código de `app/` y `components/` | Documentado |
@@ -56,7 +56,7 @@ Una factura eléctrica combina energía, potencia, impuestos y franjas horarias,
 - **[Decisión confirmada]** «Argi» procede del término vasco *argi*, que significa «luz».
 - **[Decisión confirmada]** «La energía, más clara» es el concepto creativo de la marca.
 
-**[Retrospectiva]** Los dos se refuerzan. La luz es a la vez el producto (electricidad) y una metáfora de lo que la marca promete: claridad, transparencia y comprensión. El eslogan convierte esa metáfora en un compromiso: la energía no solo se suministra, también se entiende.
+**[Retrospectiva]** Los dos se refuerzan. La luz es a la vez el producto (electricidad) y una metáfora de lo que la marca promete: claridad, transparencia y comprensión. El eslogan convierte esa metáfora en un compromiso: la energía no solo se suministra, también se entiende. La luz es además la posibilidad de hacer visible lo que suele resultar confuso: consumos, facturas, tarifas y gastos pasan a presentarse como una experiencia clara, transparente y accesible.
 
 **[Hecho]** Los datos ficticios del cliente demo incluyen un nombre y una localidad vascos (Ane Etxeberria, Donostia; [`lib/data.ts`](../lib/data.ts)). No hay constancia de que fuera una decisión vinculada al nombre de la marca, por lo que se anota solo como observación.
 
@@ -86,7 +86,7 @@ Se exploraron tres direcciones para el símbolo y el nombre. Las tres comparten 
 
 **[Retrospectiva]** Leídas con el concepto «La energía, más clara», A y C resuelven la energía desde una imagen conocida (un círculo con rayo, un gráfico de barras), mientras que B parte del nombre: «argi» empieza por A, y esa A lleva dentro el rayo. Es la única de las tres en la que el símbolo y el nombre son la misma cosa.
 
-**[Pendiente]** El motivo real de la elección no está documentado. La lectura anterior explica por qué B encaja con el concepto, no por qué se eligió en su momento.
+**[Retrospectiva]** Esta es la justificación conceptual de la elección de B dentro del proyecto. Explica por qué B encaja con el concepto; no reconstruye cómo se decidió en su momento.
 
 ### Herramienta de exploración
 
@@ -136,9 +136,9 @@ La paleta se define como cuatro tokens de Tailwind con `@theme` en `app/globals.
 
 | Token | Valor | Papel **[Hecho]** | Lectura de diseño **[Retrospectiva]** |
 |---|---|---|---|
-| `bosque` | `#0b1417` | Barra lateral, botones principales, fondo del logotipo y base del degradado del hero | El «negro» de la marca, con un matiz azul verdoso en lugar de un negro puro. Da peso y sirve de fondo en el que el turquesa se lee. |
-| `lima` | `#1fcbb8` | Color de acento: navegación activa, avances y resaltados | La luz. Se reserva para lo que debe verse primero. |
-| `niebla` | `#f4f7f7` | Fondo de página y texto sobre superficies oscuras | Un blanco suavizado que descansa la vista y evita el contraste duro del blanco puro. |
+| `bosque` | `#0b1417` | Barra lateral, botones principales, fondo del logotipo y base del degradado del hero | El «negro» de la marca, con un matiz azul verdoso en lugar de un negro puro. Transmite estabilidad y confianza y sirve de fondo en el que el turquesa se lee. |
+| `lima` | `#1fcbb8` | Color de acento: navegación activa, avances y resaltados | La luz: representa la energía y el dinamismo. Se reserva para lo que debe verse primero. |
+| `niebla` | `#f4f7f7` | Fondo de página y texto sobre superficies oscuras | Un blanco suavizado que favorece la legibilidad: descansa la vista y evita el contraste duro del blanco puro. |
 | `tinta` | `#162023` | Texto principal | Un casi negro con el mismo matiz de la marca, para que el texto pertenezca a la misma familia. |
 
 **[Hecho]** Los estados del producto (alertas, avisos, confirmaciones y errores) usan colores semánticos fuera de la paleta de marca (rojo, ámbar y verde en `TarjetaRecomendacion` y `EstadoError`). La paleta de marca da identidad; el color semántico informa del estado.
@@ -184,7 +184,7 @@ La paleta se define como cuatro tokens de Tailwind con `@theme` en `app/globals.
 
 **[Hecho]** En la imagen el móvil se ve de canto, por lo que no hay pantalla visible. Eso condicionó la composición (ver apartado 6).
 
-**[Pendiente]** El criterio real con el que se eligió esta fotografía y las demás que se consideraron no están documentados. Lo anterior es una justificación escrita después.
+**[Retrospectiva]** Los tonos oscuros de la fotografía encajan con la paleta, y el gráfico que flota junto al móvil pone en imagen el concepto: la información de la energía, visible y al alcance de la mano. Es la justificación conceptual de la elección, no el registro de cómo se eligió.
 
 ---
 
@@ -324,10 +324,8 @@ Argi Energia es una marca conceptual de un proyecto de portfolio, con datos fict
 
 ## Limitaciones documentales
 
-Lo que no se conserva y, por tanto, no se cuenta:
+Lo que no se conserva y, por tanto, no se cuenta. Las justificaciones de logotipo, color y fotografía no están aquí porque se desarrollan como justificación conceptual del proyecto (etiqueta **[Retrospectiva]**):
 
-- Motivo original de la elección de la propuesta B para el logotipo.
-- Criterio original con el que se eligió la fotografía del hero.
 - Origen del nombre más allá de su significado.
 - Wireframes, bocetos y pruebas con usuarios.
 - Reglas originales de zona de respeto y tamaño mínimo del logotipo.
