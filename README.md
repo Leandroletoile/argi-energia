@@ -184,7 +184,7 @@ El proyecto incluye un **caso de estudio** de diseño dentro de la propia aplica
 
 **Cómo se hizo el hero.** La composición se automatizó en Photopea: cada operación fue una herramienta nativa accionada por automatización del navegador o un script ejecutado en el editor; ninguna fue manual. El logotipo y su lámina de propuestas se generaron con un script de Python (`gen.py`). Los PSD de trabajo se conservan fuera del repositorio.
 
-**Alcance del caso de estudio.** Es una documentación de proceso hecha sobre el trabajo conservado. No hubo pruebas con usuarios, wireframes previos ni una auditoría formal de accesibilidad, y las justificaciones conceptuales de logotipo, color y fotografía están escritas para explicar el proyecto, no como registro de lo que se pensó en cada decisión. La documentación detallada está en [`docs/DESIGN_PROCESS.md`](docs/DESIGN_PROCESS.md) y [`docs/design-process/`](docs/design-process/).
+**Alcance del caso de estudio.** Es una documentación de proceso hecha sobre el trabajo conservado. No hubo pruebas con usuarios, wireframes previos ni una auditoría formal de accesibilidad, y las justificaciones conceptuales de logotipo, color y fotografía están escritas para explicar el proyecto, no como registro de lo que se pensó en cada decisión. La documentación detallada está en [`docs/DESIGN_PROCESS.md`](docs/DESIGN_PROCESS.md).
 
 ## Pruebas
 
@@ -239,8 +239,7 @@ La aplicación no necesita configuración adicional para desplegarse en Vercel.
 | [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md) | Estructura de carpetas, capas, flujo de datos, API y decisiones técnicas |
 | [`docs/LOGICA_DE_NEGOCIO.md`](docs/LOGICA_DE_NEGOCIO.md) | Modelo de datos, tarifas, facturación, solicitudes, recomendaciones y supuestos |
 | [`docs/TESTING.md`](docs/TESTING.md) | Estrategia de pruebas, cobertura por archivo y limitaciones |
-| [`docs/DESIGN_PROCESS.md`](docs/DESIGN_PROCESS.md) | Identidad visual, logotipo, fotografía y proceso de diseño |
-| [`docs/design-process/`](docs/design-process/) | Detalle del proceso: origen de la marca, exploración del logotipo, identidad visual, hero, herramientas y referencia sectorial |
+| [`docs/DESIGN_PROCESS.md`](docs/DESIGN_PROCESS.md) | Documento de referencia del proceso de diseño: concepto, exploración del logotipo, identidad visual, hero, aplicación a la interfaz, herramientas y limitaciones. Sus dos registros primarios (registro técnico de Photopea y licencia de la fotografía) están en [`docs/design-process/`](docs/design-process/) |
 
 ## Créditos
 
