@@ -2,6 +2,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import ConsumoChart from "@/components/ConsumoChart";
+import Glosario from "@/components/Glosario";
 import { Card } from "@/components/ui/Card";
 import { tarifas } from "@/lib/data";
 import { costeMensual, euros, numero } from "@/lib/calculos";
@@ -30,14 +31,15 @@ export default function Comparador() {
   return (
     <>
       <h1 className="text-3xl font-bold">Comparador de tarifas</h1>
+      <p className="text-sm text-slate-600">Calcula cuánto pagarías con cada tarifa. Los deslizadores son solo una simulación: no contratas kWh, solo eliges el plan y la potencia.</p>
       <Card className="grid gap-4 md:grid-cols-2">
-        <label className="font-semibold">Consumo mensual: {kwh} kWh
+        <label className="font-semibold">Consumo mensual a simular: {kwh} kWh
           <input type="range" min={50} max={800} step={10} value={kwh} onChange={(e) => setManual(Number(e.target.value))} className="mt-3 w-full accent-bosque" />
           {manual === null
             ? <span className="mt-1 block text-xs font-normal">Calculado con tu consumo proyectado del mes.</span>
             : <button type="button" onClick={() => setManual(null)} className="mt-1 text-xs font-normal underline">Usar mi consumo proyectado ({sugerido} kWh)</button>}
         </label>
-        <label className="font-semibold">Potencia contratada
+        <label className="font-semibold">Potencia (kW)
           <select value={potencia} onChange={(e) => setPotenciaManual(Number(e.target.value))} className="mt-2 block w-full rounded-lg border p-2">
             {potencias.map((p) => <option key={p} value={p}>{numero(p)} kW{p === contrato.potencia ? " (la tuya)" : ""}</option>)}
           </select>
@@ -66,6 +68,7 @@ export default function Comparador() {
         <h2 className="mb-3 font-semibold">Desglose mensual</h2>
         <ConsumoChart data={grafico} x="nombre" unidad="euros" series={[{ key: "energia", nombre: "Energía (€)", color: "#1fcbb8" }, { key: "potencia", nombre: "Potencia (€)", color: "#0b1417" }]} />
       </Card>
+      <Glosario />
       <p className="text-sm">Precios de demostración, no son tarifas reales de mercado. Sin impuestos. El ahorro se compara con tu tarifa actual ({tarifaActual.nombre}).</p>
     </>
   );

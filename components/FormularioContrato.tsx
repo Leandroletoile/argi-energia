@@ -78,17 +78,18 @@ export default function FormularioContrato({ tarifaInicial, kwhInicial, potencia
 
       {paso === 1 && (
         <Card key="suministro" className="space-y-4">
-          <label className="block font-semibold">Tarifa
+          <p className="text-sm">Eliges dos cosas: la <strong>tarifa</strong> (los precios) y la <strong>potencia</strong> (cuántos kW puedes usar a la vez). Los kWh no se contratan: los pagas según lo que consumas.</p>
+          <label className="block font-semibold">Tarifa (los precios)
             <select value={nombreTarifa} onChange={(e) => setNombreTarifa(e.target.value)} className="mt-1 block w-full max-w-md rounded-lg border p-2">
               {tarifas.map((t) => <option key={t.nombre}>{t.nombre}</option>)}
             </select>
           </label>
-          <label className="block font-semibold">Potencia
+          <label className="block font-semibold">Potencia (kW a la vez)
             <select value={potencia} onChange={(e) => setPotencia(Number(e.target.value))} className="mt-1 block w-full max-w-md rounded-lg border p-2">
               {potencias.map((p) => <option key={p} value={p}>{numero(p)} kW</option>)}
             </select>
           </label>
-          <label className="block max-w-md font-semibold">Consumo mensual estimado: {kwh} kWh
+          <label className="block max-w-md font-semibold">Consumo mensual estimado: {kwh} kWh (solo para calcular el coste)
             <input type="range" min={50} max={800} step={10} value={kwh} onChange={(e) => setKwh(Number(e.target.value))} className="mt-2 w-full accent-bosque" />
           </label>
           <div className="flex gap-2">

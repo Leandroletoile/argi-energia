@@ -3,6 +3,7 @@ import { FormEvent, useEffect, useMemo, useState } from "react";
 import { Activity, Euro, Gauge, PlugZap, Zap } from "lucide-react";
 import ConsumoChart from "@/components/ConsumoChart";
 import StatCard from "@/components/StatCard";
+import Glosario from "@/components/Glosario";
 import { Card } from "@/components/ui/Card";
 import { MAX } from "@/lib/texto";
 import { calcularFactura, euros, numero } from "@/lib/calculos";
@@ -77,7 +78,8 @@ export default function Lecturas() {
   return (
     <>
       <h1 className="text-3xl font-bold">Contador y lecturas</h1>
-      <p className="text-sm">Simulación con datos ficticios: nada se envía ni se mide de verdad.</p>
+      <p className="text-sm">Simulación con datos ficticios: nada se envía ni se mide de verdad. Aquí ves cuánta energía (kWh) consumes y cuánta potencia (kW) llegas a usar a la vez.</p>
+      <Glosario />
 
       <Card>
         <h2 className="font-semibold">Tu contador</h2>
@@ -149,9 +151,10 @@ export default function Lecturas() {
 
       <section id="potencia" className="space-y-4">
         <h2 className="text-2xl font-bold">Potencia</h2>
+        <p className="text-sm">La potencia es lo que puedes usar a la vez, no lo que consumes. Se paga cada mes aunque no la uses entera: contratar de más es dinero tirado y de menos puede cortar la luz.</p>
         <div className="grid gap-4 sm:grid-cols-3">
           <StatCard label="Potencia contratada" valor={`${numero(contrato.potencia)} kW`} detalle={`Tarifa ${contrato.tarifa}`} Icon={PlugZap} />
-          <StatCard label="Pico del último día" valor={`${numero(ultimoPico.kw)} kW`} detalle={`A las ${String(ultimoPico.hora).padStart(2, "0")}:00 · ${fechaCorta(ultimoPico.fecha)}`} Icon={Gauge} />
+          <StatCard label="Pico del último día" valor={`${numero(ultimoPico.kw)} kW`} detalle={`El momento de más uso: a las ${String(ultimoPico.hora).padStart(2, "0")}:00 del ${fechaCorta(ultimoPico.fecha)}`} Icon={Gauge} />
           <StatCard label={`Pico máximo (${n} ${n === 1 ? "día" : "días"})`} valor={`${numero(maximo?.kw ?? 0)} kW`} detalle={maximo ? fechaCorta(maximo.fecha) : undefined} Icon={Gauge} />
         </div>
 
@@ -183,7 +186,7 @@ export default function Lecturas() {
           </p>
           {excesosDestino > 0 && <p role="alert" className="mt-1 text-sm text-red-700">Con {numero(destino)} kW habrías superado tu potencia {excesosDestino} {excesosDestino === 1 ? "día" : "días"} de los simulados.</p>}
           <p role="status" className="mt-2 text-sm">{cambio}</p>
-          <p className="mt-2 text-xs">Simulación con datos de demostración: el pico se calcula a partir de tu consumo por hora y no sustituye un estudio real.</p>
+          <p className="mt-2 text-xs">Cambiar la potencia no cambia cuánta energía consumes: cambia la parte fija de tu factura y cuántos aparatos puedes encender a la vez. Simulación con datos de demostración: el pico se calcula a partir de tu consumo por hora y no sustituye un estudio real.</p>
         </Card>
       </section>
     </>

@@ -42,7 +42,7 @@ export function PotenciaInicio() {
   const maximo = potenciaMaxima(diasDelMesEnCurso(dias));
   return (
     <StatCard label="Potencia contratada" valor={`${numero(contrato.potencia)} kW`}
-      detalle={maximo ? `Pico de ${nombreMes(maximo.fecha)}: ${numero(maximo.kw)} kW` : undefined} Icon={PlugZap} />
+      detalle={maximo ? `Tu mayor uso a la vez en ${nombreMes(maximo.fecha)}: ${numero(maximo.kw)} kW` : undefined} Icon={PlugZap} />
   );
 }
 

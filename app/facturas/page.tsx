@@ -54,6 +54,7 @@ export default function Facturas() {
   return (
     <>
       <h1 className="text-3xl font-bold">Facturas</h1>
+      <p className="text-sm text-slate-600">Tus facturas mensuales: filtra, descarga o paga. Cada una conserva la tarifa y la potencia con las que se calculó.</p>
       <div className="flex flex-wrap gap-2">
         <input type="search" maxLength={MAX.busqueda} aria-label="Buscar factura" placeholder="Buscar por mes o número" value={texto} onChange={(e) => setTexto(e.target.value)} className={campo} />
         <select aria-label="Estado" value={estado} onChange={(e) => setEstado(e.target.value)} className={campo}>
