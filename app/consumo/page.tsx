@@ -25,6 +25,7 @@ export default function Consumo() {
   return (
     <>
       <h1 className="text-3xl font-bold">Mi consumo</h1>
+      <p className="text-sm text-slate-600">Cuánta energía (kWh) has gastado, por día, mes o año. Los días de diciembre salen de tu contador simulado.</p>
       {cargando && <Esqueleto filas={5} />}
       {error && <EstadoError mensaje={error} onReintentar={reintentar} />}
       {datos && <Vista datos={datos} />}

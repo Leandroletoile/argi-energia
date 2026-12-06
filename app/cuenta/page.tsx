@@ -40,6 +40,7 @@ export default function Cuenta() {
   return (
     <>
       <h1 className="text-3xl font-bold">Mi cuenta</h1>
+      <p className="text-sm text-slate-600">Tus datos y tu contrato actual: la tarifa y la potencia que usa toda la aplicación.</p>
       <Card>
         <h2 className="mb-3 font-semibold">Titular y suministro (ficticios)</h2>
         <dl className="grid gap-2 sm:grid-cols-2">

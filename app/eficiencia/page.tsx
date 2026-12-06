@@ -31,6 +31,7 @@ export default function Eficiencia() {
   return (
     <>
       <h1 className="text-3xl font-bold">Eficiencia energética</h1>
+      <p className="text-sm text-slate-600">Fíjate un objetivo de ahorro y mira consejos según cómo consume tu contador simulado.</p>
       <Card>
         <label className="font-semibold">Objetivo de ahorro: {objetivo} %
           <input type="range" min={0} max={30} value={objetivo} onChange={(e) => setObjetivo(Number(e.target.value))} className="mt-3 w-full accent-bosque" />

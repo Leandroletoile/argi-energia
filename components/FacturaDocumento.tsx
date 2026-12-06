@@ -6,8 +6,8 @@ export default function FacturaDocumento({ factura: f }: { factura: Factura }) {
   const d = calcularFactura(tarifa, f.kwh, f.potencia);
   const pct = (n: number) => (n * 100).toLocaleString("es-ES");
   const conceptos = [
-    { nombre: "Energía consumida", detalle: `${f.kwh} kWh × ${tarifa.precioKwh.toLocaleString("es-ES")} €`, importe: d.energia },
-    { nombre: "Potencia contratada", detalle: `${f.potencia.toLocaleString("es-ES")} kW × 30 días × ${tarifa.precioKwDia.toLocaleString("es-ES")} €`, importe: d.potencia },
+    { nombre: "Energía consumida (variable)", detalle: `${f.kwh} kWh × ${tarifa.precioKwh.toLocaleString("es-ES")} €`, importe: d.energia },
+    { nombre: "Potencia contratada (fija)", detalle: `${f.potencia.toLocaleString("es-ES")} kW × 30 días × ${tarifa.precioKwDia.toLocaleString("es-ES")} €`, importe: d.potencia },
     { nombre: "Impuesto eléctrico", detalle: `${pct(IMPUESTO_ELECTRICO)} % de ejemplo`, importe: d.impuesto },
     { nombre: "Alquiler del contador", detalle: "Importe de ejemplo", importe: d.contador },
     { nombre: "IVA", detalle: `${pct(IVA)} % de ejemplo`, importe: d.iva },

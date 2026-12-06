@@ -37,6 +37,7 @@ export default function Averias() {
   return (
     <>
       <h1 className="text-3xl font-bold">Averías</h1>
+      <p className="text-sm text-slate-600">Avisa de un problema en tu suministro y sigue su estado (simulado).</p>
       <p className="text-sm">Simulación: no se envía nada. En una emergencia real, llama al 112 o a tu distribuidora.</p>
       <Card>
         <form onSubmit={enviar} noValidate className="space-y-4">
