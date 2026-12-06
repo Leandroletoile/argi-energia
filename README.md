@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/brand/hero.webp" alt="Argi Energia: fotografía de una persona con un móvil y un gráfico de consumo sobre fondo oscuro" width="100%">
+<img src="public/brand/hero.webp" alt="Argi Energia: fotografía de una persona con un móvil, con degradado oscuro y tinte turquesa" width="100%">
 
 # Argi Energia
 
@@ -14,7 +14,7 @@
 [![Recharts](https://img.shields.io/badge/Recharts-3-22b5bf)](package.json)
 [![Tests](https://img.shields.io/badge/tests-104_pasando-2ea44f)](docs/TESTING.md)
 
-**[Ver la aplicación](https://argi-energia.vercel.app)** · **[Caso de estudio de diseño](https://argi-energia.vercel.app/diseno)** · [Repositorio](https://github.com/Leandroletoile/argi-energia)
+**[Ver la aplicación](https://argi-energia.vercel.app/)** · **[Caso de estudio de diseño](https://argi-energia.vercel.app/diseno)** · [Repositorio](https://github.com/Leandroletoile/argi-energia)
 
 </div>
 
@@ -26,21 +26,21 @@
 |---|---|
 | **Problema** | Una factura eléctrica mezcla lo que el cliente puede influir (consumo, potencia, tarifa) con lo que no (impuestos, alquiler del contador). Los portales muestran un gráfico y un PDF, pero no responden a *¿por qué subió?*, *¿pago potencia que no uso?* o *¿me conviene otra tarifa?* |
 | **Solución** | Un área de cliente donde la factura sale de las lecturas del contador, la estimación usa el contrato vigente, el comparador usa el perfil horario real del cliente y las recomendaciones se calculan con las mismas series que alimentan los gráficos. |
-| **Tecnologías** | Next.js 15 (App Router), React 19, TypeScript estricto, Tailwind CSS 4, Recharts y el test runner de Node.js. Sin backend ni base de datos. |
+| **Tecnologías** | Next.js 15 (App Router), React 19, TypeScript estricto, Tailwind CSS 4, Recharts y el test runner de Node.js. Sin backend ni base de datos. Las animaciones son CSS. |
 | **Qué lo hace interesante** | Un simulador hace avanzar el tiempo (los meses se cierran, las facturas se emiten, los vencimientos pasan); los cambios de contrato son procesos con estado; 104 pruebas cubren la lógica de dominio; y un caso de estudio documenta la marca y su proceso de diseño. |
 
 <table>
   <tr>
-    <td width="70%"><img src="public/diseno/screenshots/inicio-escritorio-1440.webp" alt="Panel de Inicio en escritorio: factura estimada, indicadores, recomendaciones y gráfico de evolución" width="100%"></td>
+    <td width="70%"><img src="public/diseno/screenshots/inicio-escritorio-actual.webp" alt="Panel de Inicio en escritorio: factura estimada, indicadores, recomendaciones y gráfico de evolución" width="100%"></td>
     <td width="30%"><img src="public/diseno/screenshots/inicio-movil-390.webp" alt="Panel de Inicio en móvil, a 390 píxeles de ancho" width="100%"></td>
   </tr>
   <tr>
-    <td align="center"><sub>Inicio a 1440 px</sub></td>
-    <td align="center"><sub>Inicio a 390 px</sub></td>
+    <td align="center"><sub>Inicio en escritorio (parte superior)</sub></td>
+    <td align="center"><sub>Inicio a 390 px (parte superior)</sub></td>
   </tr>
 </table>
 
-<sub>Capturas reales de la aplicación desplegada, tomadas el 6 de diciembre de 2026.</sub>
+<sub>Capturas reales de la aplicación con datos de demostración. La de escritorio es del despliegue final (6 de diciembre de 2026); la de móvil es anterior al último oscurecimiento del degradado del saludo, que no cambia la composición.</sub>
 
 ## Contenido
 
@@ -92,7 +92,6 @@ Versiones resueltas en `package-lock.json`. Solo se listan dependencias presente
 | **Tailwind CSS** 4.3 + `@tailwindcss/postcss` | Estilos y diseño responsive. | Clases utilitarias en todo el JSX; tokens de marca (`bosque`, `lima`, `niebla`, `tinta`) definidos con `@theme` en `globals.css`. |
 | **Recharts** 3.11 | Todos los gráficos. | Un único wrapper, `components/ConsumoChart.tsx`, con barras, líneas, líneas de referencia y áreas. Detalle abajo. |
 | **lucide-react** 1.87 | Iconografía. | Navegación, tarjetas de indicadores, recomendaciones y alertas; iconos decorativos con `aria-hidden`. |
-| **Motion** 12.43 | Dependencia de animación declarada. | **No se importa en ningún archivo actualmente.** La animación de entrada de las tarjetas usa un `@keyframes` CSS (`.entrada`), que es visible antes de la hidratación y respeta `prefers-reduced-motion`. Es una dependencia sobrante. |
 | **Node.js Test Runner** (`node:test`) | Pruebas unitarias. | 17 archivos y 104 tests en `tests/`, ejecutados con `--experimental-strip-types`; sin framework de testing adicional. |
 | **ESLint** 8.57 + `eslint-config-next` | Análisis estático. | `next/core-web-vitals` mediante `npm run lint`. |
 
@@ -108,7 +107,7 @@ Versiones resueltas en `package-lock.json`. Solo se listan dependencias presente
 | Línea de referencia | Contador y potencia | Potencia contratada sobre los picos diarios |
 | Áreas | Sin uso actual | Soportadas por el wrapper mediante la propiedad `tipo` |
 
-**No se utilizan:** backend, base de datos, librería de estado global, librería de formularios ni de esquemas de validación, ni variables de entorno.
+**No se utilizan:** backend, base de datos, librería de estado global, librería de formularios ni de esquemas de validación, librería de animación (la animación de entrada de las tarjetas es un `@keyframes` CSS, `.entrada`, que respeta `prefers-reduced-motion`) ni variables de entorno.
 
 ## Arquitectura
 
@@ -207,9 +206,9 @@ npm install
 npm run dev
 ```
 
-Abrir <http://localhost:3000> y pulsar **Entrar como cliente demo**.
+Abrir <http://localhost:3000>: sin sesión, la raíz redirige a la pantalla de acceso (`/entrar`); allí se pulsa **Entrar como cliente demo**.
 
-También se puede probar sin instalar nada en [argi-energia.vercel.app](https://argi-energia.vercel.app).
+También se puede probar sin instalar nada en [argi-energia.vercel.app](https://argi-energia.vercel.app/).
 
 | Comando | Descripción |
 |---|---|
