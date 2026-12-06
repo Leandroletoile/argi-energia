@@ -20,15 +20,16 @@ No existen wireframes ni maquetas previas a la aplicación: el caso de estudio m
 - **[Evidencia]** Radios usados: `lg` (0,5 rem), `xl` (0,75 rem), `2xl` (1 rem).
 - **[Evidencia]** Puntos de ruptura de las consultas CSS: 40, 48, 64 y 96 rem. La barra lateral aparece desde 768 px.
 - **[Evidencia]** Iconos Lucide, gráficos Recharts.
-- **[Evidencia]** Dieciséis piezas de interfaz recortadas de capturas reales: barra lateral, cabecera móvil, banner de bienvenida, tarjeta de indicador, factura estimada con barra de progreso, tarjeta de recomendación, alertas, gráfico de consumo, gráfico de barras comparativo, selector de vista, filtros y exportación, tabla de facturas, diálogo de detalle de factura, tarjeta de tarifa, pasos de contratación y formulario de datos.
+- **[Evidencia]** Siete piezas recortadas de capturas reales de la aplicación desplegada (6 de diciembre de 2026, 1440 px): banner de bienvenida, factura estimada, tarjeta de indicador, tarjeta de recomendación, diálogo de detalle de factura, gráfico de consumo y tabla de facturas.
 
 ## Capturas de la aplicación
 
-**[Evidencia, fuera del repositorio]** El autor conserva capturas reales de la aplicación desplegada, a 1440, 1024 y 390 px de ancho, en su archivo de documentación de la interfaz.
+**[Evidencia]** Capturas de la aplicación desplegada, tomadas el 6 de diciembre de 2026 y verificadas contra la versión actual de `main`, en `public/diseno/screenshots/`: Inicio a 1440, 1024, 768 y 390 px (página completa), acceso a 1440 px, barra lateral, cabecera móvil y los recortes de `componentes/`. Son capturas de Chrome tomadas en un marco del ancho indicado, de modo que las consultas CSS responden a ese ancho.
 
-**[Pendiente]** Esas imágenes no están disponibles como archivos en el espacio de trabajo. El autor las exportará: Inicio en escritorio, tablet y móvil, la barra lateral, la cabecera móvil y los componentes que se decida mostrar. Además, `main` incorporó cambios después de esas capturas (tarifas, facturación, accesibilidad), por lo que conviene verificarlas contra la versión desplegada actual.
+## Comprobación responsive
 
-## No documentado
+**[Evidencia]** Nueve pantallas del portal a 1440, 1024, 768 y 390 px: sin desbordamiento horizontal de la página; texto mínimo de 12 px; barra lateral fija de 240 px desde 768 px; menú móvil con `aria-expanded` que se cierra con Escape; tarjetas de 4 a 2 y a 1 columnas; la tabla de facturas se desplaza dentro de su contenedor a 768 y 390 px.
 
-- **[Pendiente]** Estados de hover, foco, validación, vacío y error.
-- **[Pendiente]** Ancho de 768 px (tablet vertical): no verificado.
+**[Observación]** A 768 px el contenido mide unos 528 px y las tarjetas de Recomendaciones y Alertas quedan estrechas, con títulos en varias líneas.
+
+**Límites del método:** solo Chrome, sin dispositivos físicos, sin lectores de pantalla y sin auditoría formal de accesibilidad.

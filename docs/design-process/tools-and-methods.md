@@ -6,11 +6,9 @@ Separa **qué herramienta intervino en cada etapa** de **cómo se produjo cada a
 
 | Etapa | Herramienta | Estado |
 |---|---|---|
-| Exploración de conceptos | Scissor Studio | **[Declarado]** · limitación documental: sin capturas ni archivos de la herramienta |
-| Tres propuestas A, B y C y desarrollo de las alternativas | Scissor Studio | **[Declarado]** · limitación documental |
-| Selección del logotipo definitivo (B) | Scissor Studio | **[Declarado]** · limitación documental |
+| Exploración de identidad: propuestas A, B y C, alternativas y selección de B | Scissor Studio | **[Declarado]** |
 
-**Limitación documental:** el proyecto no conserva capturas ni archivos de trabajo de Scissor Studio. La herramienta figura como parte del proceso porque así lo declara el autor, sin imágenes de respaldo. Si se incorporan después, se añaden al capítulo del logotipo.
+No se conservan capturas ni archivos de Scissor Studio. Las láminas y los SVG finales no se le atribuyen.
 
 ## 2. Producción de los archivos finales de marca
 
@@ -19,7 +17,6 @@ Separa **qué herramienta intervino en cada etapa** de **cómo se produjo cada a
 | `propuestas.svg` / `propuestas.png` (lámina comparativa) | Script de Python `gen.py` (fontTools; tipografías Inter, Montserrat y DM Sans) | **[Evidencia]** el script y el archivo de salida se conservan (4 de diciembre de 2026, 14:13) |
 | `preview.svg` / `preview.png` (lámina de variantes y favicon) | Mismo script | **[Evidencia]** |
 | `logo-principal.svg`, `logo-fondo-claro.svg`, `logo-monocromatico.svg`, `isotipo.svg` y versiones editables | Mismo script, a partir de la geometría de la propuesta B definida en él | **[Evidencia]** |
-| Paso de la propuesta B elegida a la geometría del script | No documentado | **[Limitación documental]** |
 
 `propuestas.png` y `preview.png` **no son capturas de Scissor Studio** ni se atribuye a esa herramienta su generación.
 

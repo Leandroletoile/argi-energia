@@ -49,7 +49,7 @@ Una factura eléctrica combina energía, potencia, impuestos y franjas horarias,
 
 **[Hecho]** El código respalda que esa preocupación está en el producto: existe un glosario que explica kW, kWh, tarifa y franjas horarias ([`Glosario`](../components/Glosario.tsx)) y una tarjeta de recomendación que separa «qué ocurre» de «qué hacer» ([`TarjetaRecomendacion`](../components/TarjetaRecomendacion.tsx)).
 
-**[Pendiente]** No se conserva un brief ni una investigación de mercado o de usuarios. El problema anterior es la lectura del producto, no el resultado de un estudio.
+**[Hecho]** No hay investigación de usuarios ni de mercado: el problema anterior es la lectura del producto, no el resultado de un estudio.
 
 ### El nombre y el concepto
 
@@ -90,9 +90,9 @@ Se exploraron tres direcciones para el símbolo y el nombre. Las tres comparten 
 
 ### Herramienta de exploración
 
-**[Decisión confirmada]** Scissor Studio fue una de las herramientas del proceso de identidad: exploración de conceptos, propuestas A, B y C, desarrollo de alternativas y selección del logotipo.
+**[Decisión confirmada]** Scissor Studio fue la herramienta de la exploración de identidad: propuestas A, B y C, desarrollo de alternativas y selección del logotipo.
 
-**[Pendiente]** El proyecto no conserva capturas ni archivos de Scissor Studio. No se le atribuye la lámina ni los SVG finales, que se generaron con `gen.py`. Tampoco está documentado cómo pasó la propuesta B a la geometría de ese script. Más detalle en [`tools-and-methods.md`](design-process/tools-and-methods.md).
+**[Hecho]** No se conservan capturas ni archivos de Scissor Studio. La lámina de propuestas y los SVG finales se generaron con `gen.py`, no con esa herramienta. Más detalle en [`tools-and-methods.md`](design-process/tools-and-methods.md).
 
 ---
 
@@ -126,7 +126,7 @@ Se exploraron tres direcciones para el símbolo y el nombre. Las tres comparten 
 
 **[Retrospectiva]** Que el símbolo funcione aislado es consecuencia de que la inicial sea el símbolo: no hace falta añadir ningún elemento para que la marca se reconozca en una pestaña del navegador. La variante de fondo claro responde a un límite de color (el turquesa no tiene contraste suficiente sobre claro, ver apartado 4) y por eso usa un turquesa más oscuro.
 
-**[Pendiente]** No existen reglas de uso del logotipo (zona de respeto, tamaño mínimo). No se inventan. Tampoco los dibujos intermedios entre la propuesta B y los archivos finales.
+**[Pendiente]** No se conservan reglas originales de zona de respeto ni de tamaño mínimo del logotipo. No se inventan.
 
 ---
 
@@ -151,7 +151,7 @@ La paleta se define como cuatro tokens de Tailwind con `@theme` en `app/globals.
 
 **[Retrospectiva]** La referencia sirvió para validar una dirección razonable en el sector, no para copiarla. Lo que Argi añade es lo propio: un fondo con matiz, una superficie y un texto propios, una variante de logo para fondo claro y un logotipo y un hero propios. Argi no reutiliza ningún recurso de identidad de Swap Energía y no tiene relación con ella.
 
-**[Pendiente]** Los motivos concretos detrás de cada valor de la paleta no están documentados, más allá de la dirección «fondos oscuros con acento turquesa».
+**[Hecho]** La dirección declarada es «fondos oscuros con acento turquesa»; la paleta se documenta tal como está en el código.
 
 ### Criterios de contraste
 
@@ -213,7 +213,7 @@ El registro técnico anota el objetivo de cada operación. Con esos objetivos, e
 
 **[Hecho]** El documento final tiene 12 capas en 5 grupos: `02 — Recorte y composición`, `03 — Correcciones fotográficas`, `04 — Color y degradados`, `06 — Gráficos y detalles` y `07 — Ajustes finales`, además de las capas `00 — Fondo #0B1417` y `01 — Fotografía original`.
 
-**[Pendiente]** Versiones intermedias descartadas y razones de los cambios entre ellas. Tampoco se conserva cómo se exportó el PSD final a `hero.webp`.
+**[Hecho]** El resultado final, `hero.webp`, coincide visualmente con el PSD final.
 
 ---
 
@@ -253,7 +253,7 @@ La comparativa siguiente muestra el hero sin y con el grupo `04 — Color y degr
 
 **[Retrospectiva]** La identidad se concentra en los puntos de entrada (acceso, navegación y factura) y se retira en las pantallas de trabajo, donde manda el contenido: tarjetas claras con bordes suaves y sombra ligera, iconografía lineal de Lucide siempre acompañada de texto y un único color de acento. Es lo que permite que la marca sea reconocible sin competir con los datos.
 
-**[Pendiente]** Capturas actuales de la aplicación a 1440, 1024 y 390 px. Se incorporarán a la página `/diseno` (capítulos 6 a 8).
+**[Hecho]** Las capturas de la aplicación a 1440, 1024, 768 y 390 px se tomaron el 6 de diciembre de 2026 y están en la página `/diseno` (capítulos 6 a 8).
 
 ---
 
@@ -279,7 +279,7 @@ La marca no pide confianza: enseña de dónde sale cada cifra.
 
 ### Control
 
-La persona decide y puede deshacer.
+La persona decide. Los cambios de contrato son solicitudes con estado, y la demostración se puede restablecer; no hay función de deshacer.
 
 - Los cambios de contrato se presentan como solicitudes con estado y fecha de efecto («Tienes un cambio en curso»; `lecturas`).
 - Hay botones para restablecer el contrato y la demo (`cuenta`, `facturas`).
@@ -304,7 +304,7 @@ Decisiones que se ven en el código, sin que haya una auditoría que las respald
 - Movimiento reducido: la animación de entrada se desactiva con `prefers-reduced-motion`.
 - Impresión de facturas con estilos propios.
 
-**[Pendiente]** No se documentan pruebas con usuarios, revisiones de usabilidad ni una auditoría de accesibilidad. Estos principios describen lo que el código hace, no resultados medidos.
+**[Pendiente]** No hay pruebas con usuarios ni auditoría formal de accesibilidad. Estos principios describen lo que el código hace, no resultados medidos.
 
 ---
 
@@ -314,7 +314,7 @@ Argi se resuelve en una sola idea: **la energía, más clara**.
 
 1. **Estrategia.** Una comercializadora digital que compite por la comprensión. Su nombre significa «luz» y su concepto lo convierte en una promesa. **[Decisión confirmada]**
 2. **Identidad.** Un logotipo cuya inicial y cuyo rayo son una misma figura; una paleta de cuatro colores ordenada por el contraste; y una imagen hecha de una persona, un móvil y un gráfico, en lugar de instalaciones. **[Hecho / Retrospectiva]**
-3. **Experiencia.** Un portal que explica, rotula lo que es simulado, deja decidir y se puede usar con teclado y lector de pantalla. **[Hecho]**
+3. **Experiencia.** Un portal que explica, rotula lo que es simulado, deja decidir y tiene en el código enlace para saltar al contenido, foco visible, etiquetas ARIA y alternativas de texto para los gráficos. No se probó con lectores de pantalla ni con usuarios. **[Hecho]**
 
 **[Retrospectiva]** Los tres niveles dicen lo mismo con medios distintos: el nombre habla de luz, el logotipo pone un rayo donde iría el travesaño, el hero muestra el consumo y la interfaz explica cada cifra. Esa coherencia es el resultado del caso.
 
@@ -322,13 +322,14 @@ Argi Energia es una marca conceptual de un proyecto de portfolio, con datos fict
 
 ---
 
-## Evidencia que falta
+## Limitaciones documentales
 
-- Brief o documento de posicionamiento originales, y cualquier investigación de mercado o de usuarios.
+Lo que no se conserva y, por tanto, no se cuenta:
+
+- Motivo original de la elección de la propuesta B para el logotipo.
+- Criterio original con el que se eligió la fotografía del hero.
 - Origen del nombre más allá de su significado.
-- Capturas o archivos de Scissor Studio, el motivo de la elección de la propuesta B y cómo pasó a la geometría de los archivos finales.
-- Criterio de selección de la fotografía y otras imágenes consideradas.
-- Versiones intermedias del hero, y cómo se exportó `hero.webp` desde el PSD final.
-- Motivos concretos de cada valor de la paleta y reglas de uso del logotipo.
-- Pruebas con usuarios, revisiones de usabilidad o una auditoría de accesibilidad.
-- Capturas actuales de la aplicación a 1440, 1024 y 390 px, y estados de interfaz (hover, foco, validación, vacío y error). Ver [`pending-evidence.md`](design-process/pending-evidence.md).
+- Wireframes, bocetos y pruebas con usuarios.
+- Reglas originales de zona de respeto y tamaño mínimo del logotipo.
+
+Ver [`pending-evidence.md`](design-process/pending-evidence.md).

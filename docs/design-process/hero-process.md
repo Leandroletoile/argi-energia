@@ -31,4 +31,3 @@ En total el PSD final tiene 12 capas en 5 grupos.
 ## Pendiente
 
 - **[Pendiente]** No hay documentación del criterio para elegir esta fotografía; no se cuenta.
-- **[Pendiente]** No se dispone de una captura del paso previo «preparación y composición» distinta de las ya incluidas.

@@ -6,7 +6,7 @@ const rotulo: Record<Tipo, string> = {
   evidencia: "Evidencia",
   derivado: "Derivado",
   interpretacion: "Interpretación",
-  pendiente: "Pendiente",
+  pendiente: "Limitación",
 };
 
 // La forma del borde distingue las etiquetas además del color y del texto
@@ -21,7 +21,7 @@ export function Etiqueta({ tipo, oscuro = false, children }: { tipo: Tipo; oscur
   const color = oscuro ? "border-lima text-lima" : "border-tinta text-tinta";
   const fondo = tipo === "evidencia" ? (oscuro ? "bg-lima/15" : "bg-tinta/10") : "";
   return (
-    <span className={`inline-block whitespace-nowrap rounded-full border-2 px-2 py-0.5 align-middle text-[0.7rem] uppercase leading-tight tracking-wider ${color} ${fondo} ${forma[tipo]}`}>
+    <span className={`inline-block max-w-full rounded-2xl border-2 px-2 py-0.5 align-middle text-[0.7rem] uppercase leading-tight tracking-wider ${color} ${fondo} ${forma[tipo]}`}>
       {rotulo[tipo]}
       {children ? <span className="normal-case tracking-normal"> · {children}</span> : null}
     </span>
@@ -32,18 +32,17 @@ export function Etiqueta({ tipo, oscuro = false, children }: { tipo: Tipo; oscur
 export function Limitacion({ oscuro = false, children }: { oscuro?: boolean; children: ReactNode }) {
   return (
     <p className={`mt-5 border-l-2 border-dashed pl-3 text-sm leading-relaxed ${oscuro ? "border-lima/60 text-niebla/80" : "border-tinta/50 text-tinta/80"}`}>
-      <Etiqueta tipo="pendiente" oscuro={oscuro}>limitación documental</Etiqueta> {children}
+      <Etiqueta tipo="pendiente" oscuro={oscuro} /> {children}
     </p>
   );
 }
 
-export function MarcoPendiente({ archivo, tamano, oscuro = false, className = "" }: { archivo: string; tamano: string; oscuro?: boolean; className?: string }) {
+// Aclaración breve y neutra: no es una tarea pendiente, solo deja constancia de qué material existe
+export function Aclaracion({ oscuro = false, children }: { oscuro?: boolean; children: ReactNode }) {
   return (
-    <div className={`flex min-h-44 flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed p-4 text-center text-sm ${oscuro ? "border-lima/60 text-niebla/80" : "border-tinta/50 text-tinta/80"} ${className}`}>
-      <Etiqueta tipo="pendiente" oscuro={oscuro}>captura pendiente</Etiqueta>
-      <span className="mt-1">Tamaño esperado: {tamano}</span>
-      <code className="break-all text-xs">public/diseno/screenshots/{archivo}</code>
-    </div>
+    <p className={`mt-5 border-l-2 pl-3 text-sm leading-relaxed ${oscuro ? "border-niebla/40 text-niebla/80" : "border-tinta/40 text-tinta/80"}`}>
+      <span className="font-semibold">Aclaración.</span> {children}
+    </p>
   );
 }
 

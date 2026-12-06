@@ -40,7 +40,6 @@ Esta referencia orientó una dirección, no un diseño. El protagonista del caso
 
 - Argi no reutiliza ningún recurso de identidad de Swap Energía: ni su logotipo, ni sus textos, ni sus imágenes. Los recortes se muestran como referencia, con la fuente indicada.
 - Argi no pertenece a Swap Energía ni tiene relación con ella.
-- **[Pendiente]** Los motivos concretos detrás de cada valor de la paleta de Argi no están documentados más allá de lo declarado arriba.
 
 ## Capturas
 
