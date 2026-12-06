@@ -1,7 +1,7 @@
 {
   "name": "argi-energia",
   "private": true,
-  "scripts": { "dev": "next dev", "build": "next build", "start": "next start", "test": "node --experimental-strip-types --test tests/calculos.test.mjs tests/contratacion.test.mjs tests/pagos.test.mjs tests/averias.test.mjs tests/lecturas.test.mjs" },
+  "scripts": { "dev": "next dev", "build": "next build", "start": "next start", "test": "node --experimental-strip-types --test tests/calculos.test.mjs tests/contratacion.test.mjs tests/pagos.test.mjs tests/averias.test.mjs tests/lecturas.test.mjs tests/api.test.mjs" },
   "dependencies": {
     "next": "^15", "react": "^19", "react-dom": "^19",
     "lucide-react": "latest", "motion": "^12", "recharts": "^3"

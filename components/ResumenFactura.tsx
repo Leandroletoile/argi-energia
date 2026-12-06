@@ -6,7 +6,9 @@ import { totalPorPagar } from "@/lib/pagos";
 import { useFacturas } from "@/lib/useFacturas";
 
 export default function ResumenFactura() {
-  const { lista } = useFacturas();
+  const { lista, cargando, error } = useFacturas();
+  if (cargando) return <StatCard label="Última factura" valor="Cargando…" Icon={ReceiptText} />;
+  if (error || !lista.length) return <StatCard label="Última factura" valor="No disponible" detalle="Reintenta desde Facturas" Icon={ReceiptText} />;
   const deuda = totalPorPagar(lista);
   return (
     <StatCard label="Última factura" valor={lista[0].estado}

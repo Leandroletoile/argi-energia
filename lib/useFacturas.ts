@@ -1,7 +1,8 @@
 "use client";
 import { useSyncExternalStore } from "react";
-import { facturas } from "./data";
+import type { Factura } from "./data";
 import { aplicarPagos, leerPagos } from "./pagos";
+import { useApi } from "./useApi";
 
 const CLAVE = "argi-pagos";
 const EVENTO = "argi-pagos-cambio";
@@ -27,9 +28,11 @@ function suscribir(avisar: () => void) {
 }
 
 export function useFacturas() {
+  const { datos, cargando, error, reintentar } = useApi<Factura[]>("/api/facturas");
   const pagadas = leerPagos(useSyncExternalStore(suscribir, leer, () => "[]"));
   return {
-    lista: aplicarPagos(facturas, pagadas),
+    lista: aplicarPagos(datos ?? [], pagadas),
+    cargando, error, reintentar,
     hayPagos: pagadas.length > 0,
     pagar: (id: string) => escribir(JSON.stringify([...new Set([...pagadas, id])])),
     restablecer: () => escribir("[]"),
