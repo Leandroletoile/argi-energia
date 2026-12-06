@@ -421,4 +421,4 @@ Separa qué herramienta intervino en cada etapa de cómo se produjo cada archivo
 | Revisión final del hero (`hero.webp`) | Copia de la exportación de la etapa 2, `psd-02-tratamiento.webp`; sin script ni Photopea adicionales | **[Hecho]** decisión de cierre del caso, apartado 7 |
 | Aplicación | Next.js 15, React 19, TypeScript, Tailwind CSS 4, Recharts 3 e iconos Lucide | **[Hecho]** |
 
-`propuestas.png` y `preview.png` no son capturas de Scissor Studio ni se atribuye a esa herramienta su generación. La biblioteca Motion figura como dependencia, pero no se usa en el código, por lo que no se lista como herramienta.
+`propuestas.png` y `preview.png` no son capturas de Scissor Studio ni se atribuye a esa herramienta su generación. La biblioteca Motion se declaraba como dependencia sin usarse en el código y se eliminó al cerrar el proyecto, por lo que no se lista como herramienta.
