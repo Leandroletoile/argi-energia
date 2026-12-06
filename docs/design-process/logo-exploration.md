@@ -24,7 +24,7 @@ La exploración y los archivos son cosas distintas y se documentan por separado 
 ## Decisión
 
 - **[Evidencia, declarado por el autor]** La propuesta B fue la elegida.
-- **[Pendiente]** El motivo de la elección no está documentado. No se inventa.
+- **[Retrospectiva]** Justificación conceptual: A y C resuelven la energía con una imagen conocida (círculo con rayo, gráfico de barras); B parte del nombre, porque «argi» empieza por A y esa A lleva dentro el rayo. El travesaño dice «electricidad» y «luz». Explica por qué B encaja con «La energía, más clara», no cómo se decidió entonces.
 - **[Interpretación]** Características observables de B: la inicial es el propio símbolo; está construida con dos formas y dos colores (`letra-a` y `travesano-rayo`); el isotipo funciona aislado (favicon `app/icon.svg`) y se lee a 16 px (ver `public/diseno/logo/preview.png`).
 
 ## Herramienta de exploración

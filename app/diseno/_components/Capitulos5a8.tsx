@@ -121,13 +121,23 @@ export function Hero() {
       </div>
 
       <div className="space-y-2">
+        <Subtitulo>Por qué una persona con un móvil</Subtitulo>
+        <p><Etiqueta tipo="interpretacion" oscuro>justificación conceptual del proyecto</Etiqueta></p>
+        <Parrafo oscuro>
+          El hero de una comercializadora suele ilustrarse con instalaciones: torres, paneles, cables. Aquí se eligió lo contrario: la mano de una persona con un teléfono, es decir, el usuario y la herramienta con la que va a entender y gestionar su energía. Es coherente con un producto que no vende infraestructura sino una experiencia digital.
+        </Parrafo>
+        <Parrafo oscuro>
+          Los tonos oscuros de la fotografía encajan con la paleta, y el gráfico de consumo que flota junto al móvil pone en imagen el concepto: la información de la energía, visible y al alcance de la mano.
+        </Parrafo>
+      </div>
+
+      <div className="space-y-2">
         <Subtitulo>Límites</Subtitulo>
         <ul className="max-w-prose list-disc space-y-1 pl-5 text-niebla/90">
           <li>El móvil se ve de canto: no hay pantalla donde insertar el gráfico, que flota a su lado.</li>
           <li>La escala de las barras empieza en 150 kWh y es decorativa: no sirve para leer datos.</li>
           <li>Barras, curva y puntos son píxeles en capas separadas, no vectores.</li>
         </ul>
-        <Limitacion oscuro>No se conserva el criterio original con el que se eligió la fotografía.</Limitacion>
         <p className="text-sm text-niebla/80"><Etiqueta tipo="evidencia" oscuro>licencia Pexels</Etiqueta> Se puede usar y editar, la atribución no es obligatoria y no se puede sugerir que la persona retratada respalda el producto.</p>
       </div>
 
@@ -152,6 +162,17 @@ export function Interfaz() {
       <Parrafo>
         La identidad llega al producto en los puntos donde la persona entra, navega y consulta su factura. Las imágenes de este capítulo y de los dos siguientes son capturas reales de la aplicación desplegada, tomadas el 6 de diciembre de 2026.
       </Parrafo>
+
+      <div className="space-y-2">
+        <Subtitulo>De la identidad a la experiencia</Subtitulo>
+        <p><Etiqueta tipo="interpretacion">justificación conceptual del proyecto</Etiqueta></p>
+        <Parrafo>
+          La experiencia digital traslada los valores de la marca al producto: organizar la información, facilitar la comprensión del consumo y permitir gestionar facturas y tarifas con claridad. Los colores cumplen en la interfaz el papel que tienen en la identidad: el oscuro da estabilidad a la navegación y al acceso, el turquesa marca la página activa y las acciones principales, y los tonos claros dejan leer tarjetas, gráficos y tablas.
+        </Parrafo>
+        <Parrafo>
+          La identidad se concentra donde la persona entra, navega y consulta su factura, y se retira en las pantallas de trabajo para no competir con los datos.
+        </Parrafo>
+      </div>
 
       <Figura
         src={`${S}/acceso-1440.webp`}
@@ -272,7 +293,7 @@ export function Resultado() {
   const alcance = [
     ["Implementado", ["Portal de cliente con datos ficticios: inicio, consumo, contador y potencia, eficiencia, tarifas, facturas, averías y cuenta.", "La identidad aplicada: logotipo, favicon, paleta y hero."]],
     ["Documentado", ["El proceso del logotipo y sus variantes.", "La composición del hero, con parámetros.", "La referencia sectorial y el sistema visual.", "La comprobación responsive de la aplicación."]],
-    ["No realizado o sin evidencia", ["Pruebas con usuarios, pruebas con lectores de pantalla y auditoría formal de accesibilidad.", "Wireframes y bocetos previos.", "Motivo de la elección de B, criterio de la fotografía y origen del nombre más allá de su significado.", "Reglas originales de zona de respeto y tamaño mínimo."]],
+    ["No realizado o sin evidencia", ["Pruebas con usuarios, pruebas con lectores de pantalla y auditoría formal de accesibilidad.", "Wireframes y bocetos previos.", "Origen del nombre más allá de su significado. Las justificaciones de logotipo, color y fotografía son conceptuales, redactadas para el caso, no un registro de lo que se pensó entonces.", "Reglas originales de zona de respeto y tamaño mínimo."]],
   ] as const;
   return (
     <Capitulo id="resultado" n="08" titulo="Resultado final" oscuro={false}>

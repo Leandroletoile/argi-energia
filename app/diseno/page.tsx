@@ -61,7 +61,7 @@ export default function Diseno() {
             <ul className="mt-2 space-y-2">
               <li><Etiqueta tipo="evidencia" oscuro /> archivo o dato comprobable, o lo declarado por el autor.</li>
               <li><Etiqueta tipo="derivado" oscuro /> recorte, exportación o composición hecha a partir de un original.</li>
-              <li><Etiqueta tipo="interpretacion" oscuro /> explicación redactada después, no una decisión de entonces.</li>
+              <li><Etiqueta tipo="interpretacion" oscuro /> justificación conceptual redactada para explicar el proyecto, no un registro de lo que se pensó entonces.</li>
               <li><Etiqueta tipo="pendiente" oscuro /> material que no se conserva: se indica y no se inventa.</li>
             </ul>
             <p className="mt-3 text-niebla/80">Los capítulos pasan del fondo oscuro al claro como recurso editorial, para separar la creación de la identidad (01 a 04) de su materialización (05 a 08).</p>

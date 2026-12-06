@@ -28,6 +28,6 @@ En total el PSD final tiene 12 capas en 5 grupos.
 
 **[Evidencia]** `public/brand/hero.webp` (2400 × 720) se usa como imagen de fondo en Inicio (`app/page.tsx`) y, al 40 % de opacidad, en `/entrar`. Su diferencia media con la exportación `psd-03-final.webp` es inferior a 1 sobre 255: es el mismo resultado visual, recomprimido. Sobre la imagen, Inicio superpone un degradado de negro al 70 % a transparente, de izquierda a derecha (`from-black/70 via-black/30 to-transparent`), que es la capa que la «vista previa al 70 %» del PSD simula.
 
-## Pendiente
+## Justificación conceptual de la fotografía
 
-- **[Pendiente]** No hay documentación del criterio para elegir esta fotografía; no se cuenta.
+- **[Retrospectiva]** Se eligió una persona con un teléfono en lugar de instalaciones eléctricas: representa al usuario y la herramienta con la que gestiona su energía. Los tonos oscuros encajan con la paleta y el gráfico que flota junto al móvil pone en imagen el concepto «La energía, más clara». Es una justificación conceptual del proyecto, no el registro de cómo se eligió. Desarrollada en `DESIGN_PROCESS.md`, apartado 5.
