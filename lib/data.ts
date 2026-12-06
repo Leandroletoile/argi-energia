@@ -18,7 +18,7 @@ export const franjas = [
   { nombre: "Valle", porcentaje: 42, color: "#1fcbb8" },
 ];
 
-export const suministro = { potencia: 4.6, proximaFactura: "5 de diciembre de 2026" };
+export const suministro = { potencia: 4.6, proximaFactura: "5 de enero de 2027" };
 
 export type Tarifa = { nombre: string; tipo: "Fija" | "Indexada"; precioKwh: number; precioKwDia: number; descripcion: string };
 export const tarifas: Tarifa[] = [

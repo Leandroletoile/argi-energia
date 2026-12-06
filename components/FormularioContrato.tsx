@@ -4,7 +4,8 @@ import Link from "next/link";
 import { Card } from "@/components/ui/Card";
 import { suministro, tarifas, titular } from "@/lib/data";
 import { costeMensual, euros, numero } from "@/lib/calculos";
-import { Datos, Errores, referencia, validarDatos } from "@/lib/contratacion";
+import { Datos, Errores, normalizarDatos, referencia, validarDatos } from "@/lib/contratacion";
+import { MAX } from "@/lib/texto";
 
 const pasos = ["Datos", "Suministro", "Resumen", "Confirmación"];
 const potencias = [2.3, 3.45, 4.6, 5.75, 6.9];
@@ -32,7 +33,9 @@ export default function FormularioContrato({ tarifaInicial, kwhInicial, potencia
 
   function enviarDatos(e: FormEvent) {
     e.preventDefault();
-    const nuevos = validarDatos(datos);
+    const limpios = normalizarDatos(datos);
+    setDatos(limpios);
+    const nuevos = validarDatos(limpios);
     setErrores(nuevos);
     if (!Object.keys(nuevos).length) setPaso(1);
   }
@@ -59,7 +62,7 @@ export default function FormularioContrato({ tarifaInicial, kwhInicial, potencia
             {campos.map((c) => (
               <div key={c.clave}>
                 <label htmlFor={c.clave} className="block font-semibold">{c.etiqueta}</label>
-                <input id={c.clave} type={c.tipo} value={datos[c.clave]} aria-invalid={!!errores[c.clave]}
+                <input id={c.clave} type={c.tipo} maxLength={MAX[c.clave]} autoComplete="off" value={datos[c.clave]} aria-invalid={!!errores[c.clave]}
                   onChange={(e) => setDatos({ ...datos, [c.clave]: e.target.value })}
                   className="w-full max-w-md rounded-lg border p-2" />
                 {errores[c.clave] && <p role="alert" className="text-sm text-red-700">{errores[c.clave]}</p>}

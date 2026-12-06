@@ -6,7 +6,8 @@ export default function Entrar() {
   const router = useRouter();
 
   function entrar() {
-    document.cookie = `${COOKIE}=${VALOR}; path=/; max-age=86400; samesite=lax`;
+    const seguro = window.location.protocol === "https:" ? "; secure" : "";
+    document.cookie = `${COOKIE}=${VALOR}; path=/; max-age=86400; samesite=lax${seguro}`;
     router.push("/");
     router.refresh();
   }

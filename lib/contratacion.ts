@@ -1,12 +1,26 @@
+import { EMAIL, limpiarTelefono, TELEFONO } from "./perfil.ts";
+import { MAX, limpiar } from "./texto.ts";
+
 export type Datos = { nombre: string; email: string; telefono: string; direccion: string };
 export type Errores = Partial<Record<keyof Datos, string>>;
 
-export function validarDatos(d: Datos): Errores {
+const NOMBRE = /^\p{L}[\p{L} .'’-]{2,}$/u;
+const DIRECCION = /^[\p{L}\p{N} .,'’ºª°/#-]{8,}$/u;
+
+export const normalizarDatos = (d: Datos): Datos => ({
+  nombre: limpiar(d.nombre, MAX.nombre),
+  email: limpiar(d.email, MAX.email),
+  telefono: limpiarTelefono(d.telefono),
+  direccion: limpiar(d.direccion, MAX.direccion),
+});
+
+export function validarDatos(entrada: Datos): Errores {
+  const d = normalizarDatos(entrada);
   const e: Errores = {};
-  if (d.nombre.trim().length < 3) e.nombre = "Escribe tu nombre completo.";
-  if (!/^\S+@\S+\.\S+$/.test(d.email.trim())) e.email = "Escribe un email válido.";
-  if (!/^[6-9]\d{8}$/.test(d.telefono.trim())) e.telefono = "Escribe 9 dígitos que empiecen por 6, 7, 8 o 9.";
-  if (d.direccion.trim().length < 8) e.direccion = "Escribe la dirección del suministro.";
+  if (!NOMBRE.test(d.nombre)) e.nombre = "Escribe tu nombre completo, solo con letras.";
+  if (!EMAIL.test(d.email)) e.email = "Escribe un email válido.";
+  if (!TELEFONO.test(d.telefono)) e.telefono = "Escribe 9 dígitos que empiecen por 6, 7, 8 o 9.";
+  if (!DIRECCION.test(d.direccion)) e.direccion = "Escribe la dirección del suministro, con letras, números y , . - / #.";
   return e;
 }
 
