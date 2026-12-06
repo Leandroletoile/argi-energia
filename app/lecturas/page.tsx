@@ -1,6 +1,7 @@
 "use client";
 import { FormEvent, useEffect, useState } from "react";
 import { Card } from "@/components/ui/Card";
+import { MAX } from "@/lib/texto";
 import { diario, suministro } from "@/lib/data";
 import { numero } from "@/lib/calculos";
 import { LECTURA_INICIAL, Lectura, consumoDesde, leerLecturas, picoDesdeDiario, recomendarPotencia, validarLectura } from "@/lib/lecturas";
@@ -45,7 +46,7 @@ export default function Lecturas() {
         <form onSubmit={enviar} noValidate className="space-y-3">
           <div>
             <label htmlFor="lectura" className="block font-semibold">Lectura actual (kWh)</label>
-            <input id="lectura" inputMode="decimal" value={texto} aria-invalid={!!error} onChange={(e) => setTexto(e.target.value)} className="w-full max-w-xs rounded-lg border p-2" />
+            <input id="lectura" inputMode="decimal" maxLength={MAX.lectura} value={texto} aria-invalid={!!error} onChange={(e) => setTexto(e.target.value)} className="w-full max-w-xs rounded-lg border p-2" />
             {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
           </div>
           <button className="rounded-lg bg-bosque px-4 py-2 text-white">Enviar lectura</button>

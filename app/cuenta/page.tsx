@@ -3,6 +3,8 @@ import { FormEvent, useEffect, useState } from "react";
 import { Card } from "@/components/ui/Card";
 import { suministro, titular } from "@/lib/data";
 import { numero } from "@/lib/calculos";
+import { MAX } from "@/lib/texto";
+import { leerPerfil, normalizarPerfil, validarPerfil } from "@/lib/perfil";
 
 const CLAVE = "argi-perfil";
 const inicial = { email: titular.email, telefono: titular.telefono, avisos: true };
@@ -15,19 +17,19 @@ export default function Cuenta() {
   useEffect(() => {
     try {
       const guardado = localStorage.getItem(CLAVE);
-      if (guardado) setForm({ ...inicial, ...JSON.parse(guardado) });
+      if (guardado) setForm(leerPerfil(guardado, inicial));
     } catch { setMensaje("No se pudieron leer los datos guardados."); }
   }, []);
 
   function guardar(e: FormEvent) {
     e.preventDefault();
-    const nuevos: typeof errores = {};
-    if (!/^\S+@\S+\.\S+$/.test(form.email)) nuevos.email = "Escribe un email válido.";
-    if (!/^[6-9]\d{8}$/.test(form.telefono)) nuevos.telefono = "Escribe 9 dígitos que empiecen por 6, 7, 8 o 9.";
+    const limpio = normalizarPerfil(form);
+    const nuevos = validarPerfil(limpio);
+    setForm(limpio);
     setErrores(nuevos);
     if (Object.keys(nuevos).length) return setMensaje("");
     try {
-      localStorage.setItem(CLAVE, JSON.stringify(form));
+      localStorage.setItem(CLAVE, JSON.stringify(limpio));
       setMensaje("Cambios guardados en este navegador.");
     } catch { setMensaje("No se pudieron guardar los cambios."); }
   }
@@ -49,7 +51,7 @@ export default function Cuenta() {
           {(["email", "telefono"] as const).map((c) => (
             <div key={c}>
               <label htmlFor={c} className="block font-semibold">{c === "email" ? "Email" : "Teléfono"}</label>
-              <input id={c} type={c === "email" ? "email" : "tel"} value={form[c]} aria-invalid={!!errores[c]}
+              <input id={c} type={c === "email" ? "email" : "tel"} maxLength={MAX[c]} value={form[c]} aria-invalid={!!errores[c]}
                 onChange={(e) => { setForm({ ...form, [c]: e.target.value }); setMensaje(""); }}
                 className="w-full max-w-md rounded-lg border p-2" />
               {errores[c] && <p role="alert" className="text-sm text-red-700">{errores[c]}</p>}

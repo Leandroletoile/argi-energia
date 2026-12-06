@@ -1,6 +1,7 @@
 "use client";
 import { FormEvent, useEffect, useState } from "react";
 import { Card } from "@/components/ui/Card";
+import { MAX } from "@/lib/texto";
 import { Aviso, avanzar, crearAviso, estados, leerAvisos, tipos, validarDescripcion } from "@/lib/averias";
 
 const CLAVE = "argi-averias";
@@ -46,7 +47,7 @@ export default function Averias() {
           </label>
           <div>
             <label htmlFor="descripcion" className="block font-semibold">Descripción</label>
-            <textarea id="descripcion" rows={4} value={descripcion} aria-invalid={!!error}
+            <textarea id="descripcion" rows={4} maxLength={MAX.descripcion} value={descripcion} aria-invalid={!!error}
               onChange={(e) => setDescripcion(e.target.value)} className="w-full max-w-md rounded-lg border p-2" />
             {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
           </div>

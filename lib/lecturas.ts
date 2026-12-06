@@ -4,6 +4,7 @@ export const potenciasDisponibles = [2.3, 3.45, 4.6, 5.75, 6.9];
 
 export function validarLectura(texto: string, ultima: number): string {
   const t = texto.trim().replace(",", ".");
+  if (t.length > 12) return "El número es demasiado largo.";
   if (!/^\d+(\.\d+)?$/.test(t)) return "Escribe solo números.";
   const v = Number(t);
   if (v < ultima) return `La lectura no puede ser menor que la anterior (${ultima} kWh).`;

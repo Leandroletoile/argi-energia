@@ -8,6 +8,7 @@ import PagoSimulado from "@/components/PagoSimulado";
 import { Estado, Factura } from "@/lib/data";
 import { useFacturas } from "@/lib/useFacturas";
 import { euros } from "@/lib/calculos";
+import { MAX } from "@/lib/texto";
 
 const color: Record<Estado, string> = { Pagada: "bg-emerald-100 text-emerald-900", Pendiente: "bg-amber-100 text-amber-900", Vencida: "bg-red-100 text-red-900" };
 
@@ -54,7 +55,7 @@ export default function Facturas() {
     <>
       <h1 className="text-3xl font-bold">Facturas</h1>
       <div className="flex flex-wrap gap-2">
-        <input type="search" aria-label="Buscar factura" placeholder="Buscar por mes o número" value={texto} onChange={(e) => setTexto(e.target.value)} className={campo} />
+        <input type="search" maxLength={MAX.busqueda} aria-label="Buscar factura" placeholder="Buscar por mes o número" value={texto} onChange={(e) => setTexto(e.target.value)} className={campo} />
         <select aria-label="Estado" value={estado} onChange={(e) => setEstado(e.target.value)} className={campo}>
           {["Todos", "Pagada", "Pendiente", "Vencida"].map((o) => <option key={o}>{o}</option>)}
         </select>
