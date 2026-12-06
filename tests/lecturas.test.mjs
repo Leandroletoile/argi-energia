@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { consumoDesde, leerLecturas, picoDesdeDiario, recomendarPotencia, validarLectura } from "../lib/lecturas.ts";
+import { consumoDesde, leerLecturas, recomendarPotencia, validarLectura } from "../lib/lecturas.ts";
 
 test("validarLectura acepta mayores y rechaza menores o texto", () => {
   assert.equal(validarLectura("18500", 18420), "");
@@ -21,8 +21,7 @@ test("recomendarPotencia deja un margen y no supera el máximo", () => {
   assert.equal(recomendarPotencia(50), 6.9);
 });
 
-test("picoDesdeDiario y leerLecturas", () => {
-  assert.equal(picoDesdeDiario(13), 2.17);
+test("leerLecturas", () => {
   assert.deepEqual(leerLecturas("x"), []);
   assert.equal(leerLecturas('[{"fecha":"a","valor":1},{"a":1}]').length, 1);
 });

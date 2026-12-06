@@ -2,10 +2,11 @@
 import { FormEvent, useState } from "react";
 import Link from "next/link";
 import { Card } from "@/components/ui/Card";
-import { suministro, tarifas, titular } from "@/lib/data";
+import { tarifas, titular } from "@/lib/data";
 import { costeMensual, euros, numero } from "@/lib/calculos";
 import { Datos, Errores, normalizarDatos, referencia, validarDatos } from "@/lib/contratacion";
 import { MAX } from "@/lib/texto";
+import { useContrato } from "@/lib/useContrato";
 
 const pasos = ["Datos", "Suministro", "Resumen", "Confirmación"];
 const potencias = [2.3, 3.45, 4.6, 5.75, 6.9];
@@ -19,10 +20,11 @@ const boton = "rounded-lg bg-bosque px-4 py-2 text-white disabled:opacity-50";
 const secundario = "rounded-lg border px-4 py-2";
 
 export default function FormularioContrato({ tarifaInicial, kwhInicial, potenciaInicial }: { tarifaInicial?: string; kwhInicial: number; potenciaInicial: number }) {
+  const { contrato, cambiar } = useContrato();
   const [paso, setPaso] = useState(0);
-  const [nombreTarifa, setNombreTarifa] = useState((tarifas.find((t) => t.nombre === tarifaInicial) ?? tarifas[0]).nombre);
+  const [nombreTarifa, setNombreTarifa] = useState((tarifas.find((t) => t.nombre === tarifaInicial) ?? tarifas.find((t) => t.nombre === contrato.tarifa) ?? tarifas[0]).nombre);
   const [kwh, setKwh] = useState(kwhInicial >= 50 && kwhInicial <= 800 ? kwhInicial : 290);
-  const [potencia, setPotencia] = useState(potencias.includes(potenciaInicial) ? potenciaInicial : suministro.potencia);
+  const [potencia, setPotencia] = useState(potencias.includes(potenciaInicial) ? potenciaInicial : contrato.potencia);
   const [datos, setDatos] = useState<Datos>({ nombre: "Ane Etxeberria", email: titular.email, telefono: titular.telefono, direccion: titular.direccion });
   const [errores, setErrores] = useState<Errores>({});
   const [acepto, setAcepto] = useState(false);
@@ -42,6 +44,7 @@ export default function FormularioContrato({ tarifaInicial, kwhInicial, potencia
 
   function confirmar() {
     setCodigo(referencia(new Date()));
+    cambiar({ tarifa: tarifa.nombre, potencia });
     setPaso(3);
   }
 
@@ -107,7 +110,7 @@ export default function FormularioContrato({ tarifaInicial, kwhInicial, potencia
           </dl>
           <label className="flex gap-2">
             <input type="checkbox" checked={acepto} onChange={(e) => setAcepto(e.target.checked)} />
-            Entiendo que es una simulación y no genera ningún contrato.
+            Entiendo que es una simulación: el cambio solo se aplica a mi cuenta de demostración.
           </label>
           <div className="flex gap-2">
             <button onClick={() => setPaso(1)} className={secundario}>Atrás</button>
@@ -119,7 +122,8 @@ export default function FormularioContrato({ tarifaInicial, kwhInicial, potencia
       {paso === 3 && (
         <Card key="confirmacion" className="space-y-3">
           <h2 role="status" className="text-xl font-bold">Solicitud de demostración registrada</h2>
-          <p>Referencia <strong>{codigo}</strong> · {tarifa.nombre} · {euros(coste.total)} /mes estimados.</p>
+          <p>Referencia <strong>{codigo}</strong> · {tarifa.nombre} · {numero(potencia)} kW · {euros(coste.total)} /mes estimados.</p>
+          <p className="text-sm">Tu cuenta de demostración ya usa esta tarifa y esta potencia: se ve en Inicio, Cuenta, Comparador y Contador.</p>
           <div className="flex gap-2">
             <Link href="/" className={boton}>Volver al inicio</Link>
             <Link href="/comparador" className={secundario}>Ver otras tarifas</Link>

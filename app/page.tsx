@@ -1,11 +1,10 @@
 import Link from "next/link";
-import { PlugZap, CalendarDays, Lightbulb } from "lucide-react";
-import { AlertasInicio, EvolucionInicio, TarjetasSimuladas } from "@/components/InicioSimulado";
+import { CalendarDays, Lightbulb } from "lucide-react";
+import { AlertasInicio, EvolucionInicio, PotenciaInicio, TarjetasSimuladas } from "@/components/InicioSimulado";
 import StatCard from "@/components/StatCard";
 import ResumenFactura from "@/components/ResumenFactura";
 import { Card } from "@/components/ui/Card";
 import { suministro, titular } from "@/lib/data";
-import { numero } from "@/lib/calculos";
 
 const accesos = [
   { href: "/consumo", texto: "Analizar consumo" },
@@ -27,7 +26,7 @@ export default function Home() {
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <TarjetasSimuladas />
-        <StatCard label="Potencia contratada" valor={`${numero(suministro.potencia)} kW`} Icon={PlugZap} />
+        <PotenciaInicio />
         <StatCard label="Próxima facturación" valor={suministro.proximaFactura} Icon={CalendarDays} />
         <ResumenFactura />
       </div>

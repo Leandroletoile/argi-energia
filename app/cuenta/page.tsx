@@ -1,10 +1,12 @@
 "use client";
 import { FormEvent, useEffect, useState } from "react";
 import { Card } from "@/components/ui/Card";
-import { suministro, titular } from "@/lib/data";
+import Link from "next/link";
+import { titular } from "@/lib/data";
 import { numero } from "@/lib/calculos";
 import { MAX } from "@/lib/texto";
 import { leerPerfil, normalizarPerfil, validarPerfil } from "@/lib/perfil";
+import { useContrato } from "@/lib/useContrato";
 
 const CLAVE = "argi-perfil";
 const inicial = { email: titular.email, telefono: titular.telefono, avisos: true };
@@ -13,6 +15,7 @@ export default function Cuenta() {
   const [form, setForm] = useState(inicial);
   const [errores, setErrores] = useState<{ email?: string; telefono?: string }>({});
   const [mensaje, setMensaje] = useState("");
+  const { contrato, restablecer } = useContrato();
 
   useEffect(() => {
     try {
@@ -43,8 +46,14 @@ export default function Cuenta() {
           <div><dt className="text-sm">Titular</dt><dd>{titular.nombre}</dd></div>
           <div><dt className="text-sm">Dirección</dt><dd>{titular.direccion}</dd></div>
           <div><dt className="text-sm">CUPS</dt><dd>{titular.cups}</dd></div>
-          <div><dt className="text-sm">Potencia</dt><dd>{numero(suministro.potencia)} kW</dd></div>
+          <div><dt className="text-sm">Potencia contratada</dt><dd>{numero(contrato.potencia)} kW</dd></div>
+          <div><dt className="text-sm">Tarifa</dt><dd>{contrato.tarifa}</dd></div>
         </dl>
+        <div className="mt-3 flex flex-wrap gap-4 text-sm">
+          <Link href="/lecturas#potencia" className="underline">Revisar mi potencia</Link>
+          <Link href="/comparador" className="underline">Comparar tarifas</Link>
+          <button type="button" onClick={restablecer} className="underline">Restablecer contrato de demostración</button>
+        </div>
       </Card>
       <Card>
         <form onSubmit={guardar} noValidate className="space-y-4">

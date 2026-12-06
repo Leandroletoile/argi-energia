@@ -1,13 +1,13 @@
-import { Factura, suministro, tarifas, titular } from "@/lib/data";
+import { Factura, tarifas, titular } from "@/lib/data";
 import { IMPUESTO_ELECTRICO, IVA, calcularFactura, euros } from "@/lib/calculos";
 
 export default function FacturaDocumento({ factura: f }: { factura: Factura }) {
-  const tarifa = tarifas[0];
-  const d = calcularFactura(tarifa, f.kwh, suministro.potencia);
+  const tarifa = tarifas.find((t) => t.nombre === f.tarifa) ?? tarifas[0];
+  const d = calcularFactura(tarifa, f.kwh, f.potencia);
   const pct = (n: number) => (n * 100).toLocaleString("es-ES");
   const conceptos = [
     { nombre: "Energía consumida", detalle: `${f.kwh} kWh × ${tarifa.precioKwh.toLocaleString("es-ES")} €`, importe: d.energia },
-    { nombre: "Potencia contratada", detalle: `${suministro.potencia.toLocaleString("es-ES")} kW × 30 días × ${tarifa.precioKwDia.toLocaleString("es-ES")} €`, importe: d.potencia },
+    { nombre: "Potencia contratada", detalle: `${f.potencia.toLocaleString("es-ES")} kW × 30 días × ${tarifa.precioKwDia.toLocaleString("es-ES")} €`, importe: d.potencia },
     { nombre: "Impuesto eléctrico", detalle: `${pct(IMPUESTO_ELECTRICO)} % de ejemplo`, importe: d.impuesto },
     { nombre: "Alquiler del contador", detalle: "Importe de ejemplo", importe: d.contador },
     { nombre: "IVA", detalle: `${pct(IVA)} % de ejemplo`, importe: d.iva },
@@ -34,6 +34,7 @@ export default function FacturaDocumento({ factura: f }: { factura: Factura }) {
         <section className="sm:text-right print:text-right">
           <h3 className="font-bold">Período</h3>
           <p>{f.mes} {f.anio}</p>
+          <p>Tarifa: {tarifa.nombre}</p>
           <p>Estado: <strong>{f.estado}</strong></p>
         </section>
       </div>

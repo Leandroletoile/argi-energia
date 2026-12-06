@@ -1,14 +1,16 @@
 "use client";
 import { FormEvent, useEffect, useMemo, useState } from "react";
-import { Activity, Euro, Zap } from "lucide-react";
+import { Activity, Euro, Gauge, PlugZap, Zap } from "lucide-react";
 import ConsumoChart from "@/components/ConsumoChart";
 import StatCard from "@/components/StatCard";
 import { Card } from "@/components/ui/Card";
 import { MAX } from "@/lib/texto";
-import { diario, suministro, tarifas } from "@/lib/data";
-import { euros, numero } from "@/lib/calculos";
-import { LECTURA_INICIAL, Lectura, compararLectura, leerLecturas, picoDesdeDiario, recomendarPotencia, validarAutolectura } from "@/lib/lecturas";
+import { calcularFactura, euros, numero } from "@/lib/calculos";
+import { LECTURA_INICIAL, Lectura, compararLectura, leerLecturas, potenciasDisponibles, validarAutolectura } from "@/lib/lecturas";
+import { consejosPotencia, diasSobrePotencia, picos, potenciaMaxima, recomendacionPotencia } from "@/lib/potencia";
+import { proyeccionMes } from "@/lib/resumen";
 import { consejos, costeEnergia, fechaCorta, generarDias, lecturasAcumuladas, mediaDiaria, resumenFranjas } from "@/lib/simulacion";
+import { useContrato } from "@/lib/useContrato";
 import { useSimulacion } from "@/lib/useSimulacion";
 
 const CLAVE = "argi-lecturas";
@@ -17,6 +19,9 @@ const estiloAviso = { alerta: "border-red-200 bg-red-50 text-red-900", aviso: "b
 
 export default function Lecturas() {
   const { dias: n, avanzar, reiniciar, llegoAlMaximo } = useSimulacion();
+  const { contrato, tarifa, cambiar } = useContrato();
+  const [elegida, setElegida] = useState<number | null>(null);
+  const [cambio, setCambio] = useState("");
   const [enviadas, setEnviadas] = useState<Lectura[]>([]);
   const [texto, setTexto] = useState("");
   const [error, setError] = useState("");
@@ -35,8 +40,23 @@ export default function Lecturas() {
   const porHora = useMemo(() => ultimoDia.horas.map((kwh, h) => ({ hora: `${String(h).padStart(2, "0")}h`, kwh })), [ultimoDia]);
   const ultimosDias = useMemo(() => dias.slice(-14).map((d) => ({ dia: `${Number(d.fecha.slice(8))}/${d.fecha.slice(5, 7)}`, kwh: d.kwh })), [dias]);
 
-  const pico = picoDesdeDiario(Math.max(...diario.map((d) => d.kwh)));
-  const recomendada = recomendarPotencia(pico);
+  const picosDias = useMemo(() => picos(dias), [dias]);
+  const ultimoPico = picosDias[picosDias.length - 1];
+  const maximo = useMemo(() => potenciaMaxima(dias), [dias]);
+  const rec = useMemo(() => recomendacionPotencia(dias), [dias]);
+  const alertasPotencia = useMemo(() => consejosPotencia(dias, contrato.potencia, tarifa.precioKwDia), [dias, contrato.potencia, tarifa.precioKwDia]);
+  const picosGrafico = useMemo(() => picosDias.slice(-14).map((p) => ({ dia: `${Number(p.fecha.slice(8))}/${p.fecha.slice(5, 7)}`, kw: p.kw })), [picosDias]);
+  const kwhMes = proyeccionMes(dias).kwhProyectado;
+  const destino = elegida ?? rec.recomendada;
+  const facturaActual = calcularFactura(tarifa, kwhMes, contrato.potencia).total;
+  const facturaDestino = calcularFactura(tarifa, kwhMes, destino).total;
+  const excesosDestino = diasSobrePotencia(dias, destino).length;
+
+  function solicitarCambio() {
+    cambiar({ potencia: destino });
+    setCambio(`Potencia cambiada a ${numero(destino)} kW en tu contrato de demostración. Ya se refleja en Inicio, Cuenta, Comparador y en la factura estimada.`);
+    setElegida(null);
+  }
 
   function enviar(e: FormEvent) {
     e.preventDefault();
@@ -69,7 +89,7 @@ export default function Lecturas() {
       <div className="grid gap-4 sm:grid-cols-3">
         <StatCard label="Último día" valor={`${numero(ultimoDia.kwh)} kWh`} detalle={fechaCorta(ultimoDia.fecha)} Icon={Zap} />
         <StatCard label="Media diaria (7 días)" valor={`${numero(mediaDiaria(dias))} kWh`} Icon={Activity} />
-        <StatCard label="Energía desde el 1 de diciembre" valor={euros(costeEnergia(dias, tarifas[0].precioKwh))} detalle="Solo energía, sin impuestos" Icon={Euro} />
+        <StatCard label="Energía desde el 1 de diciembre" valor={euros(costeEnergia(dias, tarifa.precioKwh))} detalle={`Solo energía, sin impuestos · ${tarifa.nombre}`} Icon={Euro} />
       </div>
 
       <Card>
@@ -127,13 +147,45 @@ export default function Lecturas() {
         )}
       </Card>
 
-      <Card>
-        <h2 className="mb-2 font-semibold">Recomendador de potencia</h2>
-        <p>Tu día de mayor consumo en noviembre fue de {Math.max(...diario.map((d) => d.kwh))} kWh. Suponiendo que se concentra en 6 horas, el pico sería de unos {numero(pico)} kW.</p>
-        <p className="mt-2 text-xl font-bold">Potencia recomendada: {numero(recomendada)} kW</p>
-        <p className="text-sm">{recomendada < suministro.potencia ? `Tienes contratados ${numero(suministro.potencia)} kW: podrías bajar y ahorrar en el término de potencia.` : recomendada > suministro.potencia ? `Tienes contratados ${numero(suministro.potencia)} kW: podrías quedarte corto.` : "Tu potencia contratada es adecuada."}</p>
-        <p className="mt-2 text-xs">Estimación simplificada con datos de demostración; no sustituye un estudio real.</p>
-      </Card>
+      <section id="potencia" className="space-y-4">
+        <h2 className="text-2xl font-bold">Potencia</h2>
+        <div className="grid gap-4 sm:grid-cols-3">
+          <StatCard label="Potencia contratada" valor={`${numero(contrato.potencia)} kW`} detalle={`Tarifa ${contrato.tarifa}`} Icon={PlugZap} />
+          <StatCard label="Pico del último día" valor={`${numero(ultimoPico.kw)} kW`} detalle={`A las ${String(ultimoPico.hora).padStart(2, "0")}:00 · ${fechaCorta(ultimoPico.fecha)}`} Icon={Gauge} />
+          <StatCard label={`Pico máximo (${n} ${n === 1 ? "día" : "días"})`} valor={`${numero(maximo?.kw ?? 0)} kW`} detalle={maximo ? fechaCorta(maximo.fecha) : undefined} Icon={Gauge} />
+        </div>
+
+        <Card>
+          <h3 className="mb-3 font-semibold">Potencia máxima diaria, últimos 14 días</h3>
+          <ConsumoChart data={picosGrafico} x="dia" unidad="kW" referencia={{ y: contrato.potencia, nombre: `Contratada: ${numero(contrato.potencia)} kW` }}
+            series={[{ key: "kw", nombre: "Pico del día (kW)", color: "#1fcbb8" }]} />
+          <ul className="mt-3 space-y-2">
+            {alertasPotencia.map((a) => <li key={a.texto} className={`rounded-xl border p-3 text-sm ${estiloAviso[a.nivel]}`}>{a.texto}</li>)}
+          </ul>
+        </Card>
+
+        <Card>
+          <h3 className="mb-2 font-semibold">Recomendador de potencia</h3>
+          <p>Con tu contador simulado, tu pico más alto es de {numero(rec.picoKw)} kW. Con un margen del 15 %, la potencia recomendada es:</p>
+          <p className="mt-2 text-xl font-bold">{numero(rec.recomendada)} kW</p>
+          {!rec.fiable && <p className="text-sm">Llevas {rec.dias} {rec.dias === 1 ? "día" : "días"} de datos: la recomendación es provisional hasta reunir al menos 14.</p>}
+          <div className="mt-4 flex flex-wrap items-end gap-3">
+            <label className="font-semibold">Potencia que quieres contratar
+              <select value={destino} onChange={(e) => { setElegida(Number(e.target.value)); setCambio(""); }} className="mt-1 block rounded-lg border p-2">
+                {potenciasDisponibles.map((p) => <option key={p} value={p}>{numero(p)} kW{p === rec.recomendada ? " (recomendada)" : ""}</option>)}
+              </select>
+            </label>
+            <button onClick={solicitarCambio} disabled={destino === contrato.potencia} className="rounded-lg bg-bosque px-4 py-2 text-white disabled:opacity-50">Cambiar a {numero(destino)} kW</button>
+          </div>
+          <p className="mt-3 text-sm">
+            Factura estimada de este mes ({numero(kwhMes)} kWh): {euros(facturaActual)} con {numero(contrato.potencia)} kW
+            {destino !== contrato.potencia && <> → <strong>{euros(facturaDestino)}</strong> con {numero(destino)} kW ({facturaDestino <= facturaActual ? `ahorras ${euros(facturaActual - facturaDestino)}` : `pagas ${euros(facturaDestino - facturaActual)} más`})</>}.
+          </p>
+          {excesosDestino > 0 && <p role="alert" className="mt-1 text-sm text-red-700">Con {numero(destino)} kW habrías superado tu potencia {excesosDestino} {excesosDestino === 1 ? "día" : "días"} de los simulados.</p>}
+          <p role="status" className="mt-2 text-sm">{cambio}</p>
+          <p className="mt-2 text-xs">Simulación con datos de demostración: el pico se calcula a partir de tu consumo por hora y no sustituye un estudio real.</p>
+        </Card>
+      </section>
     </>
   );
 }

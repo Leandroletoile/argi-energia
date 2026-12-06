@@ -14,14 +14,11 @@ export function validarLectura(texto: string, ultima: number): string {
 
 export const consumoDesde = (ultima: number, nueva: number) => Math.round((nueva - ultima) * 100) / 100;
 
-/** Potencia disponible más pequeña que cubre el pico estimado, con un margen del 15 %. */
+/** Potencia disponible más pequeña que cubre el pico, con un margen del 15 %. */
 export function recomendarPotencia(picoKw: number): number {
   const necesaria = picoKw * 1.15;
   return potenciasDisponibles.find((p) => p >= necesaria) ?? potenciasDisponibles[potenciasDisponibles.length - 1];
 }
-
-/** Pico estimado a partir del consumo diario más alto: supone que se concentra en 6 horas. */
-export const picoDesdeDiario = (maxKwhDia: number) => Math.round((maxKwhDia / 6) * 100) / 100;
 
 export function leerLecturas(texto: string): Lectura[] {
   try {

@@ -29,10 +29,10 @@ export function proyeccionMes(dias: DiaSim[]) {
 
 export const variacionVsNoviembre = (mediaDiaria: number) => Math.round(((mediaDiaria - MEDIA_NOVIEMBRE) / MEDIA_NOVIEMBRE) * 100);
 
-/** Factura estimada con la tarifa actual (la primera) y la más barata para ese consumo. */
-export function estimacion(kwh: number, tarifas: Tarifa[], potencia: number) {
+/** Factura estimada con la tarifa actual (por nombre; la primera si no aparece) y la más barata para ese consumo. */
+export function estimacion(kwh: number, tarifas: Tarifa[], potencia: number, actual?: string) {
   const totales = tarifas.map((t) => calcularFactura(t, kwh, potencia).total);
-  const estimado = totales[0];
+  const estimado = totales[Math.max(0, tarifas.findIndex((t) => t.nombre === actual))];
   return { estimado, mejor: Math.min(...totales), ahorro: redondear(estimado - Math.min(...totales)) };
 }
 
