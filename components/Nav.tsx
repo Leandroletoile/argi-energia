@@ -1,8 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Gauge, LineChart, Scale, ReceiptText, Leaf, UserRound, PenTool, Wrench, PlugZap, Menu, X } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { COOKIE } from "@/lib/sesion";
+import { Gauge, LineChart, Scale, ReceiptText, Leaf, UserRound, PenTool, Wrench, PlugZap, Menu, X, LogOut } from "lucide-react";
 
 const links = [
   { href: "/", label: "Inicio", Icon: Gauge },
@@ -18,6 +19,12 @@ const links = [
 
 export default function Nav() {
   const path = usePathname();
+  const router = useRouter();
+  const salir = () => {
+    document.cookie = `${COOKIE}=; path=/; max-age=0`;
+    router.push("/entrar");
+    router.refresh();
+  };
   const [abierto, setAbierto] = useState(false);
 
   // Cierra el menú al cambiar de página o al pulsar Escape
@@ -48,6 +55,11 @@ export default function Nav() {
               </Link>
             </li>
           ))}
+          <li>
+            <button onClick={salir} className="flex w-full items-center gap-3 whitespace-nowrap rounded-lg px-3 py-2 text-sm hover:bg-white/10">
+              <LogOut size={18} aria-hidden /> Salir
+            </button>
+          </li>
         </ul>
       </nav>
     </header>
