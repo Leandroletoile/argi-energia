@@ -20,18 +20,18 @@ Cada afirmación relevante lleva una de estas etiquetas:
 
 Este caso de estudio **no** afirma que hubiera entrevistas, pruebas con usuarios, sesiones de ideación, bocetos en papel ni iteraciones en herramientas, porque no existe evidencia de ninguna de ellas.
 
-El mismo recorrido está presentado de forma visual en la página [`/diseno`](../app/diseno/page.tsx) de la aplicación. El detalle de cada archivo, con su procedencia, está en [`docs/design-process/`](design-process/).
+El mismo recorrido está presentado de forma visual en la página [`/diseno`](../app/diseno/page.tsx) de la aplicación. Este es el documento de referencia del proceso de diseño. Reúne el relato, las evidencias y las herramientas (Apéndice A); los dos registros primarios, el registro técnico del hero en Photopea ([`proceso-hero.md`](design-process/proceso-hero.md)) y la procedencia de la fotografía ([`licencia-fotografia.md`](design-process/licencia-fotografia.md)), están en [`design-process/`](design-process/).
 
 ## Resumen del material disponible
 
 | Etapa | Evidencia en el repositorio | Estado |
 |---|---|---|
-| 1. Concepto inicial | Nombre y concepto declarados por el autor ([`brand-origin.md`](design-process/brand-origin.md)); datos y textos de la aplicación | Parcial |
+| 1. Concepto inicial | Nombre y concepto declarados por el autor (apartado 1); datos y textos de la aplicación | Parcial |
 | 2. Exploración de identidad | Lámina `public/diseno/logo/propuestas.png` y recortes A, B y C | Documentado |
 | 3. Logotipo | `public/brand/logo.svg`; cuatro variantes y el isotipo en `public/diseno/logo/` | Documentado |
-| 4. Paleta y lenguaje visual | Tokens en `app/globals.css`; contrastes calculados; referencia sectorial ([`visual-research.md`](design-process/visual-research.md)) | Documentado |
+| 4. Paleta y lenguaje visual | Tokens en `app/globals.css`; contrastes calculados; referencia sectorial (apartado 4) | Documentado |
 | 5. Fotografía del hero | `public/diseno/hero/photopea-b-01-fotografia-original.png`; licencia Pexels | Documentado; justificación conceptual en el apartado 5 |
-| 6. Edición en Photopea | Registro técnico, tres PSD analizados y capturas ([`hero-process.md`](design-process/hero-process.md)) | Documentado |
+| 6. Edición en Photopea | Registro técnico ([`proceso-hero.md`](design-process/proceso-hero.md)), tres PSD analizados y capturas | Documentado |
 | 7. Versiones del hero | Exportaciones `psd-01`, `psd-02` y `psd-03` | Documentado |
 | 8. Aplicación a la interfaz | Código de `app/` y `components/` | Documentado |
 | 9. Decisiones de UX | Código de `app/` y `components/` | Documentado; sin pruebas con usuarios |
@@ -47,7 +47,7 @@ Una factura eléctrica combina energía, potencia, impuestos y franjas horarias,
 
 **[Retrospectiva]** Ese es el punto de partida que se propone para el caso: una factura que se siente opaca. Es una lectura del producto, no un hallazgo de investigación. Argi se plantea como respuesta a esa opacidad: una comercializadora energética digital para el mercado español cuyo objetivo es facilitar la comprensión y la gestión de la energía desde una experiencia más clara, accesible y visual. La aplicación es el producto que materializa esa promesa: el área de cliente de una comercializadora ficticia para un hogar en España.
 
-**[Hecho]** El código respalda que esa preocupación está en el producto: existe un glosario que explica kW, kWh, tarifa y franjas horarias ([`Glosario`](../components/Glosario.tsx)) y una tarjeta de recomendación que separa «qué ocurre» de «qué hacer» ([`TarjetaRecomendacion`](../components/TarjetaRecomendacion.tsx)).
+**[Hecho]** El código respalda que esa preocupación está en el producto: existe un glosario que explica kW, kWh, tarifa y franjas horarias ([`Glosario`](../components/Glosario.tsx); PR #19, «explica kW, kWh y tarifa en toda la aplicacion») y una tarjeta de recomendación que separa «qué ocurre» de «qué hacer» ([`TarjetaRecomendacion`](../components/TarjetaRecomendacion.tsx)).
 
 **[Hecho]** No hay investigación de usuarios ni de mercado: el problema anterior es la lectura del producto, no el resultado de un estudio.
 
@@ -74,7 +74,7 @@ Se exploraron tres direcciones para el símbolo y el nombre. Las tres comparten 
 
 ![Lámina comparativa de las propuestas A, B y C](../public/diseno/logo/propuestas.png)
 
-**[Hecho]** La lámina es un archivo generado con un script de Python (`gen.py`, 4 de diciembre de 2026), que dibuja las tres propuestas como vectores. **No es una captura de ninguna herramienta.** Los recortes por propuesta están en `public/diseno/logo/`.
+**[Hecho]** La lámina es un archivo generado con un script de Python (`gen.py`, 4 de diciembre de 2026), que dibuja las tres propuestas como vectores. **No es una captura de ninguna herramienta.** La lámina mide 1600 × 1200 px. Los recortes por propuesta están en `public/diseno/logo/` (`propuesta-a-orbita.webp`, `propuesta-b-travesano-de-luz.webp` y `propuesta-c-pulso.webp`).
 
 | Propuesta | Qué se ve **[Hecho]** | Lo que podría comunicar **[Retrospectiva]** |
 |---|---|---|
@@ -92,7 +92,7 @@ Se exploraron tres direcciones para el símbolo y el nombre. Las tres comparten 
 
 **[Decisión confirmada]** Scissor Studio fue la herramienta de la exploración de identidad: propuestas A, B y C, desarrollo de alternativas y selección del logotipo.
 
-**[Hecho]** No se conservan capturas ni archivos de Scissor Studio. La lámina de propuestas y los SVG finales se generaron con `gen.py`, no con esa herramienta. Más detalle en [`tools-and-methods.md`](design-process/tools-and-methods.md).
+**[Hecho]** No se conservan capturas ni archivos de Scissor Studio. La lámina de propuestas y los SVG finales se generaron con `gen.py`, no con esa herramienta. Más detalle en el [Apéndice A](#apéndice-a-herramientas-y-procedencia-de-los-archivos).
 
 ---
 
@@ -105,7 +105,7 @@ Se exploraron tres direcciones para el símbolo y el nombre. Las tres comparten 
 **[Hecho]** El logotipo final es `public/brand/logo.svg` (436 × 96 px de lienzo). Es idéntico, salvo un salto de línea final, a `public/diseno/logo/logo-principal.svg`. Se compone de:
 
 - **Isotipo:** una letra A en turquesa (`#1FCBB8`) atravesada por un travesaño con forma de rayo en gris niebla (`#F4F7F7`). Son dos trazados independientes: `letra-a` y `travesano-rayo`.
-- **Nombre:** «argi» en peso 700 y «energia» en peso 400, convertidos a curvas.
+- **Nombre:** «argi» en peso 700 y «energia» en peso 400, convertidos a curvas. La tipografía es Inter, según el script de generación (`Inter-Bold`, `Inter-Regular`); las versiones editables de los SVG declaran Inter como `font-family`.
 
 **[Retrospectiva]** La idea de B es que **la A y el rayo sean una sola figura**. La A es la inicial del nombre, y el rayo ocupa el lugar del travesaño, el trazo que une las dos patas. El rayo dice «electricidad»; al sustituir el trazo horizontal por una línea quebrada y clara, también dice «luz», que es el significado de *argi*. El contraste de color separa lo que se ve de un vistazo (la A) de lo que se descubre al mirar (el rayo).
 
@@ -132,7 +132,7 @@ Se exploraron tres direcciones para el símbolo y el nombre. Las tres comparten 
 
 ## 4. Paleta cromática y lenguaje visual
 
-La paleta se define como cuatro tokens de Tailwind con `@theme` en `app/globals.css`.
+La paleta se define como cuatro tokens de Tailwind con `@theme` en `app/globals.css`. La página `/diseno` los llama Noche (`bosque`), Turquesa (`lima`), Niebla (`niebla`) y Tinta (`tinta`). `#0E8F82` solo aparece en la variante de logo para fondo claro y no es un token de la aplicación.
 
 | Token | Valor | Papel **[Hecho]** | Lectura de diseño **[Retrospectiva]** |
 |---|---|---|---|
@@ -147,9 +147,30 @@ La paleta se define como cuatro tokens de Tailwind con `@theme` en `app/globals.
 
 **[Decisión confirmada]** Antes de definir la paleta se observó una empresa real del sector, Swap Energía, por su comunicación, su lenguaje visual y, en especial, el uso de fondos oscuros con acentos turquesa. Esa referencia orientó la dirección cromática de Argi.
 
-**[Hecho]** En la consulta del 6 de diciembre de 2026 (ventana a 1440 px) se leyeron estos valores de su web: fondo `#000000` y acento `#1FCCBA`. La paleta de Argi es propia: `#0B1417` y `#1FCBB8` (1 y 2 unidades de diferencia en dos canales). La comparación completa, con las capturas, está en [`visual-research.md`](design-process/visual-research.md).
+**[Hecho]** La paleta de Argi es propia: `#0B1417` y `#1FCBB8` frente a los `#000000` y `#1FCCBA` leídos en la web de la referencia (1 y 2 unidades de diferencia en dos canales del acento). Lo observado y la comparación completa, con los recortes, están a continuación.
 
-**[Retrospectiva]** La referencia sirvió para validar una dirección razonable en el sector, no para copiarla. Lo que Argi añade es lo propio: un fondo con matiz, una superficie y un texto propios, una variante de logo para fondo claro y un logotipo y un hero propios. Argi no reutiliza ningún recurso de identidad de Swap Energía y no tiene relación con ella.
+**[Retrospectiva]** La referencia sirvió para validar una dirección razonable en el sector, no para copiarla. Lo que Argi añade es lo propio: un fondo con matiz, una superficie y un texto propios, una variante de logo para fondo claro y un logotipo y un hero propios. Argi no reutiliza ningún recurso de identidad de Swap Energía (ni su logotipo, ni sus textos, ni sus imágenes) y no tiene relación con ella. La decisión propia verificable es de contraste: el turquesa solo alcanza contraste suficiente sobre fondos oscuros.
+
+**[Hecho]** Fuente: <https://www.swapenergia.com/>, consulta del 6 de diciembre de 2026 con la ventana del navegador a 1440 px. Lo observado, a partir de los estilos calculados de la página:
+
+- Fondo de cabecera y color del tema `#000000`, y acento turquesa `#1FCCBA` en enlaces, botones y filetes.
+- Cuerpo en gris `#454545` sobre blanco, con titulares en mayúsculas. Tipografías: Source Sans Pro en el cuerpo y Helvetica Neue LT en navegación y titulares.
+- Una fotografía oscurecida a ancho completo con titular centrado y un botón turquesa.
+- Contenido de sector: tarifas por segmento (hogares, negocios y empresas), área virtual de clientes y una llamada a enviar la factura.
+- Marca: un símbolo de líneas en zigzag, «SWAP» en negrita y «energía» debajo.
+
+**[Hecho]** Valores implementados en Argi, frente a lo observado:
+
+| Aspecto | Referencia observada | Argi |
+|---|---|---|
+| Fondo oscuro | `#000000` | `#0B1417` («bosque»): un negro con matiz azul verdoso |
+| Acento | `#1FCCBA` | `#1FCBB8` («lima», mostrado como Turquesa): valor propio, 1 y 2 unidades de 255 por debajo en los canales verde y azul |
+| Superficies y texto | Blanco y `#454545` | `#F4F7F7` («niebla») y `#162023` («tinta») |
+| Tipografía | Source Sans Pro y Helvetica Neue LT | `system-ui` en la interfaz; nombre del logotipo en Inter, en minúsculas |
+| Marca | Zigzag y «SWAP» en mayúsculas | Letra A con travesaño-rayo y «argi energia» |
+| Imagen principal | Fotografía oscurecida | Hero propio compuesto en Photopea (apartados 5 a 7) |
+
+**[Hecho]** Los recortes de la referencia están en `public/diseno/references/` (`swap-01-cabecera-y-hero.webp`, `swap-02-llamada-a-enviar-factura.webp` y `swap-03-productos.webp`), reducidos a partir de capturas del 6 de diciembre de 2026 y mostrados solo como referencia, con la fuente indicada.
 
 **[Hecho]** La dirección declarada es «fondos oscuros con acento turquesa»; la paleta se documenta tal como está en el código.
 
@@ -164,6 +185,8 @@ La paleta se define como cuatro tokens de Tailwind con `@theme` en `app/globals.
 | Turquesa sobre tinta | 8,14 : 1 | Válido para texto |
 | Tinta sobre niebla | 15,41 : 1 | Válido para texto |
 | `#0E8F82` sobre niebla | 3,7 : 1 | Solo títulos grandes y elementos gráficos |
+| Tinta sobre blanco | 16,6 : 1 | Válido para texto |
+| Turquesa sobre blanco | 2,04 : 1 | **No válido para texto** |
 | Turquesa sobre niebla | 1,89 : 1 | **No válido para texto** |
 
 **[Retrospectiva]** Esta tabla explica la estructura de color del producto: el turquesa solo funciona como color de texto o de detalle sobre fondos oscuros. Por eso la barra lateral es oscura y el acento vive en ella, el texto sobre claro es siempre tinta, y existe una variante de logo para fondo claro con un turquesa más oscuro. La regla de contraste es la que ordena dónde va cada color.
@@ -176,7 +199,7 @@ La paleta se define como cuatro tokens de Tailwind con `@theme` en `app/globals.
 
 ![Fotografía original](../public/diseno/01-fotografia-original.png)
 
-**[Hecho]** La imagen es obra de **cottonbro studio** en Pexels (identificador `6183904`): *Close-Up Shot of a Person Holding a Smartphone*, 3000 × 2000 px. La licencia Pexels permite usarla y editarla, no obliga a atribuir y prohíbe sugerir que la persona retratada respalda el producto ([`licencia-fotografia.md`](design-process/source/licencia-fotografia.md)). Fuente: <https://www.pexels.com/photo/close-up-shot-of-a-person-holding-a-smartphone-6183904/>
+**[Hecho]** La imagen es obra de **cottonbro studio** en Pexels (identificador `6183904`): *Close-Up Shot of a Person Holding a Smartphone*, 3000 × 2000 px. La licencia Pexels permite usarla y editarla, no obliga a atribuir y prohíbe sugerir que la persona retratada respalda el producto, presentarla de forma ofensiva, redistribuir la foto sin cambios como stock y usarla como marca; fecha de acceso: 4 de diciembre de 2026 ([`licencia-fotografia.md`](design-process/licencia-fotografia.md)). Fuente: <https://www.pexels.com/photo/close-up-shot-of-a-person-holding-a-smartphone-6183904/>
 
 ### El criterio de elegir una persona con un móvil
 
@@ -190,9 +213,11 @@ La paleta se define como cuatro tokens de Tailwind con `@theme` en `app/globals.
 
 ## 6. Edición y composición en Photopea
 
-**[Hecho]** La composición se automatizó en Photopea. Cada operación se hizo con una herramienta nativa de Photopea accionada por automatización del navegador («Interfaz») o con un script ejecutado en el editor («Script»). **Ninguna operación fue manual.** El registro completo, con parámetros, está en [`source/proceso-hero.md`](design-process/source/proceso-hero.md).
+**[Hecho]** La composición se automatizó en Photopea. Cada operación se hizo con una herramienta nativa de Photopea accionada por automatización del navegador («Interfaz») o con un script ejecutado en el editor («Script»). **Ninguna operación fue manual.** El registro completo, con parámetros, está en [`source/proceso-hero.md`](design-process/proceso-hero.md).
 
 **[Hecho]** Los tres PSD de trabajo (`hero-01-base.psd`, `hero-02-tratamiento.psd`, `hero-03-final.psd`) son de 2400 × 720 px, RGB de 8 bits, y se conservan fuera del repositorio. Sus capas se analizaron y están resumidas en `public/diseno/hero/capas-psd.json`.
+
+**[Hecho]** Además de las exportaciones del compuesto de cada PSD, se conservan `psd-01-base-guia-visible.webp` (con la guía oculta activada), `capa-mascara-degradado.webp` (la máscara real) y `capa-graficos-aislados.webp` (las cuatro capas del gráfico sobre `#0B1417`). Las capturas de Photopea están en dos tandas: `photopea-a-*` (4, con una sola pestaña de PSD abierta, anteriores a la otra según las marcas de tiempo de los archivos) y `photopea-b-*` (6, con las cuatro pestañas abiertas).
 
 El registro técnico anota el objetivo de cada operación. Con esos objetivos, el tratamiento se lee así:
 
@@ -235,13 +260,13 @@ La comparativa siguiente muestra el hero sin y con el grupo `04 — Color y degr
 
 ![Comparativa con y sin el grupo de color y degradados](../public/diseno/06-hero-comparativa.png)
 
-**[Hecho]** Con la capa negra al 70 % que la aplicación superpone, el gráfico y casi toda la fotografía se pierden. **[Retrospectiva]** En Inicio el hero funciona sobre todo como atmósfera: el saludo se lee sobre el lado oscuro y la imagen aporta marca, no datos. El gráfico es más visible en el archivo original que en la aplicación.
+**[Hecho]** Con la capa negra al 70 % que la aplicación superpone, el gráfico y casi toda la fotografía se pierden (captura `photopea-a-04-prueba-capa-negra-70.png`). **[Retrospectiva]** En Inicio el hero funciona sobre todo como atmósfera: el saludo se lee sobre el lado oscuro y la imagen aporta marca, no datos. El gráfico es más visible en el archivo original que en la aplicación.
 
 ---
 
 ## 8. Aplicación de la identidad a la interfaz
 
-**[Hecho]** El resultado exportado es `public/brand/hero.webp` (2400 × 720 px).
+**[Hecho]** El resultado exportado es `public/brand/hero.webp` (2400 × 720 px). Se usa como imagen de fondo en Inicio (`app/page.tsx`) y, al 40 % de opacidad, en `/entrar`. Sobre la imagen, Inicio superpone un degradado de negro al 70 % a transparente, de izquierda a derecha (`from-black/70 via-black/30 to-transparent`), que es la capa que la «vista previa al 70 %» del PSD simula.
 
 | Dónde | Cómo se aplica **[Hecho]** | Qué consigue **[Retrospectiva]** |
 |---|---|---|
@@ -252,6 +277,22 @@ La comparativa siguiente muestra el hero sin y con el grupo `04 — Color y degr
 | **Favicon** | `app/icon.svg`, el isotipo | La marca sigue visible en la pestaña. |
 
 **[Retrospectiva]** La identidad se concentra en los puntos de entrada (acceso, navegación y factura) y se retira en las pantallas de trabajo, donde manda el contenido: tarjetas claras con bordes suaves y sombra ligera, iconografía lineal de Lucide siempre acompañada de texto y un único color de acento. Es lo que permite que la marca sea reconocible sin competir con los datos.
+
+**[Hecho]** Tamaños del logotipo en la aplicación: barra lateral 140 × 36 px, pantalla de acceso 170 × 44 px y documento de factura (`FacturaDocumento`) 150 × 39 px. El elemento activo de la barra lateral usa `bg-lima` con texto `text-bosque`.
+
+### Sistema visual y capturas
+
+**[Hecho]** Radios `lg` (0,5 rem), `xl` (0,75 rem) y `2xl` (1 rem); puntos de ruptura de las consultas CSS a 40, 48, 64 y 96 rem, con la barra lateral desde 768 px; iconos Lucide y gráficos Recharts.
+
+**[Hecho]** Capturas de la aplicación desplegada, tomadas el 6 de diciembre de 2026 con Chrome y verificadas contra la versión de `main` de entonces, en `public/diseno/screenshots/`: Inicio a 1440, 1024, 768 y 390 px (página completa), acceso a 1440 px, barra lateral, cabecera móvil y siete piezas recortadas en `componentes/` (banner de bienvenida, factura estimada, tarjeta de indicador, tarjeta de recomendación, diálogo de detalle de factura, gráfico de consumo y tabla de facturas). Cada captura se tomó en un marco del ancho indicado, de modo que las consultas CSS responden a ese ancho.
+
+### Comprobación responsive
+
+**[Hecho]** Nueve pantallas del portal a 1440, 1024, 768 y 390 px: sin desbordamiento horizontal de la página; texto mínimo de 12 px; barra lateral fija de 240 px desde 768 px; menú móvil con `aria-expanded` que se cierra con Escape; tarjetas de 4 a 2 y a 1 columnas; la tabla de facturas se desplaza dentro de su contenedor a 768 y 390 px.
+
+**[Hecho]** Observación: a 768 px el contenido mide unos 528 px y las tarjetas de Recomendaciones y Alertas quedan estrechas, con títulos en varias líneas.
+
+**[Pendiente]** Límites del método: solo Chrome, sin dispositivos físicos, sin lectores de pantalla y sin auditoría formal de accesibilidad.
 
 **[Hecho]** Las capturas de la aplicación a 1440, 1024, 768 y 390 px se tomaron el 6 de diciembre de 2026 y están en la página `/diseno` (capítulos 6 a 8).
 
@@ -318,7 +359,7 @@ Argi se resuelve en una sola idea: **la energía, más clara**.
 
 **[Retrospectiva]** Los tres niveles dicen lo mismo con medios distintos: el nombre habla de luz, el logotipo pone un rayo donde iría el travesaño, el hero muestra el consumo y la interfaz explica cada cifra. Esa coherencia es el resultado del caso.
 
-Argi Energia es una marca conceptual de un proyecto de portfolio, con datos ficticios. No es una empresa real y no pertenece a Swap Energía, que figura solo como referencia sectorial.
+Argi Energia es una marca conceptual de un proyecto de portfolio, con datos ficticios. No es una empresa real, y la propia aplicación lo indica en el pie de página («Proyecto personal de demostración. Marca y datos ficticios») y no pertenece a Swap Energía, que figura solo como referencia sectorial.
 
 ---
 
@@ -330,4 +371,21 @@ Lo que no se conserva y, por tanto, no se cuenta. Las justificaciones de logotip
 - Wireframes, bocetos y pruebas con usuarios.
 - Reglas originales de zona de respeto y tamaño mínimo del logotipo.
 
-Ver [`pending-evidence.md`](design-process/pending-evidence.md).
+---
+
+## Apéndice A. Herramientas y procedencia de los archivos
+
+Separa qué herramienta intervino en cada etapa de cómo se produjo cada archivo final.
+
+| Etapa | Herramienta o método | Estado |
+|---|---|---|
+| Exploración de identidad: propuestas A, B y C, alternativas y selección de B | Scissor Studio | **[Decisión confirmada]** No se conservan capturas ni archivos |
+| Lámina comparativa (`propuestas.svg` y `propuestas.png`) | Script de Python `gen.py` (fontTools; tipografías Inter, Montserrat y DM Sans) | **[Hecho]** el script y el archivo de salida se conservan (4 de diciembre de 2026, 14:13) |
+| Lámina de variantes y favicon (`preview.svg` y `preview.png`) | El mismo script | **[Hecho]** |
+| `logo-principal.svg`, `logo-fondo-claro.svg`, `logo-monocromatico.svg`, `isotipo.svg` y versiones editables | El mismo script, a partir de la geometría de la propuesta B definida en él | **[Hecho]** |
+| Fotografía | Pexels (cottonbro studio) | **[Hecho]** [`licencia-fotografia.md`](design-process/licencia-fotografia.md) |
+| Composición del hero | Photopea: operaciones de interfaz accionadas por automatización del navegador y scripts ejecutados en el editor; ninguna operación manual | **[Hecho]** [`proceso-hero.md`](design-process/proceso-hero.md), tres PSD y diez capturas |
+| Exportación a `hero.webp` | El paso concreto no se conserva | **[Hecho]** el resultado coincide visualmente con el PSD final |
+| Aplicación | Next.js 15, React 19, TypeScript, Tailwind CSS 4, Recharts 3 e iconos Lucide | **[Hecho]** |
+
+`propuestas.png` y `preview.png` no son capturas de Scissor Studio ni se atribuye a esa herramienta su generación. La biblioteca Motion figura como dependencia, pero no se usa en el código, por lo que no se lista como herramienta.
