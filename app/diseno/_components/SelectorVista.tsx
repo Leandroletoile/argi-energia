@@ -1,11 +1,10 @@
 "use client";
 import { useState } from "react";
 import Figura from "./Figura";
-import { MarcoPendiente } from "./Piezas";
 
-export type Vista = { ancho: number; etiqueta: string; archivo: string; src: string | null };
+export type Vista = { ancho: number; etiqueta: string; src: string; w: number; h: number };
 
-// Selector de vistas responsive (1440, 1024 y 390 px). Cada vista muestra su captura cuando existe el archivo
+// Selector de vistas responsive: cada botón muestra la captura completa de Inicio a ese ancho
 export default function SelectorVista({ vistas }: { vistas: Vista[] }) {
   const [sel, setSel] = useState(0);
   const v = vistas[sel];
@@ -24,12 +23,15 @@ export default function SelectorVista({ vistas }: { vistas: Vista[] }) {
           </button>
         ))}
       </div>
-      <div aria-live="polite" className="mx-auto" style={{ maxWidth: `max(${Math.round((v.ancho / 1440) * 100)}%, 20rem)` }}>
-        {v.src ? (
-          <Figura src={v.src} alt={`Inicio del portal con un ancho de ${v.ancho} píxeles`} pie={`${v.etiqueta}, ${v.ancho} px de ancho.`} />
-        ) : (
-          <MarcoPendiente archivo={v.archivo} tamano={`${v.ancho} px de ancho`} className="min-h-72" />
-        )}
+      <div aria-live="polite" className="mx-auto" style={{ maxWidth: `${v.w}px` }}>
+        <Figura
+          key={v.ancho}
+          src={v.src}
+          alt={`Inicio del portal con un ancho de ${v.ancho} píxeles`}
+          ancho={v.w}
+          alto={v.h}
+          pie={`${v.etiqueta}, ${v.ancho} px de ancho. Página completa.`}
+        />
       </div>
     </div>
   );

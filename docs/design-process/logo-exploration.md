@@ -29,6 +29,5 @@ La exploración y los archivos son cosas distintas y se documentan por separado 
 
 ## Herramienta de exploración
 
-- **[Declarado por el autor]** Scissor Studio es una de las herramientas del proceso de creación de la identidad: exploración de conceptos, las tres propuestas A, B y C, el desarrollo de las alternativas y la selección del logotipo definitivo.
-- **[Limitación documental]** No hay capturas ni archivos de Scissor Studio en el proyecto: la herramienta figura como declarada, sin imágenes de respaldo. No se le atribuye la generación de `propuestas.png` ni de `preview.png`.
-- **[Limitación documental]** No está documentado cómo pasó la propuesta B elegida a la geometría con la que se generaron los archivos finales.
+- **[Declarado por el autor]** Scissor Studio fue la herramienta de la exploración de identidad: las tres propuestas A, B y C, el desarrollo de las alternativas y la selección del logotipo definitivo.
+- **[Hecho]** No se conservan capturas ni archivos de esa herramienta. No se le atribuye la generación de `propuestas.png` ni de `preview.png`, que salen de `gen.py`.

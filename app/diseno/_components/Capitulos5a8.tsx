@@ -2,8 +2,7 @@ import Figura from "./Figura";
 import ArbolCapas from "./ArbolCapas";
 import VisorHero, { type Etapa } from "./VisorHero";
 import SelectorVista from "./SelectorVista";
-import { Capitulo, Etiqueta, Limitacion, MarcoPendiente, Parrafo, Subtitulo } from "./Piezas";
-import { rutaCaptura } from "../_datos/capturas";
+import { Capitulo, Etiqueta, Limitacion, Parrafo, Subtitulo } from "./Piezas";
 
 const H = "/diseno/hero";
 
@@ -128,7 +127,7 @@ export function Hero() {
           <li>La escala de las barras empieza en 150 kWh y es decorativa: no sirve para leer datos.</li>
           <li>Barras, curva y puntos son píxeles en capas separadas, no vectores.</li>
         </ul>
-        <Limitacion oscuro>No se conserva el criterio para elegir la fotografía ni el paso de exportación del PSD a hero.webp, que coincide visualmente con el PSD final.</Limitacion>
+        <Limitacion oscuro>No se conserva el criterio original con el que se eligió la fotografía.</Limitacion>
         <p className="text-sm text-niebla/80"><Etiqueta tipo="evidencia" oscuro>licencia Pexels</Etiqueta> Se puede usar y editar, la atribución no es obligatoria y no se puede sugerir que la persona retratada respalda el producto.</p>
       </div>
 
@@ -145,56 +144,39 @@ export function Hero() {
   );
 }
 
-function Captura({ archivo, alt, tamano, oscuro = false, pie }: { archivo: string; alt: string; tamano: string; oscuro?: boolean; pie: string }) {
-  const src = rutaCaptura(archivo);
-  return src ? <Figura src={src} alt={alt} oscuro={oscuro} pie={<><Etiqueta tipo="evidencia" oscuro={oscuro}>captura de la aplicación</Etiqueta> {pie}</>} /> : (
-    <div>
-      <MarcoPendiente archivo={archivo} tamano={tamano} oscuro={oscuro} />
-      <p className={`mt-2 text-sm ${oscuro ? "text-niebla/80" : "text-tinta/80"}`}>{pie}</p>
-    </div>
-  );
-}
+const S = "/diseno/screenshots";
 
 export function Interfaz() {
-  const usos = [
-    ["Logotipo en la barra lateral", "140 × 36 px"],
-    ["Logotipo en la pantalla de acceso", "170 × 44 px"],
-    ["Logotipo en el documento de factura", "150 × 39 px"],
-  ];
   return (
     <Capitulo id="interfaz" n="06" titulo="Del diseño a la interfaz" oscuro={false}>
       <Parrafo>
-        No hay wireframes ni maquetas previas a la aplicación. El caso de estudio muestra la identidad donde ya está implementada.
+        La identidad llega al producto en los puntos donde la persona entra, navega y consulta su factura. Las imágenes de este capítulo y de los dos siguientes son capturas reales de la aplicación desplegada, tomadas el 6 de diciembre de 2026.
       </Parrafo>
-      <div className="space-y-3">
-        <Subtitulo>Dónde aparece la identidad</Subtitulo>
-        <p><Etiqueta tipo="evidencia">comprobado en el código de la aplicación</Etiqueta></p>
-        <div className="grid gap-4 md:grid-cols-3">
-          {usos.map(([t, d]) => (
-            <figure key={t}>
-              <div className="flex items-center justify-center rounded-xl bg-bosque p-5">
-                <img src="/brand/logo.svg" alt="Logotipo de Argi Energia" loading="lazy" className="h-9 w-auto" />
-              </div>
-              <figcaption className="mt-2 text-sm text-tinta/80"><b>{t}.</b> {d}.</figcaption>
-            </figure>
-          ))}
+
+      <Figura
+        src={`${S}/acceso-1440.webp`}
+        alt="Pantalla de acceso del portal: el hero oscurecido de fondo, el logotipo, el título Área de cliente y un botón turquesa"
+        ancho={1440}
+        alto={730}
+        pie={<><Etiqueta tipo="evidencia">captura de la aplicación</Etiqueta> <b>Acceso.</b> El hero a pantalla completa al 40 % de opacidad con un degradado en bosque, el logotipo y un único botón de acción en turquesa.</>}
+      />
+
+      <div className="space-y-4">
+        <Subtitulo>Navegación y factura</Subtitulo>
+        <div className="grid items-start gap-6 md:grid-cols-[15rem_1fr]">
+          <Figura src={`${S}/barra-lateral.webp`} alt="Barra lateral de navegación con el logotipo y el elemento activo, Inicio, resaltado en turquesa" ancho={240} alto={500} pie={<><Etiqueta tipo="evidencia">captura de la aplicación</Etiqueta> <b>Barra lateral.</b> Fondo bosque, logotipo y acento turquesa en la página activa.</>} />
+          <div className="space-y-6">
+            <Figura src={`${S}/cabecera-movil.webp`} alt="Cabecera de la versión móvil con el logotipo y el botón de menú" ancho={390} alto={70} className="max-w-sm" pie={<><Etiqueta tipo="evidencia">captura de la aplicación</Etiqueta> <b>Cabecera móvil.</b> El logotipo y el botón de menú, a 390 px.</>} />
+            <Figura src={`${S}/cabecera-factura.webp`} alt="Cabecera de la factura de demostración, con el logotipo sobre fondo oscuro y una franja turquesa" ancho={648} alto={130} className="max-w-xl" pie={<><Etiqueta tipo="derivado">recorte del diálogo de factura</Etiqueta> <b>Factura.</b> Cabecera bosque con el logotipo y una franja turquesa; las zonas de color se fuerzan para impresión.</>} />
+          </div>
         </div>
         <ul className="max-w-prose list-disc space-y-1 pl-5 text-tinta/90">
           <li>El isotipo es el favicon de la aplicación.</li>
-          <li>El hero es la imagen de fondo del banner de Inicio y, al 40 %, de la pantalla de acceso.</li>
-          <li>El elemento activo de la barra lateral usa el turquesa con texto oscuro.</li>
+          <li>El hero es la imagen de fondo del banner de Inicio (capítulo 07) y de la pantalla de acceso.</li>
         </ul>
       </div>
 
-      <div className="space-y-3">
-        <Subtitulo>Capturas de la aplicación</Subtitulo>
-        <div className="grid gap-6 md:grid-cols-2">
-          <Captura archivo="inicio-escritorio-1440.png" alt="Inicio del portal en escritorio, con la barra lateral y el banner de bienvenida" tamano="1440 px de ancho" pie="Inicio en escritorio." />
-          <Captura archivo="inicio-movil-390.png" alt="Inicio del portal en móvil" tamano="390 px de ancho" pie="Inicio en móvil." />
-          <Captura archivo="barra-lateral.png" alt="Barra lateral de navegación con el logotipo" tamano="240 px de ancho" pie="Barra lateral." />
-          <Captura archivo="cabecera-movil.png" alt="Cabecera de la versión móvil con el logotipo y el botón de menú" tamano="390 × 70 px" pie="Cabecera móvil." />
-        </div>
-      </div>
+      <Limitacion>No se conservan wireframes, bocetos ni pruebas con usuarios previos a la aplicación. El caso de estudio muestra la identidad donde ya está implementada.</Limitacion>
     </Capitulo>
   );
 }
@@ -202,13 +184,7 @@ export function Interfaz() {
 export function Sistema() {
   const tokens = [["bosque", "#0B1417", "#F4F7F7"], ["lima", "#1FCBB8", "#0B1417"], ["niebla", "#F4F7F7", "#162023"], ["tinta", "#162023", "#F4F7F7"]];
   const radios = [["lg", "0,5 rem", "rounded-lg"], ["xl", "0,75 rem", "rounded-xl"], ["2xl", "1 rem", "rounded-2xl"]];
-  const piezas = [
-    ["banner-bienvenida", "Banner de bienvenida"],
-    ["tarjeta-indicador", "Tarjeta de indicador"],
-    ["grafico-consumo", "Gráfico de consumo"],
-    ["tabla-facturas", "Tabla de facturas"],
-    ["dialogo-factura", "Diálogo de detalle de factura"],
-  ];
+  const pie = (t: string, d: string) => <><Etiqueta tipo="derivado" oscuro>recorte de captura</Etiqueta> <b>{t}.</b> {d}</>;
   return (
     <Capitulo id="sistema" n="07" titulo="Sistema visual y componentes" oscuro>
       <div className="space-y-3">
@@ -246,15 +222,18 @@ export function Sistema() {
           </ul>
         </div>
       </div>
-      <div className="space-y-3">
+      <div className="space-y-4">
         <Subtitulo>Componentes</Subtitulo>
-        <p className="max-w-prose text-niebla/90">Dieciséis piezas de interfaz están recortadas de capturas reales. Estas son las que se mostrarán aquí:</p>
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {piezas.map(([f, t]) => (
-            <Captura key={f} archivo={`componentes/${f}.png`} alt={`Componente de la aplicación: ${t}`} tamano="recorte de la pieza" oscuro pie={t} />
-          ))}
+        <p className="max-w-prose text-niebla/90">Siete piezas de interfaz recortadas de capturas reales de la aplicación desplegada, a 1440 px de ancho.</p>
+        <div className="grid items-start gap-6 md:grid-cols-2">
+          <Figura oscuro className="md:col-span-2" src={`${S}/componentes/banner-bienvenida.webp`} alt="Banner de bienvenida: Hola, Ane, sobre el hero con el gráfico de consumo" ancho={1104} alto={140} pie={pie("Banner de bienvenida", "El hero con el saludo y el aviso de que los datos son simulados.")} />
+          <Figura oscuro src={`${S}/componentes/factura-estimada.webp`} alt="Tarjeta de factura estimada de diciembre con el importe, la comparación con la anterior y una barra de avance del mes" ancho={736} alto={246} pie={pie("Factura estimada", "La tarjeta dominante de Inicio: importe, comparación y avance del mes.")} />
+          <Figura oscuro src={`${S}/componentes/tarjeta-indicador.webp`} alt="Tarjeta de indicador: consumo en diciembre, 63,47 kWh, con un icono" ancho={276} alto={172} className="max-w-64" pie={pie("Tarjeta de indicador", "Etiqueta, valor y detalle, con un icono decorativo.")} />
+          <Figura oscuro src={`${S}/componentes/tarjeta-recomendacion.webp`} alt="Tarjeta de recomendación con las secciones Qué ocurre, Qué hacer y Ahorro estimado" ancho={514} alto={203} pie={pie("Tarjeta de recomendación", "Qué ocurre, qué hacer y ahorro estimado, con color de estado.")} />
+          <Figura oscuro src={`${S}/componentes/dialogo-factura.webp`} alt="Diálogo de detalle de factura con titular, período, conceptos, total y pago simulado" ancho={648} alto={969} className="max-w-md" pie={pie("Diálogo de detalle de factura", "Conceptos, total y pago simulado, con la marca en la cabecera.")} />
+          <Figura oscuro className="md:col-span-2" src={`${S}/componentes/grafico-consumo.webp`} alt="Gráfico de barras del consumo mensual, con el último año frente al año anterior" ancho={1104} alto={398} pie={pie("Gráfico de consumo", "Barras mensuales del último año frente al anterior, con tabla equivalente.")} />
+          <Figura oscuro className="md:col-span-2" src={`${S}/componentes/tabla-facturas.webp`} alt="Tabla de facturas con número, período, kWh, importe, vencimiento y estado" ancho={1104} alto={416} pie={pie("Tabla de facturas", "Estado como etiqueta y acciones por fila. Se muestran las primeras nueve filas.")} />
         </div>
-        <Limitacion oscuro>Los estados de hover, foco, validación, vacío y error no están documentados y no se muestran.</Limitacion>
       </div>
     </Capitulo>
   );
@@ -262,22 +241,78 @@ export function Sistema() {
 
 export function Resultado() {
   const vistas = [
-    { ancho: 1440, etiqueta: "Escritorio", archivo: "inicio-escritorio-1440.png" },
-    { ancho: 1024, etiqueta: "Tablet", archivo: "inicio-tablet-1024.png" },
-    { ancho: 390, etiqueta: "Móvil", archivo: "inicio-movil-390.png" },
-  ].map((v) => ({ ...v, src: rutaCaptura(v.archivo) }));
-  const identidad = ["Scissor Studio, declarado: exploración de conceptos y selección del logotipo", "Script de Python con fontTools: lámina de propuestas, variantes del logotipo e isotipo", "Photopea, con automatización del navegador y scripts: composición del hero", "Pexels: fotografía de cottonbro studio"];
+    { ancho: 1440, etiqueta: "Escritorio", src: `${S}/inicio-escritorio-1440.webp`, w: 1440, h: 1555 },
+    { ancho: 1024, etiqueta: "Tablet", src: `${S}/inicio-tablet-1024.webp`, w: 1024, h: 1730 },
+    { ancho: 768, etiqueta: "Tablet vertical", src: `${S}/inicio-tablet-768.webp`, w: 768, h: 2282 },
+    { ancho: 390, etiqueta: "Móvil", src: `${S}/inicio-movil-390.webp`, w: 390, h: 2762 },
+  ];
+  const comprobacion = [
+    ["1440 px", "Barra lateral fija de 240 px.", "Cuatro tarjetas de indicador por fila.", "El gráfico muestra los doce meses en el eje."],
+    ["1024 px", "Barra lateral fija de 240 px.", "Cuatro por fila; los textos de cada tarjeta se parten en dos líneas.", "El eje reduce etiquetas."],
+    ["768 px", "La barra lateral aparece desde este ancho y deja unos 528 px de contenido.", "Dos por fila. Recomendaciones y Alertas quedan estrechas y los títulos se parten en varias líneas.", "El eje reduce etiquetas."],
+    ["390 px", "Cabecera con botón de menú: se abre, marca aria-expanded y se cierra con Escape.", "Una por fila.", "El eje muestra cuatro etiquetas."],
+  ];
+  const identidad = ["Scissor Studio, declarado: exploración de la identidad, propuestas A, B y C y desarrollo de alternativas. No se conservan evidencias de la herramienta", "Script de Python con fontTools: lámina de propuestas, variantes del logotipo e isotipo", "Photopea, con automatización del navegador y scripts: composición del hero", "Pexels: fotografía de cottonbro studio"];
   const aplicacion = ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS 4", "Recharts 3", "Iconos Lucide"];
+  const claridad = [
+    "Un glosario plegable explica kW, kWh, tarifa y franjas horarias.",
+    "Cada recomendación separa «Qué ocurre», «Qué hacer», el ahorro estimado y sus supuestos.",
+    "Los datos simulados se rotulan como tales junto a la cifra.",
+    "Los cambios de contrato se presentan como solicitudes con estado y fecha. Se puede restablecer la demostración; no existe una función de deshacer.",
+  ];
+  const accesibilidad = [
+    "Enlace para saltar al contenido y anillo de foco visible de 3 px.",
+    "Página en español, con título propio en cada ruta.",
+    "Navegación con aria-current; el menú móvil usa aria-expanded y se cierra con Escape.",
+    "Cada gráfico lleva una descripción y una tabla de datos equivalente.",
+    "Barra de avance con etiqueta, errores con role alert y botón para reintentar.",
+    "Iconos decorativos ocultos a lectores de pantalla y siempre acompañados de texto.",
+    "La animación de entrada se desactiva con prefers-reduced-motion.",
+  ];
   const alcance = [
     ["Implementado", ["Portal de cliente con datos ficticios: inicio, consumo, contador y potencia, eficiencia, tarifas, facturas, averías y cuenta.", "La identidad aplicada: logotipo, favicon, paleta y hero."]],
-    ["Documentado", ["El proceso del logotipo y sus variantes.", "La composición del hero, con parámetros.", "La referencia sectorial y el sistema visual."]],
-    ["No desarrollado", ["Reglas de uso del logotipo.", "Estados de hover, foco, validación, vacío y error.", "Verificación del ancho de 768 px.", "Capturas de Scissor Studio y motivos de la elección del nombre, de B y de la fotografía."]],
+    ["Documentado", ["El proceso del logotipo y sus variantes.", "La composición del hero, con parámetros.", "La referencia sectorial y el sistema visual.", "La comprobación responsive de la aplicación."]],
+    ["No realizado o sin evidencia", ["Pruebas con usuarios, pruebas con lectores de pantalla y auditoría formal de accesibilidad.", "Wireframes y bocetos previos.", "Motivo de la elección de B, criterio de la fotografía y origen del nombre más allá de su significado.", "Reglas originales de zona de respeto y tamaño mínimo."]],
   ] as const;
   return (
     <Capitulo id="resultado" n="08" titulo="Resultado final" oscuro={false}>
       <div className="space-y-3">
-        <Subtitulo>El portal en tres anchos</Subtitulo>
+        <Subtitulo>El portal en cuatro anchos</Subtitulo>
+        <p><Etiqueta tipo="evidencia">capturas de la aplicación desplegada, 6 de diciembre de 2026</Etiqueta></p>
         <SelectorVista vistas={vistas} />
+      </div>
+
+      <div className="space-y-4">
+        <Subtitulo>Comprobación responsive</Subtitulo>
+        <div className="overflow-x-auto rounded-xl border border-black/10 bg-white">
+          <table className="w-full min-w-[44rem] border-collapse text-left text-sm">
+            <caption className="sr-only">Comportamiento de la aplicación en cuatro anchos</caption>
+            <thead>
+              <tr className="bg-tinta text-niebla">
+                <th scope="col" className="p-3">Ancho</th>
+                <th scope="col" className="p-3">Navegación</th>
+                <th scope="col" className="p-3">Tarjetas</th>
+                <th scope="col" className="p-3">Gráficos</th>
+              </tr>
+            </thead>
+            <tbody>
+              {comprobacion.map(([a, n, t, g]) => (
+                <tr key={a} className="border-b border-black/10 align-top last:border-0">
+                  <th scope="row" className="p-3 font-semibold">{a}</th>
+                  <td className="p-3">{n}</td>
+                  <td className="p-3">{t}</td>
+                  <td className="p-3">{g}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <Parrafo>
+          En los cuatro anchos y en las nueve pantallas del portal no hay desbordamiento horizontal de la página y el texto más pequeño mide 12 px. La tabla de facturas se desplaza dentro de su propio contenedor a 768 y 390 px.
+        </Parrafo>
+        <p className="max-w-prose text-sm leading-relaxed text-tinta/80">
+          <Etiqueta tipo="evidencia">comprobado el 6 de diciembre de 2026</Etiqueta> Cada pantalla se cargó en Chrome dentro de un marco del ancho indicado, de modo que las consultas CSS responden a ese ancho. No se probó en dispositivos físicos ni en otros navegadores.
+        </p>
       </div>
 
       <div className="space-y-3">
@@ -300,6 +335,24 @@ export function Resultado() {
             <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">{aplicacion.map((t) => <li key={t}>{t}</li>)}</ul>
           </div>
         </div>
+      </div>
+
+      <div className="space-y-3">
+        <Subtitulo>Claridad, transparencia y accesibilidad en el código</Subtitulo>
+        <p><Etiqueta tipo="evidencia">comprobable en el código de la aplicación</Etiqueta></p>
+        <div className="grid gap-6 md:grid-cols-2">
+          <div>
+            <h4 className="text-sm font-semibold uppercase tracking-wider">Claridad, transparencia y control</h4>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-tinta/90">{claridad.map((t) => <li key={t}>{t}</li>)}</ul>
+          </div>
+          <div>
+            <h4 className="text-sm font-semibold uppercase tracking-wider">Accesibilidad</h4>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-tinta/90">{accesibilidad.map((t) => <li key={t}>{t}</li>)}</ul>
+          </div>
+        </div>
+        <Parrafo>
+          Son consideraciones que se leen en el código. No se hicieron pruebas con usuarios ni con lectores de pantalla, ni una auditoría formal de accesibilidad, así que no se afirma una compatibilidad completa.
+        </Parrafo>
       </div>
 
       <div className="space-y-3 border-t border-tinta/20 pt-8">

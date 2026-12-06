@@ -1,5 +1,5 @@
 import Figura from "./Figura";
-import { Capitulo, Etiqueta, Limitacion, Parrafo, Subtitulo } from "./Piezas";
+import { Aclaracion, Capitulo, Etiqueta, Limitacion, Parrafo, Subtitulo } from "./Piezas";
 
 const L = "/diseno/logo";
 const R = "/diseno/references";
@@ -98,7 +98,7 @@ export function Referencia() {
       </div>
 
       <p className="max-w-prose text-sm leading-relaxed text-tinta/80">
-        <b>Límites.</b> Argi no reutiliza ningún recurso de identidad de Swap Energía (logotipo, textos o imágenes), no pertenece a esa empresa y no tiene relación con ella. Los motivos concretos detrás de cada valor de la paleta de Argi no están documentados más allá de lo declarado aquí.
+        <b>Límites.</b> Argi no reutiliza ningún recurso de identidad de Swap Energía (logotipo, textos o imágenes), no pertenece a esa empresa y no tiene relación con ella.
       </p>
     </Capitulo>
   );
@@ -139,7 +139,7 @@ export function Logotipo() {
           <li>Está construida con dos formas y dos colores: la letra y el travesaño-rayo.</li>
           <li>El isotipo funciona aislado como favicon y se lee a 16 px (capítulo 04).</li>
         </ul>
-        <Limitacion oscuro>El motivo de la elección no está documentado, así que solo se muestran estas características observables.</Limitacion>
+        <Limitacion oscuro>No se conserva el motivo original de la elección de B, así que solo se muestran estas características observables.</Limitacion>
       </div>
 
       <div className="space-y-3">
@@ -151,8 +151,8 @@ export function Logotipo() {
       </div>
 
       <div className="space-y-2 text-sm text-niebla/80">
-        <p><Etiqueta tipo="evidencia" oscuro>declarado por el autor</Etiqueta> La herramienta de exploración fue Scissor Studio: conceptos, las propuestas A, B y C, el desarrollo de alternativas y la selección del logotipo.</p>
-        <Limitacion oscuro>El proyecto no conserva capturas ni archivos de Scissor Studio, y no se le atribuye la lámina de arriba. Tampoco está documentado cómo pasó la propuesta B a la geometría de los archivos finales, que sí se generaron con un script (capítulo 04).</Limitacion>
+        <p><Etiqueta tipo="evidencia" oscuro>declarado por el autor</Etiqueta> Scissor Studio fue la herramienta de la exploración de identidad: propuestas A, B y C, desarrollo de alternativas y selección del logotipo.</p>
+        <Aclaracion oscuro>No se conservan capturas ni archivos de Scissor Studio. La lámina de propuestas y los SVG finales se generaron con el script de Python <code>gen.py</code>, no con esa herramienta.</Aclaracion>
       </div>
     </Capitulo>
   );
@@ -270,7 +270,7 @@ export function Identidad() {
         <Subtitulo>Tipografía</Subtitulo>
         <Parrafo>La interfaz usa <code>system-ui, sans-serif</code>: no carga ninguna fuente propia, así que la letra concreta depende del sistema del lector. El nombre del logotipo está dibujado con Inter.</Parrafo>
         <p className="text-2xl" style={{ fontFamily: "system-ui, sans-serif" }}>La energía, más clara.</p>
-        <Limitacion>No existen reglas de uso del logotipo (zona de respeto, tamaño mínimo), por lo que no se muestran.</Limitacion>
+        <Limitacion>No se conservan reglas originales de zona de respeto ni de tamaño mínimo del logotipo, así que no se muestran.</Limitacion>
       </div>
     </Capitulo>
   );

@@ -1,34 +1,13 @@
-# Evidencia pendiente y limitaciones documentales
+# Limitaciones documentales
 
-Lo que `/diseno` mostrará como limitación o dejará preparado para incorporar después. Nada se sustituye por imágenes inventadas.
+Lo que el proyecto no conserva y, por tanto, `/diseno` no cuenta. Nada se sustituye por imágenes ni relatos inventados.
 
-## Limitaciones documentales (no bloquean la página)
-
-| Qué falta | Capítulo | Cómo se muestra |
+| Qué no se conserva | Capítulo | Cómo se muestra |
 |---|---|---|
-| Capturas y archivos de Scissor Studio | 3 | Nota discreta: herramienta declarada, sin imágenes de respaldo |
-| Cómo pasó la propuesta B a la geometría de los archivos finales | 3 y 4 | Se indica como no documentado |
-| Motivo de la elección de B | 3 | Se muestran solo características observables, rotuladas como interpretación |
+| Motivo original de la elección del logotipo B | 3 | Solo características observables, rotuladas como interpretación |
+| Criterio original de elección de la fotografía del hero | 5 | Se muestran la licencia y la procedencia |
 | Origen del nombre más allá del significado de «argi» | 1 | No se cuenta ninguna otra historia |
-| Criterio para elegir la fotografía del hero | 5 | Se muestra la licencia y la procedencia, sin motivos |
-| Exportación de PSD a `hero.webp` | 5 | Se indica que el resultado coincide visualmente |
-| Reglas de uso del logotipo | 4 | No se muestran |
-| Estados hover, foco, validación, vacío y error | 7 | No se muestran |
-| Ancho de 768 px | 8 | Se indica como no verificado |
+| Wireframes, bocetos y pruebas con usuarios | 6 y 8 | Se indica que no existen |
+| Reglas originales de zona de respeto y tamaño mínimo | 4 | No se muestran |
 
-## Capturas de la aplicación (capítulos 6 a 8)
-
-Los capítulos 6 a 8 se implementan con marcos de espacio reservado («Captura pendiente», con tamaño esperado) que se sustituyen al incorporar los archivos. Las capturas deben venir de la aplicación desplegada y de la versión actual de `main`.
-
-Archivos esperados en `public/diseno/screenshots/`:
-
-| Archivo | Tamaño | Capítulo |
-|---|---|---|
-| `inicio-escritorio-1440.png` | 1440 px de ancho | 6 y 8 |
-| `inicio-tablet-1024.png` | 1024 px de ancho | 8 |
-| `inicio-movil-390.png` | 390 px de ancho | 6 y 8 |
-| `barra-lateral.png` | 240 px de ancho | 6 |
-| `cabecera-movil.png` | 390 × 70 | 6 |
-| `componentes/<nombre>.png` | recorte de cada pieza | 7 |
-
-Piezas sugeridas para el capítulo 7: banner de bienvenida, tarjeta de indicador, gráfico de consumo, tabla de facturas y diálogo de detalle de factura. Hay 16 recortes disponibles en total.
+Scissor Studio no es una limitación pendiente: se declara como la herramienta de la exploración de identidad, sin evidencias conservadas, y las láminas se atribuyen a `gen.py`.
