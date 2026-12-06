@@ -9,8 +9,9 @@ import { MAX } from "@/lib/texto";
 import { calcularFactura, euros, numero } from "@/lib/calculos";
 import { LECTURA_INICIAL, Lectura, compararLectura, leerLecturas, potenciasDisponibles, validarAutolectura } from "@/lib/lecturas";
 import { consejosPotencia, diasSobrePotencia, picos, potenciaMaxima, recomendacionPotencia } from "@/lib/potencia";
-import { proyeccionMes } from "@/lib/resumen";
-import { consejos, costeEnergia, fechaCorta, generarDias, lecturasAcumuladas, mediaDiaria, resumenFranjas } from "@/lib/simulacion";
+import { proyeccionMes, repartoDelMes } from "@/lib/resumen";
+import { ahorroPorKwhMovido, costeEnergiaDias, precioMedio } from "@/lib/tarifas";
+import { consejos, fechaCorta, generarDias, lecturasAcumuladas, mediaDiaria, resumenFranjas } from "@/lib/simulacion";
 import { useContrato } from "@/lib/useContrato";
 import { useSimulacion } from "@/lib/useSimulacion";
 
@@ -48,9 +49,10 @@ export default function Lecturas() {
   const alertasPotencia = useMemo(() => consejosPotencia(dias, contrato.potencia, tarifa.precioKwDia), [dias, contrato.potencia, tarifa.precioKwDia]);
   const picosGrafico = useMemo(() => picosDias.slice(-14).map((p) => ({ dia: `${Number(p.fecha.slice(8))}/${p.fecha.slice(5, 7)}`, kw: p.kw })), [picosDias]);
   const kwhMes = proyeccionMes(dias).kwhProyectado;
+  const reparto = useMemo(() => repartoDelMes(dias), [dias]);
   const destino = elegida ?? rec.recomendada;
-  const facturaActual = calcularFactura(tarifa, kwhMes, contrato.potencia).total;
-  const facturaDestino = calcularFactura(tarifa, kwhMes, destino).total;
+  const facturaActual = calcularFactura(tarifa, kwhMes, contrato.potencia, reparto).total;
+  const facturaDestino = calcularFactura(tarifa, kwhMes, destino, reparto).total;
   const excesosDestino = diasSobrePotencia(dias, destino).length;
 
   function solicitarCambio() {
@@ -91,7 +93,7 @@ export default function Lecturas() {
       <div className="grid gap-4 sm:grid-cols-3">
         <StatCard label="Último día" valor={`${numero(ultimoDia.kwh)} kWh`} detalle={fechaCorta(ultimoDia.fecha)} Icon={Zap} />
         <StatCard label="Media diaria (7 días)" valor={`${numero(mediaDiaria(dias))} kWh`} Icon={Activity} />
-        <StatCard label="Energía desde el 1 de diciembre" valor={euros(costeEnergia(dias, tarifa.precioKwh))} detalle={`Solo energía, sin impuestos · ${tarifa.nombre}`} Icon={Euro} />
+        <StatCard label="Energía desde el 1 de diciembre" valor={euros(costeEnergiaDias(dias, tarifa))} detalle={`Solo energía, sin impuestos · ${tarifa.nombre}`} Icon={Euro} />
       </div>
 
       <Card>
@@ -127,6 +129,7 @@ export default function Lecturas() {
             <div className="h-3 rounded-full bg-slate-100"><div className="h-3 rounded-full" style={{ width: `${f.porcentaje}%`, background: colorFranja[f.nombre] }} /></div>
           </div>
         ))}
+        <p className="text-sm">Tu tarifa {tarifa.nombre}: pagas de media {numero(Math.round(precioMedio(tarifa, reparto) * 1000) / 1000)} €/kWh con este reparto.{ahorroPorKwhMovido(tarifa) > 0 && ` Cada kWh que pases de punta a valle te ahorra ${numero(ahorroPorKwhMovido(tarifa))} €.`}</p>
         <p className="text-xs">Franjas: punta de 10 a 14 h y de 18 a 22 h, valle de 0 a 8 h y fines de semana. No se tienen en cuenta los festivos.</p>
       </Card>
 

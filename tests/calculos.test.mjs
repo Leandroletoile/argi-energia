@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { calcularFactura, costeMensual, diasInusuales, euros, media, variacion } from "../lib/calculos.ts";
 
-const tarifa = { nombre: "Prueba", tipo: "Fija", precioKwh: 0.2, precioKwDia: 0.1, descripcion: "" };
+const tarifa = { nombre: "Prueba", tipo: "Fija", idealSi: "", precioKwh: 0.2, precioKwDia: 0.1, descripcion: "" };
 
 test("costeMensual suma energía y potencia de 30 días", () => {
   const c = costeMensual(tarifa, 100, 4);
